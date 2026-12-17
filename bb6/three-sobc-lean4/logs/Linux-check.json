@@ -1,0 +1,43 @@
+{
+  "lean": "128a1e6b0a82718382f9c39c79be44ff3284547c",
+  "modules": [
+    "Word",
+    "Util",
+    "Counter",
+    "Threshold",
+    "EvalBlock",
+    "Return",
+    "Upper",
+    "Closure",
+    "Machine",
+    "Trace",
+    "Entrance",
+    "Main",
+    "Tape",
+    "Raw"
+  ],
+  "peak_lean_bytes": 283443200,
+  "peak_with_wrapper_bytes": 296681472,
+  "seconds": 22.433,
+  "axioms": "[propext, Classical.choice, Quot.sound]",
+  "validated": [
+    {
+      "row": 59,
+      "machine": "1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD",
+      "verdict": "nonhalting",
+      "theorem": "BB.Spec.bb6_59"
+    },
+    {
+      "row": 73,
+      "machine": "1RB0LE_1RC0LD_1RD1RA_1RE0RB_0LA0RF_1LE---",
+      "verdict": "nonhalting",
+      "theorem": "BB.Spec.bb6_73"
+    },
+    {
+      "row": 348,
+      "machine": "1RB0LC_1RC1RE_1RD0RA_0LE0RF_1RA0LD_1LD---",
+      "verdict": "nonhalting",
+      "theorem": "BB.Spec.bb6_348"
+    }
+  ]
+}

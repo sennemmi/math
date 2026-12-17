@@ -1,0 +1,117 @@
+{
+  "machine": "1RB0RF_1LC1LF_1RD1LC_---1RE_0RC1RF_1RA0LB",
+  "snapshot_sha256": "7f61ecb4e75fc8f5a9daf2047dbf10c3c5cf1b9226fecf5cec9d4f4659728dca",
+  "line": 126,
+  "verdict": "nonhalting",
+  "prefix": {
+    "steps": 230,
+    "state": "B",
+    "at": -6,
+    "right_bits": "01010101011101110101",
+    "symbols_one": 12
+  },
+  "theorem": "Fellow.Spec.bb6_126",
+  "upstream_sha256": {
+    "Safe400": "d1a2d0c318292c63a03ca186db99a23e20b95841c977e5e96bc43529cfe34019",
+    "Potential400": "30b438bae0826acd3d3db1c56cc2f2fbdd987c4488ffff0c600b86a3273a1c3a",
+    "Audit400": "60732a4c178465e52cba0befd9954aa1e0f03bce30461367fbf3864fdb285d4e"
+  },
+  "upstream": "https://raw.githubusercontent.com/hugolikesC/BB6-research/81a9433745c34448fa9b9a43345f40bcca8596b5/teams/D/",
+  "source_sha256": {
+    "Safe400": "30263025900537450daaa34e9836fc5a70901d6968690ce61771802c2d90b38c",
+    "Potential400": "30b438bae0826acd3d3db1c56cc2f2fbdd987c4488ffff0c600b86a3273a1c3a",
+    "Audit400": "60732a4c178465e52cba0befd9954aa1e0f03bce30461367fbf3864fdb285d4e",
+    "EntryChunks": "657188582b455d363a5108dd1d8edf5f4422838d23a56b3e46dba04d062ad59b",
+    "Raw126": "f58cff41ec78ff6e3e3f05e0dc0943ded2b2709b74b763469296e32c84a96729"
+  },
+  "lean": "Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "events": [
+    {
+      "process": "Safe400",
+      "seconds": 3.5551,
+      "rss_upper_bytes": 281636864,
+      "returncode": 0
+    },
+    {
+      "process": "Potential400",
+      "seconds": 6.8254,
+      "rss_upper_bytes": 317566976,
+      "returncode": 0
+    },
+    {
+      "process": "Audit400",
+      "seconds": 0.9186,
+      "rss_upper_bytes": 317566976,
+      "returncode": 0
+    },
+    {
+      "process": "EntryChunks",
+      "seconds": 0.9433,
+      "rss_upper_bytes": 317566976,
+      "returncode": 0
+    },
+    {
+      "process": "Raw126",
+      "seconds": 0.4848,
+      "rss_upper_bytes": 317566976,
+      "returncode": 0
+    },
+    {
+      "process": "reject start",
+      "seconds": 0.8618,
+      "rss_upper_bytes": 317566976,
+      "returncode": 1,
+      "error": "Tampered.lean:19:50: error: tactic 'rfl' failed, the left-hand side"
+    },
+    {
+      "process": "reject checkpoint",
+      "seconds": 1.2827,
+      "rss_upper_bytes": 317566976,
+      "returncode": 1,
+      "error": "Tampered.lean:63:51: error: tactic 'rfl' failed, the left-hand side"
+    },
+    {
+      "process": "reject valuation",
+      "seconds": 1.1464,
+      "rss_upper_bytes": 317566976,
+      "returncode": 1,
+      "error": "Tampered.lean:93:19: error: application type mismatch"
+    },
+    {
+      "process": "reject renaming",
+      "seconds": 0.7809,
+      "rss_upper_bytes": 317566976,
+      "returncode": 1,
+      "error": "Tampered.lean:54:41: error: tactic 'rfl' failed, the left-hand side"
+    },
+    {
+      "process": "reject input",
+      "seconds": 0.4826,
+      "rss_upper_bytes": 317566976,
+      "returncode": 1,
+      "error": "Tampered.lean:54:41: error: tactic 'rfl' failed, the left-hand side"
+    },
+    {
+      "process": "reject conclusion",
+      "seconds": 0.5094,
+      "rss_upper_bytes": 317566976,
+      "returncode": 1,
+      "error": "Tampered.lean:80:2: error: 'change' tactic failed, pattern"
+    },
+    {
+      "process": "reject blank",
+      "seconds": 0.5581,
+      "rss_upper_bytes": 317566976,
+      "returncode": 1,
+      "error": "Tampered.lean:74:2: error: 'change' tactic failed, pattern"
+    }
+  ],
+  "negative_rejections": 7,
+  "peak_rss_bytes": 317566976,
+  "seconds": 18.356
+}
