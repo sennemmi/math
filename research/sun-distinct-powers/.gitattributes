@@ -1,0 +1,2 @@
+# Keep proof-source bytes identical to SHA256SUMS on every checkout.
+/Proof/*.lean -text
