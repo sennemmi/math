@@ -1,0 +1,12 @@
+name = "mo330620_gaussian_binomial"
+defaultTargets = ["J2K3GaussianVerified"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "J2K3GaussianVerified"
+srcDir = "Proof"
+roots = ["J2K3GaussianVerified"]
