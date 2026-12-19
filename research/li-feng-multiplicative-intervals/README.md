@@ -1,10 +1,10 @@
 # Deterministic rainbow matchings in multiplicative intervals
 
 - **Authors (equal contribution / co-first authors):** Li Derong (Hohai University, ORCID [`0009-0003-6283-1264`](https://orcid.org/0009-0003-6283-1264)) and Feng Zixuan (South China Normal University, ORCID [`0009-0005-4270-1416`](https://orcid.org/0009-0005-4270-1416))
-- **Zenodo v1.0.0 (2026-12-19, CC BY 4.0):** [`10.5281/zenodo.25412700`](https://doi.org/10.5281/zenodo.25412700) ([record](https://zenodo.org/records/25412700))
+- **Zenodo v2.0.0 (2026-12-19, CC BY 4.0):** [`10.5281/zenodo.25414006`](https://doi.org/10.5281/zenodo.25414006) ([record](https://zenodo.org/records/25414006)) — supersedes v1.0.0 ([`10.5281/zenodo.25412700`](https://doi.org/10.5281/zenodo.25412700))
 - **Concept DOI (all versions):** [`10.5281/zenodo.25412699`](https://doi.org/10.5281/zenodo.25412699)
-- **Preprint:** [`main.pdf`](main.pdf) (14 pages; SHA-256 `0af4f79df9ad2e7e067880fe69805ee3b1133c6765927ff112ac83bf5411289`)
-- **Code & evidence bundle:** [`artifact/`](artifact/) (exact contents of `li-feng-paper-b-v1-code-and-evidence.zip`, MD5 `24847b9b845eaf77022a8e0c99e6bacb`, 10 files)
+- **Preprint:** [`main.pdf`](main.pdf) (15 pages; SHA-256 `3467aa60679d3fd7167c76cc987ec28575917a620e7a443dd0c5119047101200`)
+- **Code & evidence bundle:** [`artifact/`](artifact/) (exact contents of `li-feng-paper-b-v2-code-and-evidence.zip`, MD5 `4faec7af5dc86b1830cd3c025dd91386`, 10 files)
 
 ## Main Results
 
@@ -16,7 +16,7 @@ Let $W$ be an interval of $k$ consecutive nonzero residues (under addition modul
 
 ## Verification Scope
 
-- **Python checks (standard library):** `artifact/B/verify.py` and `artifact/B/verify_masks.py` (stdout archived in `artifact/CHECKS_B.txt`).
+- **Python checks (standard library):** `artifact/B/verify.py` and `artifact/B/verify_masks.py` (stdout archived in `artifact/CHECKS.txt`).
 - **Integrity:** Verify extracted files with `sha256sum -c artifact/SHA256SUMS.txt` (9/9 entries) and companion PDF binding with `artifact/COMPANION_PDF_SHA256.txt`.
 - **Boundary:** No claim of full Lean formalization, polynomial running time, or optimality of the exponent $1/64$.
 

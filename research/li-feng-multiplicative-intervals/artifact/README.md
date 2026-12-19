@@ -1,35 +1,22 @@
-# Deterministic rainbow matchings in multiplicative intervals
+# Deterministic rainbow matchings in multiplicative intervals (v2.0.0)
 
-Authors: Li Derong (Hohai University) and Feng Zixuan (South China Normal University) — **equal contribution (co-first authors)**
-Release: v1.0.0 (2026-12-19)
+Authors: Li Derong (Hohai University, ORCID 0009-0003-6283-1264) and Feng Zixuan (South China Normal University, ORCID 0009-0005-4270-1416) — **equal contribution (co-first authors)**
+Release: v2.0.0 (2026-12-19) — supersedes v1.0.0 (https://doi.org/10.5281/zenodo.25412700)
 
-This archive accompanies the separate Zenodo deposit file `main.pdf` (14 pages; SHA-256 `0af4f79df9ad2e7e067880fe469805ee3b1133c6765927ff112ac83bf5411289`, MD5 `76df523bec5f9e0f378a07ab68010ee1`, `1051949` bytes; see also `COMPANION_PDF_SHA256.txt`).
+This archive accompanies the separate Zenodo deposit file `main.pdf` (15 pages; SHA-256 `3467aa60679d3fd7167c76cc987ec28575917a620e7a443dd0c5119047101200`, MD5 `0ad5581204853669be8a0ae113040a74`, `1135254` bytes; see `COMPANION_PDF_SHA256.txt`).
 
-## Contents
+## Changes in v2.0.0
 
-- `build.py`, `requirements.txt`: PDF post-processing build script (adds running heads, footers, page totals, and PDF metadata using `pypdf` and `reportlab`) and pinned dependencies.
-- `B/main.tex`, `B/style.tex`: standalone LaTeX source (tested with Tectonic 0.17.0).
-- `B/verify.py`, `B/verify_masks.py`: standard-library Python checks verifying the numerical thresholds and small cyclic mask intersections.
-- `CHECKS_B.txt`: recorded stdout from running both Python checks.
-- `COMPANION_PDF_SHA256.txt`: exact byte size, MD5, and SHA-256 binding this archive to its companion `main.pdf`.
-- `SHA256SUMS.txt`: SHA-256 checksums for every file inside this archive (verify with `sha256sum -c SHA256SUMS.txt`).
-
-## Scope note
-
-In Theorem 1.1, the interval W = {s+1, ..., s+k} is consecutive under addition modulo p inside the multiplicative group of nonzero residues mod p, and colours are given by field products x*pi(x). The inverse step in Section 7 invokes Grynkiewicz (2010), Theorem 1.1 (arXiv:0803.2601); Section 8 gives a separate elementary proof when (p-1)/2 is prime. This paper makes no claim of full Lean formalization, polynomial running time, or optimality of the exponent 1/64.
+- Clarifies the abstract and expands Section 1.1 ("Scope and related work") with explicit comparisons to Muyesser-Pokrovskiy Theorem 1.4, the absolute-width and half-table manuscripts (`51db2ad`, `ea74b14`), the unmodified prime-field sixth/seventh-power note (`eae373c`), Di-Peng (arXiv:2612.26628), Hou-Hu-Wang (arXiv:2612.18393), and the open-math-agents PR #315106 coefficient criterion (including an explicit family missed by both criteria).
+- Retains full disclosure that Section 7 invokes Grynkiewicz (2010), Theorem 1.1 (arXiv:0803.2601), and that Section 8 gives an elementary inverse proof when `(p - 1)/2` is prime.
 
 ## Reproducing checks and the formatted PDF
 
-Run the standard-library checks from the extracted archive root:
-
-```sh
-python B/verify.py
-python B/verify_masks.py
-```
-
-Rebuild the formatted `B/main.pdf` (with running heads, footers, and metadata; requires Tectonic 0.17.0 and Python 3.10+):
+From the extracted archive root (Python 3.10+ with assertions enabled, Tectonic 0.17.0):
 
 ```sh
 python -m pip install -r requirements.txt
 python build.py B --check
 ```
+
+Individual standard-library checks (`B/verify.py`, `B/verify_masks.py`) match `CHECKS.txt`. Verify internal checksums with `sha256sum -c SHA256SUMS.txt`.

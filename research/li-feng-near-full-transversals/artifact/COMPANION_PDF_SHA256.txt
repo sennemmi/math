@@ -1,4 +1,3 @@
 # Companion Zenodo PDF (deposited alongside this archive, NOT inside this zip)
-main.pdf  bytes=1554533  md5=2406ee96457be767b2a8c4222b09355f  sha256=c6e57b34691c8d8139bc4d7aa1dd1108c2f83d0c9cf3ff40d760e297809cfbfd
-# Standard sha256sum format (verify after placing main.pdf beside this file):
-c6e57b34691c8d8139bc4d7aa1dd1108c2f83d0c9cf3ff40d760e297809cfbfd  main.pdf
+main.pdf  bytes=1611070  md5=1ff093ea96c5193114f2cf35d4fa439a  sha256=84da44a38f684de859a4d445b4d0fb295cfc1ad7417d620bb316ed0bff4691ba
+84da44a38f684de859a4d445b4d0fb295cfc1ad7417d620bb316ed0bff4691ba  main.pdf

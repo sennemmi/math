@@ -12,7 +12,7 @@
 \newcommand{\Fa}{F_{\mathrm{all}}}
 \newcommand{\In}{\mathbf 1}
 \begin{abstract}
-Let \(W\) be an interval of \(k\) consecutive nonzero residues modulo an odd prime \(p\), and let \(B\) be any \(k\)-element subset of \(\bF_p^\times\). We prove that there is a bijection \(\pi:W\to B\) with pairwise distinct products \(x\pi(x)\) whenever \(k\ge 2^{2048}\) and \(h=1-k/(p-1)\ge k^{-1/64}\). Up to \(3h^2k/2^{36}\) rows may be replaced by other nonzero residues, keeping all rows distinct. The explicit bound is uniform in the factorization of \(p-1\). We combine short rainbow paths with a polynomial estimate on the complement of the interval. A deficit in a truncated representation sum places all but a controlled number of retained colours in at most two cosets. The minimum degree condition in a stable core then rules out every exception. Weighting the excluded colours by the reciprocal of the subgroup index permits a fixed truncation scale for all the possible subgroups. We also give a version for finite abelian groups and an elementary proof of the inverse step when \((p-1)/2\) is prime.
+Let \(W\) be an interval of \(k\) consecutive nonzero residues modulo an odd prime \(p\), and let \(B\) be any \(k\)-element subset of \(\bF_p^\times\). We give a direct deterministic proof that there is a bijection \(\pi:W\to B\) with pairwise distinct products \(x\pi(x)\) whenever \(k\ge 2^{2048}\) and \(h=1-k/(p-1)\ge k^{-1/64}\). Up to \(3h^2k/2^{36}\) rows may be replaced by other nonzero residues, keeping all rows distinct. The explicit bound is uniform in the factorization of \(p-1\). We combine short rainbow paths with a polynomial estimate on the complement of the interval. A deficit in a truncated representation sum places all but a controlled number of retained colours in at most two cosets. The minimum degree condition in a stable core then rules out every exception. Weighting the excluded colours by the reciprocal of the subgroup index permits a fixed truncation scale for all the possible subgroups. We also give a version for finite abelian groups and an elementary proof of the inverse step when \((p-1)/2\) is prime.
 \end{abstract}
 
 \section{The matching problem}
@@ -79,22 +79,103 @@ The squared modulus of the last sum is
 \(x=uy\). Hence the bound \(1+\sqrt r\le6\sqrt k\log_2 k\)
 verifies the second hypothesis as well.
 
-\subsection{Qualitative context}
+\subsection{Scope and related work}
 
-M\"uyesser and Pokrovskiy \cite[Theorem~1.4]{MP} classify equal-sized subsets without a transversal for all sufficiently large sizes in abelian groups. In our cyclic setting, their theorem and the variance bound in Lemma~\ref{lem:variance} below imply the following stronger qualitative range. For sufficiently large \(k<q\), every \(B\) works even if \(|A\setminus W|\le k/100\). To see this, a cyclic group has no elementary abelian \(2\)-subgroup of order greater than two. The other possible obstruction requires \(A\) to be a coset of a subgroup \(L\) of order \(k\). As \(k<q\), this gives \(k/q\le1/2\). For each \(x\in L\) we have
+M\"uyesser and Pokrovskiy \cite[Theorem~1.4]{MP} classify the
+obstructions to a rainbow matching for sufficiently large
+equal-sized subsets of abelian groups. The unpublished manuscript
+\cite{Width} states this classification for \(k\ge2^{360}\),
+irrespective of the order of the group. Combined with the
+estimates below, its statement implies the existence conclusions
+of both Theorems~\ref{thm:interval} and~\ref{thm:abelian}
+over their entire ranges. We explain the implication to identify
+the scope of our direct proof.
+
+In both settings the Sylow \(2\)-subgroup is cyclic, so an
+elementary abelian \(2\)-subgroup has order at most two.
+This excludes the obstruction involving two omitted elements
+of an elementary abelian subgroup of order \(k+2\). The other
+obstruction requires both sets to be cosets of the same subgroup
+\(L\) of order \(k\) with nontrivial cyclic Sylow \(2\)-subgroup.
+Since \(k<q\), such a subgroup is proper and \(k/q\le1/2\).
+
+In the prime field, write \(r=|A\setminus W|/k\).
+If \(A\) is a coset of \(L\), then each \(x\in L\) satisfies
+\(|xW\cap A|=(1-r)k\). Taking \(Z=A\) in
+Lemma~\ref{lem:variance} gives, for \(r\le 1/100\),
 \[
- |xW\cap A|=|W\cap A|\ge0.99k.
+  0.49^2 k^3\le k\big((1-r)k-k^2/q\big)^2\le13k^{5/2},
 \]
-These \(k\) multipliers contribute at least \(0.49^2 k^3\) to the variance in Lemma~\ref{lem:variance}, which is impossible for \(k\ge4096\). The independent lower bound on \(k\) in \cite{MP} still applies.
+which is impossible for \(k\ge4096\). In particular the published
+classification together with this estimate allows \(r\le1/100\) for sufficiently large
+\(k<q\), with its own lower threshold on \(k\).
 
-Earlier work on distinct powers \cite{Li} includes a sparse
-interval result and a classification when the group order is twice
-an odd prime. Here the uniform bound in Theorem~\ref{thm:interval}
-applies to all factorizations of \(p-1\). Section~\ref{sec:two}
-also identifies exactly where the inverse step can be simplified
-in the twice-prime case.
+For Theorem~\ref{thm:abelian}, a nontrivial character of \(G/L\)
+lifts to a character \(\chi\) constant on \(A\). Then
+\[
+ \left|\sum_{w\in W}\chi(w)\right|
+ \ge k-2|A\setminus W|>6\sqrt{k}\log_2 k,
+\]
+contrary to the hypothesis. Thus the half-table theorem of
+\cite{Subtables} already covers the entire range \(k\ge q/2\)
+of both results. Indeed \(q>k\ge2^{2048}>2^{361}\), and the
+coset argument includes equality at half density.
 
-Another related result is the theorem of Hou, Hu and Wang \cite[Theorem~1.1]{HHW} on consecutive positions in a cyclic addition table, allowing repeated entries in the other list. In a cyclic multiplicative group, consecutive positions in generator order give a geometric progression. An ordinary interval in \(\bF_p\) generally has a different shape. The estimates below exploit this distinction by testing products on a set ordered by field addition.
+\paragraph{Deterministic interval arguments.}
+The proof here uses neither classification. It develops the
+short switches of \cite{Intervals} and the index-weighted coset
+argument of \cite{Core} to control row replacements in the
+interval and character-sum settings. The sparse
+Corollary~\ref{cor:sparse} records what follows from our switches.
+For the same width and replacement bounds, the slack-branch
+corollary of \cite{Intervals} allows \(k/q+17a\le1/2\),
+which includes our condition \(k/q+18a<1/2\).
+For unmodified prime-field intervals, \cite{Targeted} gives
+the stronger sufficient range \(k\ge2^{768}\), \(h\ge k^{-1/7}\).
+That statement assumes \(A=W\). Our proof tracks the effect of
+replacing rows on the exceptional columns and on the average
+over the complement of the interval.
+
+Li \cite[Theorems C and D(2)]{Li} classifies cyclic groups of
+order twice an odd prime and proves existence on legal interval
+boards of modulus \(d>64k\) when \(k\ge16000\), and for
+\(d>(3+\varepsilon)k\) when \(k\ge k_0(\varepsilon)\).
+These sparse results also allow composite moduli. Here we work
+in a prime field and allow every factorization of \(p-1\).
+
+Hou, Hu and Wang \cite[Theorem~1.1]{HHW} and Di and Peng
+\cite{DP} prove that for \(1\le k<n\) any list of \(k\) residues
+modulo \(n\), with repetitions allowed, can be permuted so that
+the sums with the consecutive positions are distinct. Under a
+cyclic group isomorphism sending \(1\) to a generator of
+\(\bF_p^\times\), consecutive positions give a geometric
+progression. Our rows are consecutive under field addition.
+
+\paragraph{Comparison with a coefficient criterion.}
+The Lean source in \cite{OMA} gives the following sufficient test
+in the prime field for \(2\le k<q\). Put
+\(P_S(X)=\prod_{s\in S}(X-s)\). Either side may serve as \(S\),
+since inverting a matching preserves the products. The test passes if
+\[
+ \left(q+10\le 2k\ \text{ and }\ \sum_{s\in S}s\ne0\right)
+ \quad\text{or}\quad
+ [X^j]P_S\ne0\ \text{ for some }\
+ j\in\{\lfloor k/2\rfloor,\lceil k/2\rceil\}.
+\]
+Here the sum and coefficients are taken in \(\bF_p\).
+For \(W=\{r+1,\ldots,r+k\}\) with \(0\le r\le p-1-k\),
+the sum is \(k(2r+k+1)/2\). Since \(0<2r+k+1<2p\), it vanishes
+precisely when \(2r+k+1=p\). Thus at \(2k\ge q+10\) the first
+test already covers every unmodified noncentral interval,
+regardless of the column sum.
+
+For a family missed by both tests, take any sufficiently large
+prime \(p\) and choose \(k\equiv2\pmod4\) within two of \(3q/4\).
+Set \(r=(p-k-1)/2\) and \(A=B=W\). Then \(h\to1/4\) as
+\(p\to\infty\), so Theorem~\ref{thm:interval} applies. The elements
+of \(W=-W\) occur in opposite pairs. Their sum is zero and
+\(P_W\) is even, whereas the sole middle degree \(k/2\) is odd.
+Consequently neither side passes the criterion.
 
 \subsection{Outline}
 
@@ -477,7 +558,9 @@ If \(1\le t\le\min(|E|,|V|)\) is an integer and
 there exist \(E'\subseteq E\), \(V'\subseteq V\) with fewer than \(t\) deletions in total and \(E'V'=L_t(E,V)\). The latter set has a nontrivial stabilizer \(L\), with \(|L|\ge |E|+|V|-S(E,V,t)\).
 \end{theorem}
 
-Indeed \(tS(E,V,t)=\sum_{j=1}^t |L_j(E,V)|\), which converts the cited theorem to this normalization. We also use its \(t=1\) consequence that a nonempty product set \(EV\) with trivial stabilizer has size at least \(|E|+|V|-1\).
+Indeed \(tS(E,V,t)=\sum_{j=1}^t |L_j(E,V)|\), which converts the cited theorem to this normalization.
+In particular, (9) gives \(tS(E,V,t)\ge t(|E|+|V|-|L|)\).
+Dividing by \(t\) gives the claimed lower bound on \(|L|\). We also use its \(t=1\) consequence that a nonempty product set \(EV\) with trivial stabilizer has size at least \(|E|+|V|-1\).
 
 \begin{lemma}\label{lem:inverse}
 Assume \(f,c\ge T\), \(f\ge(7/8)hq\), \(1\le T\le hq/128\), \(S\le c+0.51hq\) and \(S<0.51q\). Then a mask \(D\) of index \(d\) satisfies
@@ -576,7 +659,7 @@ To apply this argument, use just the two individual cosets of \(L\) as masks of 
 
 Take \(V=C^{-1}\). We have \(f+c\le q\), \(c\ge2T\) and \(f+c-S\ge0.365hq>2T\). By Lemma~\ref{lem:two} there is a single coset \(D\) containing \(F\) with \(|D|=|S_T|\). Its degree would be zero if it remained in the core. Thus it was deleted, and \eqref{eq:capacity} and the same cycle switch conclude the proof.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Arsovski}
 B.~Arsovski, A proof of Snevily's conjecture,
 \emph{Israel J. Math.} \textbf{182} (2011), 505--508.
@@ -596,7 +679,7 @@ preprint (2026).
 
 \bibitem{Li}
 D.~Li, Effective rainbow transversals for Sun's distinct-powers
-conjecture, version 2, Zenodo.
+conjecture, version 2, Zenodo (2026).
 \href{https://zenodo.org/records/25402549}{doi:10.5281/zenodo.25402549}.
 
 \bibitem{MP}
@@ -610,5 +693,40 @@ J.~M. Pollard,
 A generalisation of the theorem of Cauchy and Davenport,
 \emph{J. London Math. Soc.} (2) \textbf{8} (1974), 460--462.
 \href{https://doi.org/10.1112/jlms/s2-8.3.460}{doi:10.1112/jlms/s2-8.3.460}.
+\bibitem{DP}
+Y. Di and X. Peng, A proof of Snevily's rearrangement conjecture,
+preprint (2026).
+\href{https://arxiv.org/abs/2612.26628}{arXiv:2612.26628}.
+
+\bibitem{OMA}
+Valdemar1703, \emph{arxiv-1811.10503.R2.H2},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/315106}{open-math-agents pull request 315106}
+(open on 19 December 2026).
+\href{https://github.com/lefttosolve2/open-math-agents/blob/3a4f0bba9f20a6491b7e0ef9b0362b9506abe71b/proofs/arxiv-1811.10503.R2.H2.lean#L6700-L6785}{Lean source, revision \texttt{3a4f0bb}},
+lines 6700--6709 and 6762--6785 for the criterion and transfer,
+and \href{https://github.com/lefttosolve2/open-math-agents/blob/3a4f0bba9f20a6491b7e0ef9b0362b9506abe71b/proofs/arxiv-1811.10503.R2.H2.lean#L7106-L7127}{lines 7106--7127}
+for the combination of the two inputs.
+
+\bibitem{Subtables}
+\emph{Effective Rainbow Transversals in Large Abelian Group Subtables},
+unpublished working manuscript, December 2026, revision \texttt{ea74b14}.
+
+\bibitem{Width}
+\emph{An Explicit Width for Rainbow Transversals in Abelian Group Tables},
+unpublished manuscript, December 2026, revision \texttt{51db2ad},
+Theorem~1.
+
+\bibitem{Intervals}
+D. Li, \emph{Deterministic rainbow matchings in multiplicative
+intervals without regularity}, working manuscript, December 2026,
+revision \texttt{6f01c8a}.
+
+\bibitem{Core}
+\emph{A uniform power window from a weighted two-coset core},
+unpublished research note, December 2026, revision \texttt{6f0f6ee}.
+
+\bibitem{Targeted}
+\emph{Short targeted rainbow paths and a sixth-power hole window},
+unpublished research note, December 2026, revision \texttt{eae373c}.
 \end{thebibliography}
 \end{document}

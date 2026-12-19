@@ -1,10 +1,10 @@
 # Effective near-full transversals in finite abelian groups
 
 - **Authors (equal contribution / co-first authors):** Li Derong (Hohai University, ORCID [`0009-0003-6283-1264`](https://orcid.org/0009-0003-6283-1264)) and Feng Zixuan (South China Normal University, ORCID [`0009-0005-4270-1416`](https://orcid.org/0009-0005-4270-1416))
-- **Zenodo v1.0.0 (2026-12-19, CC BY 4.0):** [`10.5281/zenodo.25412451`](https://doi.org/10.5281/zenodo.25412451) ([record](https://zenodo.org/records/25412451))
+- **Zenodo v2.0.0 (2026-12-19, CC BY 4.0):** [`10.5281/zenodo.25414077`](https://doi.org/10.5281/zenodo.25414077) ([record](https://zenodo.org/records/25414077)) — supersedes v1.0.0 ([`10.5281/zenodo.25412451`](https://doi.org/10.5281/zenodo.25412451))
 - **Concept DOI (all versions):** [`10.5281/zenodo.25412450`](https://doi.org/10.5281/zenodo.25412450)
-- **Preprint:** [`main.pdf`](main.pdf) (21 pages; SHA-256 `c6e57b34691c8d8139bc4d7aa1dd1108c2f83d0c9cf3ff40d760e297809cfbfd`)
-- **Code & evidence bundle:** [`artifact/`](artifact/) (exact contents of `li-feng-paper-a-v1-code-and-evidence.zip`, MD5 `8d90b8d6b2fe4a1f57cbf68929a9fcdd`, 19 files)
+- **Preprint:** [`main.pdf`](main.pdf) (22 pages; SHA-256 `84da44a38f684de859a4d445b4d0fb295cfc1ad7417d620bb316ed0bff4691ba`)
+- **Code & evidence bundle:** [`artifact/`](artifact/) (exact contents of `li-feng-paper-a-v2-code-and-evidence.zip`, MD5 `122113f5c87fee275151333a53902f09`, 19 files)
 
 ## Main Results
 
@@ -15,7 +15,7 @@ Let $A, B$ be arbitrary subsets of size $k = N - t$ in a finite abelian group $G
 
 ## Verification Scope
 
-- **Python checks (standard library):** `artifact/A/verify_ranges.py`, `artifact/A/verify_arcs.py`, `artifact/A/verify_beyond.py` (stdout archived in `artifact/CHECKS_A.txt`).
+- **Python checks (standard library):** `artifact/A/verify_ranges.py`, `artifact/A/verify_arcs.py`, `artifact/A/verify_beyond.py` (stdout archived in `artifact/CHECKS.txt`).
 - **Historical Lean 4.33.1 evidence only:** `artifact/A/AClient.lean`, `artifact/A/replay_lean.py`, `artifact/A/lean-replay.txt`, and `artifact/A/lean-archive/F1219_THEOREM2_NEAR_FULL_CLEAN.zip` (148 modules, Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, standard three axioms `[propext, Classical.choice, Quot.sound]`). This covers **only** the earlier free-palette existence bound ($N \ge 2^{1000}$, $1 \le t \le N^{0.5767659}$), not the new counting bounds or $N^{18/25}$ theorem in `main.pdf`.
 - **Integrity:** Verify extracted files with `sha256sum -c artifact/SHA256SUMS.txt` (18/18 entries) and companion PDF binding with `artifact/COMPANION_PDF_SHA256.txt`.
 - **Prior art:** Qualitative classification for large subsquares originates in Müyesser–Pokrovskiy (*Invent. Math.* 240, 2025, Theorems 1.1 and 1.4). Related prior distinct-powers release (v2): [`10.5281/zenodo.25402549`](https://doi.org/10.5281/zenodo.25402549).

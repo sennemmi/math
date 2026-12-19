@@ -1,4 +1,4 @@
-=== B/verify.py ===
+B/verify.py
 Width, rounding, and Fourier cost
 PASS log2(U) <= U/128 at U0 (margin 5)
 PASS H+30 <= 8/beta after multiplication by beta (margin 5070602400912917605986812821495/1267650600228229401496703205376)
@@ -88,7 +88,8 @@ PASS one fibre has > .40K elements (margin 11/4335)
 PASS outlier coefficient < 3/2 (margin 41/200)
 PASS old colours outside D exceed .36 hq (margin 15032385411/2147483648000)
 All scalar checks passed.
-=== B/verify_masks.py ===
+
+B/verify_masks.py
 Truncated deficit example passed: one outlier before the core argument
 Sparse corollary example passed
 Cyclic examples with all divisor indices from 2 to 12
