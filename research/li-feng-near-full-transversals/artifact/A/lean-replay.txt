@@ -1,0 +1,1817 @@
+Historical ZIP SHA-256 35474a8a12926e4fa1ae029e0bc0c148c4dcaba39b37dd7550a7ba67ad496c79
+Historical sources 148 axiom reports 345
+AClient.lean SHA-256 ca69a1fedf18e9c250030bbb39a30e64ef9e571c344f9d3e8fe5cdc869ace5b5
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib before HEAD 0df444a360eaa60ab8c11dca51a86af692955474
+Mathlib before worktree clean (git status --porcelain=v1 --untracked-files=all)
+Mathlib before LEAN_PATH provider .lake/build/lib/lean
+Modules in the imported project closure 134
+Each batch shares imports. Module declarations are wrapped in sections.
+AClient.lean is checked inside FullReview with its import removed.
+The standalone client import is not tested by this replay.
+Batch RestrictedReview sections 73 SHA-256 b1fd2e06b0b541cd1c8849f6c20e6eeb83b5e922c2e29bd91f249c3f82b80f12
+$ lean -j2 -o RestrictedReview.olean RestrictedReview.lean
+'DensePrime.CommonPairMain.alternating_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.CommonPairMain.coeff_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.CommonPairMain.normalized_common_pair_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveLongLedger.positive_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:296:19: warning: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_mul, zero_mul, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, fixed_card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveAgreement.fixed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveAgreement.agreement_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveAgreement.two_permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFourier.matching_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFourier.vector_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFourier.triple_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFourier.triple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFourier.exists_triple_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveEndpoint.log_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveEndpoint.log_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveEndpoint.log_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveEndpoint.near_thin_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveEntropy.log_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveEntropy.log_multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveEntropy.entropy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:631:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.PartitionIE.swap_preserves`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.PartitionIE.sum_signedTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.PartitionIE.weighted_partition_ie' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:730:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectiveDeletion.merged_product`:
+  [Fintype K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:747:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RestrictedReview.lean:747:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RestrictedReview.lean:795:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RestrictedReview.lean:795:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RestrictedReview.lean:803:69: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveDeletion.drop_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDeletion.full_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDeletion.raw_delete_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDeletion.mean_delete_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDeletion.norm_delete_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSampling.symmetric_mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSampling.exp_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSampling.marked_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSampling.unmarked_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSampling.negative_association' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:1053:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveExposure.occ_two`:
+  [CommGroup H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:1083:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveExposure.occ_sum`:
+  [CommGroup H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:1085:12: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [occ]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveExposure.choose_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveExposure.occ_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:1162:5: warning: Variable name `hhole` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hhole
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DensePrime.EffectiveHighConstants.support_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveHighConstants.log_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveHighConstants.profile_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:1234:73: warning: This simp argument is unused:
+  Multiset.mem_replicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveInvolutionPacks.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveInvolutionPacks.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveInvolutionPacks.main_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:1310:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMarkings.cut_injective`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:1321:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMarkings.cut_surjective`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveMarkings.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMarkings.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:1404:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMirror.degree_one`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:1420:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMirror.low_witness`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:1429:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMirror.high_witness`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveMirror.collision_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMirror.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:1507:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RestrictedReview.lean:1522:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RestrictedReview.lean:1522:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RestrictedReview.lean:1537:45: warning: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [D, Function.iterate_zero_apply, Nat.cast_one, Nat.cast_zero, zero_add] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RestrictedReview.lean:1537:64: warning: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [D, Function.iterate_zero_apply, id_eq, Nat.cast_one, zero_add] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RestrictedReview.lean:1562:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DensePrime.EffectiveMoment.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.difference_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.moment_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveWeightedLLL.loss_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveWeightedLLL.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveWeightedLLL.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.TwoPartitionTU.det_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.TwoPartitionTU.minor_det_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:1865:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RestrictedReview.lean:1971:56: warning: exponent 358 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'DensePrime.EffectiveWeights.fourier_weight_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveWeights.true_pair_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:2003:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveRestriction.extend`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:2045:70: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cond]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RestrictedReview.lean:2047:66: warning: This simp argument is unused:
+  Finset.card_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cc, ← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one, fix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveRestriction.fibre_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRestriction.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMissingFourier.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMissingFourier.singleton_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:2171:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveRowEnergy.rows`:
+  [DecidableEq G]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:2211:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveRowEnergy.product_bound`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveRowEnergy.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRowEnergy.quadratic_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRowEnergy.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:2256:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveTorus.count_le`:
+  [DecidableEq K]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:2264:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectiveTorus.fibre_prod`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveTorus.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveHighConstants.choose_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveHighConstants.binomial_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.log_choose_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRadii.norm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRadii.radii_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRadii.factorial_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRadii.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:2518:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSamplingPoint.reindex`:
+  [DecidableEq K]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:2550:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSamplingPoint.hole_sum`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveSamplingPoint.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSamplingPoint.trivial_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSamplingPoint.hole_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSampling.tail_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSampling.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:2674:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveExceptional.outside_compl`:
+  [Fintype H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveExceptional.fixed_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveExceptional.exceptional_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:2778:15: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg nq] at drop merged
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveExposure.cap_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveExposure.inverse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveHighConstants.endpoint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddleConstants.logs_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddleConstants.small_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:3080:52: warning: This simp argument is unused:
+  Y
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dY, Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveMoment.c_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.c_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.trunc_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:3135:69: warning: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [act, Matrix.one_apply, Matrix.smul_apply, mul_ite, ite_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.TUAbelianFiber.act_injective_of_unit_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.TUAbelianFiber.fiber_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:3213:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCanonicalForcing.sparse_move`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveCanonicalForcing.sparse_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCanonicalForcing.nonneighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:3300:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCycleExpansion.slot_perm`:
+  [Fintype I]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:3304:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCycleExpansion.preserves_cycle`:
+  [DecidableEq I]
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveCycleExpansion.invariant_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCycleExpansion.injection_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:3417:28: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Dual, AddChar.card_eq, ZMod.card, nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RestrictedReview.lean:3445:10: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_prod, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hr _)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RestrictedReview.lean:3451:12: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, AddChar.norm_apply, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hr j)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveCoefficient.coeff_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCoefficient.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCoefficient.group_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMultiplicity.fiberEquivs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMultiplicity.realizer_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:3543:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectiveProfile.accumulate_two`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:3584:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectiveProfile.push_singletons`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveProfile.two_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveProfile.singleton_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDirections.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDirections.character_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:3738:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveExposure.swap_cons`:
+  [CommGroup H]
+  [DecidableEq H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup H] [DecidableEq H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveExposure.guarded_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:3806:5: warning: Variable name `R0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _R0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DensePrime.EffectiveMiddleConstants.generic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddleConstants.exceptional_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddleConstants.endpoint_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddleConstants.middle_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4006:49: warning: This simp argument is unused:
+  A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveMoment.positive_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePointScalar.step_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePointScalar.first_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePointScalar.overhead_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4160:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveFiber.free_bijective`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveFiber.free_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFiber.fiber_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePermutationLLL.forcing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePermutationLLL.avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4335:10: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveMarkedCount.liftEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMarkedCount.number_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMarkedCount.triple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4378:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveOrbit.same_count`:
+  [DecidableEq K]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:4420:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveOrbit.swap_perm`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveOrbit.same_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveOrbit.perm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveOrbit.swap_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4450:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectiveProfile.prod_log`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveProfile.log_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveProfile.log_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4538:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectiveSamplingPoint.merged_eval`:
+  [Fintype K]
+  [DecidableEq K]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [DecidableEq K] [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:4552:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectiveSamplingPoint.count_sum`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveSamplingPoint.guarded_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePointScalar.cost_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4702:54: warning: Variable name `small` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _small
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RestrictedReview.lean:4731:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RestrictedReview.lean:4731:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'DensePrime.EffectivePointScalar.second_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4829:8: warning: This simp argument is unused:
+  Finset.prod_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveFibreParseval.product_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFibreParseval.exact_selected_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:4853:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMirrorLoad.neighbour_budget`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveMirrorLoad.neighbour_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMirrorLoad.mirror_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveClasses.class_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveClasses.positive_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:5004:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveHigh.sum_count`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveHigh.sum_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveHigh.raw_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:5046:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSamplingPoint.F_zero`:
+  [DecidableEq K]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:5084:8: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RestrictedReview.lean:5084:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'DensePrime.EffectiveSamplingPoint.F_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSamplingPoint.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+RestrictedReview.lean:5145:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RestrictedReview.lean:5145:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RestrictedReview.lean:5145:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DensePrime.EffectivePointScalar.cost_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:5196:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RestrictedReview.lean:5197:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RestrictedReview.lean:5188:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectivePivot.basis_columns`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectivePivot.minor_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:5283:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RestrictedReview.lean:5295:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DensePrime.EffectiveMirrorWeights.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMirrorWeights.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMirrorWeights.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveHigh.entropy_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveProfileMass.profiles_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveProfileMass.sum_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSamplingPoint.capped_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:5616:8: warning: This simp argument is unused:
+  Finset.prod_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveFibreRational.independent_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFibreRational.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveAllCycleCount.fibre_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveAllCycleCount.all_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveAllCycleCount.marked_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:5753:8: warning: automatically included section variable(s) unused in theorem `_private.RestrictedReview.0.DensePrime.EffectiveHighArc.count_inj`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveHighArc.class_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:5860:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSupport.support_sum`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveSupport.support_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:5933:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveIncidenceRows.signed`:
+  [Fintype R]
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:5948:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveIncidenceRows.indep_of_anchor`:
+  [Fintype R]
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:5988:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveIncidenceRows.rep_exists`:
+  [Fintype R]
+  [DecidableEq R]
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:6008:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DensePrime.EffectiveIncidenceRows.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveIncidenceRows.indep_of_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveIncidenceRows.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:6046:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSquareRows.hat_cap`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:6053:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSquareRows.factor_nonneg`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RestrictedReview.lean:6092:14: warning: This simp argument is unused:
+  Finset.prod_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, W0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveSquareRows.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:6144:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DensePrime.EffectiveHighArc.high_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:6218:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveIncidenceRank.closed_sum`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveIncidenceRank.closed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveIncidenceRank.rank_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview.lean:6311:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveNestedRows.independent_dimension`:
+  [Fintype R]
+  [DecidableEq R]
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveNestedRows.choose_bases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRankedMass.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+RestrictedReview exit code 0
+Batch FullReview sections 76 SHA-256 c7c1201e34881556fc7cda6c2feaf07be5c9fb3b476fe770836a5272d2d879a6
+$ lean -j2 -o FullReview.olean FullReview.lean
+FullReview.lean:23:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.AbelianBalance.choose_outside`:
+  [AddCommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:32:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.AbelianBalance.image_card_le`:
+  [AddCommGroup G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:112:0: warning: automatically included section variable(s) unused in theorem `DensePrime.AbelianBalance.distinct_pair_sum_iff`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.AbelianBalance.doubling_fiber_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.AbelianBalance.pair_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.AbelianBalance.distinct_pair_sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.AbelianBalance.triple_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.AbelianBalance.pair_finset_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.AbelianBalance.triple_finset_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:228:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveShortComponents.side_capacity`:
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:251:51: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extra, Finset.sum_add_distrib]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveShortComponents.side_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveShortComponents.closed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveShortComponents.rank_ledger' depends on axioms: [propext, Quot.sound]
+'DensePrime.EffectiveShortComponents.short_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.SparseParseval.sparse_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.SparseParseval.normalized_sparse_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:435:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMissing.zero_iff`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:443:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMissing.one`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveMissing.near_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMissing.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMissing.reflected_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMissing.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:561:15: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'DensePrime.EffectiveSparse.exact_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:625:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveColourBalance.used_sum`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveColourBalance.used_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveColourBalance.missing_of_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:675:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveMissing.mem_drop`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:726:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveMissing.erase_cost`:
+  [AddCommGroup G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveMissing.all_proper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:833:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSamplingPoint.sparse_eq_sample`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveSamplingPoint.sparse_eq_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:874:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCycleFourier.complement`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:888:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCycleFourier.true_block`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:914:44: warning: This simp argument is unused:
+  Equiv.coe_toEmbedding
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.Embedding.trans_apply, Fintype.card_coe, d, Function.Embedding.coeFn_mk] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:916:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:916:37: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:916:25: warning: Unused tactic linter: `congr 2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullReview.lean:916:37: warning: Unused tactic linter: `try apply Subsingleton.elim` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'DensePrime.EffectiveCycleFourier.marked_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCycleFourier.true_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCycleFourier.normalized_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:950:42: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FullReview.lean:994:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveBias.char_bound`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveBias.endpoint_low_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveBias.balanced_low_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.sqrt_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.from_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:1184:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMarkedSpectrum.term_good`:
+  [DecidableEq I]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:1193:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMarkedSpectrum.term_bad`:
+  [DecidableEq I]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveMarkedSpectrum.term_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMarkedSpectrum.term_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMarkedSpectrum.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMoment.sparse_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.generic_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.free_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:1353:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveWord.norm_shift`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:1373:49: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [φ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:1388:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveWord.relative_nontrivial`:
+  [DecidableEq K]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:1393:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveWord.relative_inj`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveWord.norm_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveWord.norm_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveWord.relative_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.overhead_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.choose_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:1496:39: warning: Variable name `hη` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FullReview.lean:1536:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveMiddle.few_outliers`:
+  [Fintype K]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveMiddle.generic_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.exceptional_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:1600:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveWord.one_label`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:1625:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveWord.labels`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveWord.one_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveWord.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.generic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.exceptional_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.class_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:1806:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePartitionRank.left_row`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype L]
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype L] [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:1812:55: warning: This simp argument is unused:
+  m
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [matrix, coeff, left, right, h, s, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:1812:59: warning: This simp argument is unused:
+  s
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [matrix, coeff, left, right, m, h, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:1814:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:1814:80: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:1814:66: warning: Unused tactic linter: `split_ifs` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullReview.lean:1814:80: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullReview.lean:1816:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePartitionRank.right_row`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype L]
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype L] [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:1822:55: warning: This simp argument is unused:
+  m
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [matrix, coeff, left, right, h, s, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:1822:59: warning: This simp argument is unused:
+  s
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [matrix, coeff, left, right, m, h, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:1824:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:1824:80: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:1824:66: warning: Unused tactic linter: `split_ifs` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullReview.lean:1824:80: warning: Unused tactic linter: `simp_all` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullReview.lean:1826:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePartitionRank.exact_rank`:
+  [Fintype L]
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectivePartitionRank.exact_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePartitionRank.increment_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.fixed_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:1947:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveClosedSupports.left_vertex`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype L]
+  [Fintype R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype L] [Fintype R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:1953:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveClosedSupports.right_vertex`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype L]
+  [DecidableEq L]
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype L] [DecidableEq L] [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2017:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveClosedSupports.right_disjoint`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype L]
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype L] [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2023:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveClosedSupports.left_disjoint`:
+  [Fintype I]
+  [DecidableEq I]
+  [Fintype L]
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [Fintype L] [Fintype R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2032:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullReview.lean:2043:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DensePrime.EffectiveClosedSupports.through_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveClosedSupports.through_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveClosedSupports.closed_le_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveClosedSupports.closed_le_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:2077:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCoupledRows.weight_nonneg`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2080:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCoupledRows.weight_sq`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2124:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveCoupledRows.active_singleton`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2135:52: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DensePrime.EffectiveCoupledRows.front_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCoupledRows.two_fronts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCoupledRows.third_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCoupledRows.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMiddle.middle_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:2340:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullReview.lean:2341:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DensePrime.EffectiveCleanComponents.clean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:2438:80: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_add_distrib, allD]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:2451:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullReview.lean:2452:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DensePrime.EffectivePairComponents.total_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairComponents.isolated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairComponents.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairComponents.two_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:2510:37: warning: This simp argument is unused:
+  a
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rawMatrix, coeff, left, right, s, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:2510:39: warning: This simp argument is unused:
+  s
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rawMatrix, coeff, left, right, a, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:2516:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveDiagramRows.sum_prod_chars`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2607:8: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveDiagramRows.left_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramRows.right_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramRows.signed_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramRows.front_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramRows.term_norm_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:2645:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveArcJoin.norm_term`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2646:56: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [term, mass]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveArcJoin.discarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveArcJoin.matching_of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveArcJoin.rainbow_of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:2813:5: warning: Variable name `R0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _R0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DensePrime.EffectiveThousand.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:2897:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveFourSlots.cost`:
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:2963:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveFourSlots.slot_card`:
+  [Fintype V]
+  [Fintype U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [Fintype U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:3003:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullReview.lean:3004:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DensePrime.EffectiveFourSlots.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFourSlots.slot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFourSlots.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramMass.diagram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramRank.good_rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramRank.good_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramRank.rank_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:3227:8: warning: automatically included section variable(s) unused in theorem `_private.FullReview.0.DensePrime.EffectiveMajorShift.phase_as_product`:
+  [Fintype K]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:3255:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMajorShift.unique_background`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveMajorShift.coeff_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMajorShift.balanced_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMajorShift.remove_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveNearReduction.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveNearReduction.endpoint_missing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveNearReduction.choose_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveNearReduction.near_full_of_low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.endpoint_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.middle_data_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.fixed_defect_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.middle_arc_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:3750:46: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+FullReview.lean:3763:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:3763:10: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'DensePrime.EffectiveTiltEndpoint.bias_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveTiltEndpoint.losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveTiltEndpoint.factorial_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveTiltEndpoint.long_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFootprints.footprint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFootprints.good_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFootprints.actual_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:3950:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMajorSupport.exact_support`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:3956:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMajorSupport.extend_inj`:
+  [Fintype K]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:3963:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveMajorSupport.coeff_extend`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:4030:49: warning: This simp argument is unused:
+  Ne.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, e, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveMajorSupport.coeff_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMajorSupport.exact_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveMajorSupport.split_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.discarded_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.matching_of_low_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.rainbow_of_low_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveThousand.near_full_of_low_bound_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:4211:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:4211:46: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'DensePrime.EffectivePairCover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairCover.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairCover.small_count' depends on axioms: [propext, Quot.sound]
+'DensePrime.EffectivePairCover.short_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:4329:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveDiagramPower.budget_log`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:4380:26: warning: This simp argument is unused:
+  Real.log_rpow np0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.log_pow, bad_card, ys, zs, Nat.cast_sub ss, Nat.cast_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveDiagramPower.rank_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramPower.bad_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramPower.budget_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDiagramPower.raw_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:4422:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveUsedSlots.sum_block`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:4468:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FullReview.lean:4479:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+FullReview.lean:4480:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DensePrime.EffectiveUsedSlots.sum_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveUsedSlots.complement_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveUsedSlots.pair_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveUsedSlots.two_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:4521:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCommonPairSum.paired`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:4539:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+FullReview.lean:4540:54: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:4540:54: warning: Unused tactic linter: `simp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullReview.lean:4587:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCommonPairSum.signed_pairs`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveCommonPairSum.one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCommonPairSum.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCommonPairSum.signed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:4625:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveLowExpansion.outside_count`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:4649:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DensePrime.EffectiveLowExpansion.outside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveLowExpansion.low_word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveLowExpansion.low_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveLowExpansion.marked_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:4823:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'DensePrime.EffectiveOddBudget.same_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveOddBudget.per_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:4934:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSplitCycles.blockL`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:4952:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSplitCycles.blockR`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:4977:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSplitCycles.expression`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveSplitCycles.orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSplitCycles.blockL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSplitCycles.blockR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSplitCycles.term_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFallingAll.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveFallingAll.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:5119:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveAbsoluteLayer.raw_cast`:
+  [Fintype G]
+  [DecidableEq G]
+  [DecidableEq I]
+  [DecidableEq J]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] [DecidableEq I] [DecidableEq J] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveAbsoluteLayer.raw_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveAbsoluteLayer.raw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveAbsoluteLayer.raw_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveAbsoluteLayer.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:5309:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:5309:35: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'DensePrime.EffectiveActualLedger.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:5369:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveRelabel.block_mapped`:
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveRelabel.orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRelabel.set_mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRelabel.term_mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveRelabel.face_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:5423:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveNormalizedCover.candidate_nonneg`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveNormalizedCover.candidate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveNormalizedCover.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:5460:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:5460:8: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullReview.lean:5465:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSupportWeights.empty`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:5471:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveSupportWeights.group`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveSupportWeights.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSupportWeights.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveSupportWeights.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:5528:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveResidualPower.real_mass`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveResidualPower.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveResidualPower.real_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveResidualPower.per_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:5614:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePeel.ext`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:5668:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePeel.actions`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectivePeel.actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePeel.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:5754:5: warning: Variable name `bias` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bias
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DensePrime.EffectiveLowNorm.balanced_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveResidualSum.negPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveResidualSum.orbit_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveResidualSum.true_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6037:4: warning: Try `simp at m` instead of `simpa using m`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+FullReview.lean:6063:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePeelSupports.layout`:
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectivePeelSupports.none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePeelSupports.two_if_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePeelSupports.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6113:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePeelMass.pair_face`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6122:20: warning: This simp argument is unused:
+  Fintype.prod_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:6135:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FullReview.lean:6145:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePeelMass.one_real`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6170:27: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, v, w, coords, p, Complex.norm_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:6170:36: warning: This simp argument is unused:
+  Complex.norm_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, v, w, coords, p, norm_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullReview.lean:6170:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DensePrime.EffectivePeelMass.pair_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePeelMass.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6210:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveDistinguished.wn`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveDistinguished.wn' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6269:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FullReview.lean:6317:13: warning: This simp argument is unused:
+  U
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_const, Finset.card_powersetCard, Finset.card_univ, nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'DensePrime.EffectiveDistinguished.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveDistinguished.raw_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6344:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveNormalizedCover.sum_w`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6347:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveNormalizedCover.sum_f`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6355:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FullReview.lean:6406:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DensePrime.EffectiveNormalizedCover.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveNormalizedCover.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveNormalizedCover.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveNormalizedCover.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveCoverTail.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectiveTrueLow.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6574:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCompleteBridge.image_holes`:
+  [AddCommGroup G]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup G] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6583:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectiveCompleteBridge.image_sum`:
+  [Fintype G]
+  [DecidableEq G]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectiveCompleteBridge.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.nearFull_abelian_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.nearFull_abelian_effective_iff_not_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+"4.33.1"
+'IndependentCheck.missingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentCheck.exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+@missingSet : ∀ {G : Type u_2} [inst : AddCommGroup G] [inst_1 : Fintype G] [DecidableEq G] (A B : Finset G) (t : ℕ),
+  0 < t →
+    2 ^ 1000 ≤ Fintype.card G →
+      ↑t ≤ ↑(Fintype.card G) ^ (5767659 / 10000000) →
+        A.card + t = Fintype.card G →
+          B.card + t = Fintype.card G →
+            ((∃ e, Function.Injective fun x => ↑x + ↑(e x)) ↔
+              ∃ Z, Z.card = t ∧ ∑ z ∈ Z, z = ∑ x, x - ∑ x ∈ A, x - ∑ x ∈ B, x)
+@exception : ∀ {G : Type u_2} [inst : AddCommGroup G] [inst_1 : Fintype G] [DecidableEq G] (A B : Finset G) (t : ℕ),
+  0 < t →
+    2 ^ 1000 ≤ Fintype.card G →
+      ↑t ≤ ↑(Fintype.card G) ^ (5767659 / 10000000) →
+        A.card + t = Fintype.card G →
+          B.card + t = Fintype.card G →
+            ((∃ e, Function.Injective fun x => ↑x + ↑(e x)) ↔
+              ¬((∀ (x : G), x + x = 0) ∧ t = 2 ∧ ∑ x, x - ∑ x ∈ A, x - ∑ x ∈ B, x = 0))
+FullReview.lean:6724:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairIdentity.raw_one`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6760:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairIdentity.rem_norm`:
+  [DecidableEq G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectivePairIdentity.exact_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairIdentity.rem_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6783:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairConvolution.cross`:
+  [CommGroup D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6800:30: warning: Variable name `an` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _an
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'DensePrime.EffectivePairConvolution.on_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairConvolution.one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairConvolution.two_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6856:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairMass.box_add`:
+  [CommGroup D]
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup D] [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6859:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairMass.subset`:
+  [CommGroup D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6866:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairMass.swap12`:
+  [CommGroup D]
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup D] [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6869:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairMass.swap23`:
+  [CommGroup D]
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup D] [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6889:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairMass.allsplit`:
+  [CommGroup D]
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup D] [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectivePairMass.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:6954:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairDiagonal.wedge`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6970:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairDiagonal.rpos`:
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:6973:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairDiagonal.point`:
+  [Fintype D]
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] [DecidableEq D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'DensePrime.EffectivePairDiagonal.package' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:7064:0: warning: automatically included section variable(s) unused in theorem `DensePrime.EffectivePairResidual.cap`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FullReview.lean:7106:15: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:7109:15: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FullReview.lean:7106:15: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FullReview.lean:7109:15: warning: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'DensePrime.EffectivePairResidual.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairResidual.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairResidual.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairClosure.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview.lean:7217:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FullReview.lean:7218:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DensePrime.EffectivePairSmall.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DensePrime.EffectivePairSmall.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview exit code 0
+Mathlib after HEAD 0df444a360eaa60ab8c11dca51a86af692955474
+Mathlib after worktree clean (git status --porcelain=v1 --untracked-files=all)
+Mathlib after LEAN_PATH provider .lake/build/lib/lean
+Matched axiom reports 345/345
+Checked IndependentCheck.missingSet ['Classical.choice', 'Quot.sound', 'propext']
+Checked IndependentCheck.exception ['Classical.choice', 'Quot.sound', 'propext']
+PASS grouped replay

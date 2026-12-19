@@ -1,0 +1,325 @@
+\section{Low frequencies and marked cycles}\label{sec:diagrams}
+
+Write \(H_i=G\setminus E_i\), so \(|H_i|=t\) and \(H_3=Z\).
+The three lists are balanced, in the sense that
+\(\sum_{x\in E_1}x+\sum_{x\in E_2}x=\sum_{x\in E_3}x\).
+We write \(1\) for the trivial character, and use
+\(\widehat H(\chi)=\sum_{x\in H}\chi(x)\).
+The falling factorial is \((k)_m=k(k-1)\cdots(k-m+1)\), with
+\((k)_0=1\). In this section \(0\le M<k/2\) can be any integer.
+
+\subsection{Removing the most frequent character}
+
+Let \(S_{\rm low}\) be the contribution to the normalized sum \(S\)
+from words in which some character occurs at least \(k-M\) times.
+That character is unique. Dividing all entries by it gives a word with
+exactly \(m\le M\) nontrivial entries. Indeed, multiplying all entries
+of a word by a fixed character \(\psi\) multiplies \(F_{E_i}\) by
+\(\psi(\sum_{x\in E_i}x)\). The product of the first two factors and
+the conjugate of the third is invariant by balance. Every reduced word
+has exactly \(N\) preimages, cancelling the factor \(1/N\) in \(S\).
+
+Put \(\mathcal X=\widehat G\setminus\{1\}\), and for
+\(\boldsymbol\chi\in\mathcal X^m\) set
+\[
+ L_i(\boldsymbol\chi)=
+ \sum_{\phi:[m]\hookrightarrow E_i}
+       \prod_{\nu=1}^m\chi_\nu(\phi(\nu)).
+\]
+Each injection has \((k-m)!\) completions to a bijection. The positions
+of the \(m\) entries can be chosen in \(\binom{k}{m}\) ways.
+Consequently, writing the arguments of the \(L_i\) implicitly,
+\begin{equation}\label{eq:support-reduction}
+ S_{\rm low}=
+ \sum_{m=0}^M\frac{1}{m!(k)_m^2}
+ \sum_{\boldsymbol\chi\in\mathcal X^m}
+ L_1L_2\overline{L_3}.
+\end{equation}
+The empty support contributes one.
+
+\subsection{The expansion and common pairs}
+
+For a permutation \(\pi\) of the positions, call the support of each of
+its cycles a block, including cycles of length one. For a block \(Q\)
+write \(\chi_Q=\prod_{\nu\in Q}\chi_\nu\). The identity
+\begin{equation}\label{eq:partition}
+ L_i=\sum_{\pi\in\mathfrak S_m}\operatorname{sgn}(\pi)
+ \prod_{Q\text{ a cycle of }\pi}
+ \left(N\mathbf 1_{\chi_Q=1}-\widehat H_i(\chi_Q)\right)
+\end{equation}
+follows from character orthogonality and cancellation. In fact the
+factor in parentheses equals \(\sum_{x\in E_i}\chi_Q(x)\).
+After expanding that expression the coefficient of a map
+\(\phi:[m]\to E_i\), with its character product, is the sum of
+the signs of all permutations preserving its fibres. If some fibre has
+at least two elements, multiplication by a transposition inside it
+pairs opposite signs. For injections only the identity survives.
+
+Mark each cycle \emph{good} when taking its first summand in
+\eqref{eq:partition}, and \emph{bad} when taking the second.
+A diagram on \(r\) labelled positions is an ordered triple of such
+marked permutations. Its value \(V(\boldsymbol\chi)\) is the product
+of the three marked terms, including the permutation signs and
+conjugating the third term. A good singleton has zero weight on
+\(\mathcal X^r\), so it may always be omitted. Crucially, a bad cycle
+with \(\chi_Q=1\) still contributes \(-t\). The marks record an
+algebraic expansion, and both choices occur at the trivial character.
+
+A \emph{common pair} is a two-element block marked good in all three
+permutations. Call a diagram \emph{residual} if it has no common pair.
+For such diagrams define the signed and absolute sums
+\[
+ U_r=\frac{\displaystyle\sum_{\rm residual}
+                  \sum_{\boldsymbol\chi\in\mathcal X^r}V(\boldsymbol\chi)}
+               {r!\,N^{2r}},
+ \qquad
+ A_r=\frac{\displaystyle\sum_{\rm residual}
+                  \sum_{\boldsymbol\chi\in\mathcal X^r}|V(\boldsymbol\chi)|}
+               {r!\,N^{2r}}.
+\]
+Here \(U_0=A_0=1\) and \(|U_r|\le A_r\).
+Let \(D_r\) denote the absolute sum with the same normalization over
+all diagrams. The estimates below retain the signs of the common pairs.
+
+\begin{lemma}\label{lem:pair-cover}
+For \(0\le2j\le m\) put
+\[
+ W_{m,j}=(1-1/N)^j\left(\frac{N^m}{(k)_m}\right)^2,\qquad
+ T=\left(\frac{N^M}{(k)_M}\right)^2,\qquad J_0=\lfloor M/2\rfloor.
+\]
+Then
+\begin{equation}\label{eq:common-pair-exact}
+ S_{\rm low}=\sum_{\substack{r,j\ge0\\r+2j\le M}}
+       \frac{(-1)^j}{2^j j!}\,W_{r+2j,j} U_r .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:low-majorant}
+ \left|S_{\rm low}-e^{-1/2}\right|
+ \le e^{1/2}\left(T-1+\frac{J_0}{N}+T\sum_{r=1}^M A_r\right)
+       +\frac{1}{2^{J_0+1}(J_0+1)!}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Common pairs are disjoint. Removing all of them leaves a unique
+residual diagram. For \(m=r+2j\) there are
+\(m!/(r!\,2^j j!)\) ways to choose the pairs. Relabel the remaining
+positions in increasing order. On each pair a nontrivial character
+can be chosen freely in the first position and its inverse is forced
+in the second. This gives \(N-1\) choices even for groups with
+elements of order two. The three transpositions give sign \(-1\),
+and the block factors contribute \(N^3\). The contribution of a pair
+after summing its two characters is therefore \(-(N-1)N^3\).
+Substituting in \eqref{eq:support-reduction} proves
+\eqref{eq:common-pair-exact}. The same decomposition gives
+\(D_m=\sum_{r+2j=m}(1-1/N)^j A_r/(2^j j!)\).
+
+Each \(W_{m,j}\) lies between \(1-j/N\) and \(T\), since
+\(N^m/(k)_m\) increases with \(m\). For \(r=0\) replace the weights
+by one at a cost at most \(e^{1/2}(T-1+J_0/N)\) and apply the
+alternating series bound. The part with \(r>0\) has absolute value
+at most \(e^{1/2}T\sum_{r=1}^M A_r\).
+\end{proof}
+
+For later use, if \(k=N-t\) and \(M(t+M)<N\), then
+\begin{equation}\label{eq:falling-correction}
+ T\le\left(1-\frac{M(t+M)}{N}\right)^{-2}.
+\end{equation}
+Indeed \((k)_M/N^M\) is the product of \(1-(t+i)/N\) for
+\(0\le i<M\), bounded below by one minus the sum of the subtracted
+terms.
+
+\subsection{Incidence matrices and the character sum}
+
+Fix a diagram on \(r\ge1\) positions with no good singleton. Call the
+first two permutations the front layers. In front layer \(i\), denote
+the numbers of good and bad blocks by \(g_i,u_i\), and put
+\(g=g_1+g_2,\ u=u_1+u_2\). In the third layer denote these numbers
+by \(h,v\), with \(s_3\) of the \(v\) bad blocks singletons.
+
+For each \(i=1,2\), form a graph with all blocks of layer \(i\) on
+the left and all blocks of layer three on the right. Position \(\nu\)
+gives an edge between the two blocks containing it. Parallel edges
+are allowed. Orient each edge from right to left, so the incidence
+matrix has a positive entry on the left and a negative entry on the
+right. First retain just the rows for good vertices on both sides.
+Then adjoin the rows for the bad vertices on the left. Write
+\(\rho_i\) for the first rank and \(d_i\) for the increase in rank,
+both over \(\mathbb Q\).
+
+At either stage a component is \emph{closed} if all its vertices have
+been retained. Equivalently, identify all omitted vertices with one
+extra ground vertex and count the components disjoint from it.
+Let \(C_i\) and \(B_i\) count the closed components before and after
+adjoining the bad left vertices. Define
+\[
+ C=C_1+C_2,\quad B_*=B_1+B_2,\quad
+ \rho=\rho_1+\rho_2,\quad d=d_1+d_2.
+\]
+A relation on retained rows extends by zeros to a relation on the
+full matrix. Its coefficients must agree across every edge. Thus
+each closed component gives exactly one independent relation and
+all other components give none. In particular
+\begin{equation}\label{eq:diagram-ranks}
+ \rho=g+2h-C,\qquad d=u+C-B_* .
+\end{equation}
+
+We will also use the following integral property. Every square minor
+of either incidence matrix has determinant \(0,1\) or \(-1\).
+Expand along a column with at most one nonzero entry and use
+induction. If each column has two nonzero entries, the sum of the rows
+vanishes. Consequently any choice of \(b\) independent rows defines
+a surjective map \(\widehat G^r\to\widehat G^b\) with all fibres of
+size \(N^{r-b}\). Indeed choose \(b\) columns with determinant
+\(\pm1\). Once the other variables are fixed, the chosen variables
+are recovered using the integer inverse matrix. Here a row
+\((a_\nu)\) acts by \(\prod_\nu\chi_\nu^{a_\nu}\), so this argument
+applies to abelian groups of every exponent.
+
+\begin{lemma}\label{lem:raw-exp}
+Suppose \(1\le t\le N^a\) and
+\(\lvert\widehat H_3(\chi)\rvert\le N^{a/2+\xi}\) for \(\chi\ne1\).
+Then the weight of a fixed diagram satisfies
+\begin{align}
+ N^{-2r}\sum_{\boldsymbol\chi\in\mathcal X^r}|V(\boldsymbol\chi)|
+   &\le N^{E_{\rm raw}},\label{eq:raw-mass}\\
+ E_{\rm raw}
+   &=g+h-r-\rho/2+a(u+v-d/2-s_3)+(a/2+\xi)s_3 .
+   \label{eq:raw-exp}
+\end{align}
+The factorial in the definition of \(A_r\) is still to be applied.
+\end{lemma}
+\begin{proof}
+For \(i=1,2\) let \(Y_i(\boldsymbol\chi)\) be the indicator that
+all good blocks in layers \(i\) and three have trivial character
+product, times the product of
+\(\lvert\widehat H_i(\chi_Q)\rvert\) over the bad blocks \(Q\)
+in layer \(i\). A third-layer singleton has a nontrivial character
+on \(\mathcal X^r\). For every other bad block of that layer use
+the bound \(t\), since its character product could be trivial.
+Thus
+\[
+ |V(\boldsymbol\chi)|
+ \le N^{g+h}N^{(a/2+\xi)s_3}t^{v-s_3}
+       Y_1(\boldsymbol\chi)Y_2(\boldsymbol\chi).
+\]
+Apply Cauchy--Schwarz and extend the two sums of squares to all words
+in \(\widehat G^r\). In graph \(i\), take a row basis of the good
+rows and extend it by \(d_i\) bad left rows. Keep the constraints
+on the basis good rows. Bound the \(u_i-d_i\) unselected bad factors
+by \(t\). The chosen good rows must take value 1, and we may sum the
+chosen bad rows freely over their values. The fibre count gives
+\begin{align*}
+ \sum_{\widehat G^r}Y_i^2
+ &\le t^{2(u_i-d_i)}N^{r-\rho_i-d_i}
+        \left(\sum_{\chi\in\widehat G}|\widehat H_i(\chi)|^2\right)^{d_i}\\
+ &=N^{r-\rho_i}t^{2u_i-d_i}.
+\end{align*}
+The last equality follows by summing
+\(\chi(x)\overline{\chi(y)}\) over the characters for
+\(x,y\in H_i\), which gives \(Nt\) in total. Taking square roots,
+multiplying and dividing by \(N^{2r}\) proves the claim, since
+\(d\le u\) and \(s_3\le v\).
+\end{proof}
+
+\begin{remark}
+On two positions with inverse characters, consider the diagram where
+all three permutations transpose the positions and exactly one
+transposition is marked bad. If the bad block is in a front layer, its
+row is dependent on the third good row and gives no increase of rank.
+If it is in the third layer, it has size two and costs \(t\).
+In either case the normalized absolute weight before the factorial is
+\((N-1)t/N^2\). The diagram remains in \(A_2\).
+\end{remark}
+
+\subsection{Constraints on the components}
+
+Assume from here on that the diagram is residual and has no good
+singleton. Write
+\[
+ w=2r-2g-u,\qquad F=2h-B_*,\qquad R_3=r+s_3-2h-2v.
+\]
+Thus \(w\) is the total excess length of the front cycles over
+length two for good cycles and length one for bad cycles.
+In layer three \(R_3\) is the sum of the lengths in excess of two
+over all nonsingleton cycles. In particular \(R_3\ge0\).
+We will use \(P=2r-g-h-u-v\), which can have either sign.
+
+\begin{lemma}\label{lem:slacks}
+The following seven quantities are nonnegative, in the order displayed.
+\begin{equation}\label{eq:slacks}
+\begin{gathered}
+ w,\qquad F,\qquad d,\qquad
+ 2r-g-2h-2v+s_3+C-B_*,\\
+ r+h-2v+s_3-2C,\qquad 2r-u+2h-4C,\qquad s_3 .
+\end{gathered}
+\end{equation}
+Also \(C\le g\) and \(s_3\le r-2h\).
+\end{lemma}
+\begin{proof}
+The inequalities involving \(w,d,s_3\) and \(r-2h-s_3\) follow
+from their definitions. Every closed component contains a vertex on
+each side, giving \(C\le g\) before the extension and \(B_*\le2h\)
+afterwards.
+
+Let \(q\) be the number of positions in good third-layer blocks.
+Then \(q\le r-2v+s_3\). In graph \(i\), each newly closed component
+contains a bad left block. Sum the lengths of its left blocks,
+subtracting two for every good left block. Call the result \(L'\).
+Sum the lengths of its right blocks, subtracting two for every
+right block, to obtain \(R'\). Both numbers are nonnegative and
+\(L'\ge1\). The two original length sums count the same edges, so
+\(L'+R'\) is even and at least two. Summing over newly closed
+components gives
+\[
+ 2(B_i-C_i)\le (r-2g_i)+(q-2h).
+\]
+Add the inequalities for \(i=1,2\) and use the bound on \(q\).
+This proves the fourth inequality.
+
+For the fifth, let \(p\) count the good pairs in the third layer
+and \(b_i\) count the original closed components in graph \(i\)
+having just one right vertex. Then \(2C_i\le h+b_i\). A good pair
+can be this sole right vertex in at most one graph. Indeed, all its
+edges must meet good left blocks of size at least two, so the pair
+itself is forced on the left. Occurrence in both graphs would give
+a common pair. Thus \(b_1+b_2\le p+2(h-p)\). The inequality
+\(q\ge 2p+3(h-p)\) now gives
+\[
+ 2C\le4h-p\le h+q\le h+r-2v+s_3 .
+\]
+
+Finally count the edges in each original closed component. Four or
+more edges already cover a count of four per component. A component
+of two or three edges has a sole right vertex. Charge the deficit
+of two or one to that vertex. A right pair can receive a charge
+in only one graph, and a right triple at most one unit in each
+graph. The total deficit is therefore at most \(2h\). At most
+\(2r-u\) edges in the two graphs lie in original closed components,
+because each bad front block uses at least one position outside
+them in its graph. This gives \(4C\le2r-u+2h\).
+\end{proof}
+
+\begin{lemma}[A bound independent of the sign of \(P\)]\label{lem:short}
+For \(a=1/2+\delta\), \(0\le\delta\le1/6\), and
+\(\xi\le d_0=(1-6\delta)/16\), one has
+\[
+ E_{\rm raw}\le-d_0r .
+\]
+\end{lemma}
+\begin{proof}
+Put \(4\sigma=r-C+w+R_3+F\). By \eqref{eq:diagram-ranks},
+\eqref{eq:raw-exp} becomes
+\[
+ E_{\rm raw}
+ =-\sigma+\delta\big(u+v-(d+s_3)/2\big)+\xi s_3.
+\]
+The fifth inequality in \eqref{eq:slacks} gives \(2C\le r+h\)
+since \(s_3\le v\). Hence
+\(4\sigma\ge(r-h)/2\ge(r+s_3)/4\).
+Moreover \(u\le2(r-g)\le2(r-C)\), so
+\[
+ 2(u+v)-d-s_3=u+r-C-F-R_3\le3(r-C)\le12\sigma.
+\]
+It follows that \(E_{\rm raw}\le-(1-6\delta)\sigma+\xi s_3
+\le-d_0r\), as required.
+\end{proof}

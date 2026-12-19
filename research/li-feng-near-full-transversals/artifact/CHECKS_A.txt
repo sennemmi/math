@@ -1,0 +1,16 @@
+=== A/verify_ranges.py ===
+Earlier second exponent: 2^1717 suffices in Theorem 1.1(ii)
+Sizes, selector bias and middle estimates passed
+Dual identity and closed component identity passed
+Weighted counts, factorial corrections and total error passed
+=== A/verify_arcs.py ===
+High frequencies passed for L >= 248.13 and t <= N^.72
+Sparse recurrence and second moment constants passed
+Passed 140600 ordered hole pairs and 12 four-slot subfamily sums
+=== A/verify_beyond.py ===
+Incidence identities, connected component bounds and both signs of P passed
+Residual coefficient bound on |z| <= 4 and atoms of sizes 3 to 16 passed
+Separate middle-range losses for trivial and nontrivial backgrounds passed
+Other arcs and comparison with exp(-10 Lambda) passed
+Central Gamma comparison, tilted tails and relative error passed
+Counting corollaries passed

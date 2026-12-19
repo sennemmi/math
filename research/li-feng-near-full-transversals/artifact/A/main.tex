@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\input{style}
+\begin{document}
+\PaperTitle{Effective near-full transversals in finite abelian groups}{Prescribed colours and estimates beyond the two-thirds scale}
+
+\begin{abstract}
+Let \(A,B\) be arbitrary sets of size \(k=N-t\) in an abelian group
+of order \(N\). We count bijections \(f:A\to B\) for which the sums
+\(a+f(a)\) are distinct. For a prescribed balanced set of colours
+whose complement has small Fourier coefficients, the count divided by
+\((k!)^2N^{1-k}\) differs from \(e^{-1/2}\) by less than
+\(2\cdot10^{-6}\) when \(N\ge2^{358}\) and \(1\le t\le N^{.577}\).
+A second explicit range allows every fixed exponent below \(5/8\).
+Allowing the colours to vary, we reach \(t\le N^{18/25}\) for
+\(N\ge2^{50000}\), with a single two-hole obstruction. We obtain a
+relative estimate in the upper part of this range. The main term
+depends on the additive energy of the missing rows and columns.
+The proof isolates connected configurations with up to sixteen positions
+and uses two inverse gamma moments to retain their signs.
+\end{abstract}
+
+\section{Introduction}
+
+A transversal in the \(A\times B\) part of an addition table picks
+one entry in every row and every column, with no repeated symbol.
+Write \(G\) for a finite abelian group, \(N=|G|\), and
+\(|A|=|B|=k=N-t\). A bijection \(f:A\to B\) is \emph{rainbow}
+if \(a\mapsto a+f(a)\) is injective. Its image under this latter map
+is its \emph{palette}. Let \(R(A,B;C)\) count such bijections of
+palette \(C\), and \(R(A,B)\) count all of them. For a set \(E\)
+write \(\sum E=\sum_{x\in E}x\), and put
+\[
+ s=\sum G-\sum A-\sum B.
+\]
+A palette \(C=G\setminus Z\) is \emph{balanced} if \(\sum Z=s\).
+This is necessary, by adding the selected entries. The only
+obstruction to representing \(s\) by a \(t\)-set in our ranges is
+\begin{equation}\label{eq:obstruction}
+ 2G=\{0\},\qquad t=2,\qquad s=0 .
+\end{equation}
+These three conditions are simultaneous. All logarithms below are
+natural, and terminating decimal constants are exact.
+
+\begin{theorem}[Prescribed colours]\label{thm:main}
+Suppose either of the following holds.
+\begin{align*}
+ \mathrm{(i)}\quad &N\ge 2^{358},\qquad 1\le t\le N^{.577},\\
+ \mathrm{(ii)}\quad &.1\le\delta<1/8,\qquad N\ge 2^{40/(1/8-\delta)},
+                         \qquad 1\le t\le N^{1/2+\delta}.
+\end{align*}
+For every balanced \(k\)-set \(C=G\setminus Z\) satisfying
+\begin{equation}\label{eq:bias}
+ \max_{\chi\in\widehat G,\ \chi\ne1}
+       \left|\sum_{z\in Z}\chi(z)\right|
+         \le1.47\sqrt{t\log N}
+\end{equation}
+we have
+\begin{equation}\label{eq:accuracy}
+ \left|\frac{R(A,B;C)}{(k!)^2N^{1-k}}-e^{-1/2}\right|
+       <2\cdot10^{-6}.
+\end{equation}
+In either range \(R(A,B)>0\) if and only if \eqref{eq:obstruction}
+fails. When it fails there exists a balanced palette satisfying
+\eqref{eq:bias}.
+\end{theorem}
+
+For \(X=G\setminus A,\ Y=G\setminus B\), define the additive energy
+\[
+ \mathcal E(X,Y)=|\{(x,x',y,y')\in X^2\times Y^2:x-x'=y-y'\}|,
+ \qquad
+ \mathcal B=\binom Nt\frac{(k!)^2}{N^k}.
+\]
+\begin{theorem}[Free colours]\label{thm:free}
+Suppose \(N\ge2^{50000}\) and \(1\le t\le N^{18/25}\).
+Then \(R(A,B)>0\) if and only if \eqref{eq:obstruction} fails.
+For \(\sqrt N\le t\le N^{18/25}\), set
+\[
+ \lambda=\frac{k^2(N-1-2t)+N\mathcal E(X,Y)-t^4}{2N^3}.
+\]
+We have the relative estimate
+\begin{equation}\label{eq:free-count}
+ \left|\frac{R(A,B)}{\mathcal B e^{-\lambda}}-1\right|<10^{-6}.
+\end{equation}
+In particular \(R(A,B)>.36\mathcal B\) for
+\(\sqrt N\le t\le N^{2/3}\), and \(R(A,B)>.5\mathcal B\)
+for \(\sqrt N\le t\le N^{2/3}/4096\).
+\end{theorem}
+
+There is no restriction on the Fourier coefficients of the row or
+column complements. For example, they may both be subgroups.
+If \(t\le 2\log N\) the triangle inequality gives \eqref{eq:bias}
+for every \(Z\). For larger \(t\) the distinction between prescribing
+and choosing a palette matters. Theorem~\ref{thm:free} sums over all
+palettes and gives no uniform lower bound for a specified one.
+
+\paragraph{An example at the upper endpoint.}
+Take \(G=(\mathbb Z/2\mathbb Z)^{25m}\) with \(m\ge2000\), and
+let \(X,Y\) be cosets of the same subgroup of order \(t=2^{18m}\).
+Each difference in the subgroup has \(t\) representations in each
+coset. Thus \(\mathcal E(X,Y)=t^3\), and at \(t=N^{18/25}\)
+\[
+ \lambda=\tfrac12(1+N^{4/25})+O(N^{-3/25}).
+\]
+The ratio \(R(A,B)/\mathcal B\) can therefore be exponentially small
+in \(N^{4/25}\). A relative estimate records this dependence even
+where a fixed additive error on that ratio would swamp the count.
+
+\subsection{Context and method}
+
+M\"uyesser and Pokrovskiy \cite[Theorem 1.1]{MP} already give
+existence for prescribed balanced triples in a broad asymptotic
+range. At sampling density \(p=1\) their three reference sets
+equal \(G\) with probability one. The three symmetric differences
+then have total size \(3t\). Thus for all sufficiently large \(N\),
+\[
+ 3t\le \frac{N}{(\log N)^{10^{30}}}
+ \quad\Longrightarrow\quad R(A,B;C)>0
+ \quad\text{for every balanced }C .
+\]
+This implication requires no Fourier bound on \(Z\). Their
+Theorem~1.4 also classifies large abelian subsquares admitting a
+rainbow perfect matching. Our existence criterion agrees with that
+classification in the ranges considered here.
+
+Our results give explicit starting orders and estimates for the
+number of bijections. To compare directly with Li
+\cite[Theorem B]{Li}, at \(N\ge2^{358}\) the earlier free-palette
+existence result allows \(t\le N^{.5767659}\).
+Theorem~\ref{thm:main}(i) raises this to \(N^{.577}\) and gives
+the normalized absolute error \(2\cdot10^{-6}\) for \emph{each}
+balanced prescribed palette satisfying \eqref{eq:bias}.
+At the second exponent in \cite{Li}, put
+\(\delta_*=6/59+1/500000\). Since
+\[
+ \frac{40}{1/8-\delta_*}=\frac{1180000000}{687441}
+ \in(1716,1717),
+\]
+Theorem~\ref{thm:main}(ii) gives the same counting guarantee and
+the existence criterion for \(t\le N^{1/2+\delta_*}\) starting at
+\(2^{1717}\). The earlier existence threshold was \(2^{6\,000\,000}\).
+For \(N\ge2^{50000}\) and \(\sqrt N\le t\le N^{18/25}\),
+Theorem~\ref{thm:free} estimates the sum over all palettes with
+relative error below \(10^{-6}\). Its main term depends on the
+additive energy of the two complements.
+
+The Fourier method for additive triples of bijections
+was developed by Eberhard, Manners and Mrazovi\'c \cite{EMM} and
+Eberhard \cite{Eberhard}. Connected partitions also appear in the
+full-table asymptotic of \cite{HP}. We use the marked expansion for
+deleted sets from the earlier distinct-powers manuscript \cite{Li}
+and give the estimates needed here in full.
+
+The main term comes from inverse pairs of frequencies. For fixed
+colours we bound the other terms by separating two incidence matrices,
+which controls the effect of holes even in groups with extensive
+two-torsion. Section~\ref{sec:ranges} makes this estimate uniform
+as the exponent approaches \(5/8\). For free colours we can instead
+sample the third list from all of \(G\). We sum small connected diagrams
+separately. Each larger connected component gives an auxiliary
+connected graph, whose edge count controls the number of independent
+constraints. This saves a power of \(N\) per remaining position. To preserve relative precision when
+\(\lambda\) is large we keep the signed exponential intact using
+an exact moment representation. Section~\ref{sec:formal} records the
+precise scope of a companion Lean proof.
+
+\section{Selecting and counting colours}
+
+\begin{lemma}\label{lem:bias}
+If \(N\ge2^{358}\), \(1\le t\le N/16\) and \eqref{eq:obstruction}
+fails, some \(t\)-set \(Z\) with sum \(s\) satisfies \eqref{eq:bias}.
+\end{lemma}
+\begin{proof}
+For \(t=1\) take \(\{s\}\). If \(2G\ne\{0\}\), start with any
+\((t-2)\)-set \(Q\) and put \(u=s-\sum Q\). Choose \(x\) outside
+\(Q\cup(u-Q)\) with \(2x\ne u\). This is possible because a fibre
+of doubling has size at most \(N/2\). Adjoin \(x,u-x\).
+
+Suppose \(2G=\{0\}\). At \(t=2\), \(s\ne0\) and \(\{0,s\}\) works.
+At \(t\ge3\) start with any \((t-3)\)-set \(Q\) and use the same
+definition of \(u\). Choose \(x\notin Q\cup\{u\}\) and then \(y\)
+outside \(Q\cup(u-x-Q)\cup\{x,u\}\). The three new points
+\(x,y,u-x-y\) are distinct and avoid \(Q\). In each construction
+the size assumption leaves an admissible choice.
+
+For \(t\le2n\), where \(n=\log N\), the triangle inequality suffices.
+Otherwise choose \(Q\) uniformly, of the required size \(\ell\).
+For a nontrivial character and a fixed direction, the real projections
+\(w_x\) of its values lie in \([-1,1]\) and have mean zero. For
+\(\lambda>0\),
+\[
+ \mathbb E\exp\bigl(\lambda\textstyle\sum_{x\in Q} w_x\bigr)
+ \le\left(N^{-1}\sum_{x\in G} e^{\lambda w_x}\right)^\ell
+ \le(\cosh\lambda)^\ell\le e^{\ell\lambda^2/2}.
+\]
+The first inequality follows by averaging the largest and smallest of
+the positive numbers \(e^{\lambda w_x}\) repeatedly. This preserves
+their sum, increases the elementary symmetric mean weakly by expanding
+in the two entries, and converges to the constant vector by decrease
+of the variance. The second uses the chord bound for the exponential.
+
+Optimizing the exponential bound at a threshold
+\(\sqrt{2\ell\log(64N)}\) gives one-sided probability at most
+\(1/(64N)\). Take a union bound over \(32\) equally spaced directions
+and the \(N-1\) characters. For one seed all these projections are
+bounded by the threshold. A direction is within \(\pi/32\) of the
+argument of any nonzero sum. Adding at most three points, the ratio
+to \(\sqrt{tn}\) is at most
+\[
+ \frac{\sqrt{2(1+\log(64)/n)}}{\cos(\pi/32)}
+       +\frac{3}{\sqrt2\,n}<1.47
+ \qquad(n\ge248.14).
+\]
+\end{proof}
+
+\subsection{Two normalizations}
+
+For \(v\le |E|\) and a word \(\boldsymbol\chi\in\widehat G^v\) define
+\[
+ F_E^{[v]}(\boldsymbol\chi)=
+ \frac1{(|E|)_v}\sum_{\phi:[v]\hookrightarrow E}
+                     \prod_{j=1}^v\chi_j(\phi(j)),
+ \qquad (K)_v=\frac{K!}{(K-v)!},\quad [v]=\{1,\ldots,v\}.
+\]
+Trivial coordinates may be deleted by marginalizing a uniform
+injection. For \(|E|=k\) write \(F_E=F_E^{[k]}\).
+In the prescribed case set \(E_1=A,E_2=B,E_3=C\).
+
+\begin{lemma}\label{lem:fourier}
+With sums over all \(\boldsymbol\chi\in\widehat G^k\), define
+\[
+ S=\frac1N\sum F_A F_B\overline{F_C},\qquad
+ S_*=\sum F_A F_B\overline{F_G^{[k]}} .
+\]
+Then
+\[
+ R(A,B;C)=(k!)^2N^{1-k}S,\qquad
+ R(A,B)=\binom Nt(k!)^2N^{-k}S_*.
+\]
+\end{lemma}
+\begin{proof}
+Take three independent uniform lists, the first two permutations of
+\(A,B\) and the last a permutation of \(C\) or a \(k\)-injection into
+\(G\). Character orthogonality at each position gives probability
+\(N^{1-k}S\) or \(N^{-k}S_*\) that the first two lists sum to the
+last. Each admissible bijection occurs with exactly \(k!\) orderings.
+The sample spaces have sizes \((k!)^3\) and \((k!)^2(N)_k\).
+\end{proof}
+
+\input{estimates}
+\input{diagrams}
+\input{ranges}
+\input{free}
+
+\clearpage
+\section{Scope of the formal verification}\label{sec:formal}
+
+The companion development in Lean 4.33.1 proves the existence
+criterion in the following subrange of Theorem~\ref{thm:main}(i)
+\[
+ N\ge2^{1000},\qquad 1\le t\le N^{5767659/10000000}.
+\]
+In the module \texttt{DensePrimeEffectiveNearFull}, the declarations
+in the namespace \texttt{DensePrime} are
+\begin{center}
+\texttt{nearFull\_abelian\_effective}\quad and\quad
+\texttt{nearFull\_abelian\_effective\_iff\_not\_exception}.
+\end{center}
+They characterize existence by representability of \(s\) as a
+\(t\)-set sum and by failure of \eqref{eq:obstruction}, respectively.
+The companion file \texttt{AClient.lean} states the two interfaces
+with their quantifiers and predicates expanded. The count for a
+prescribed palette, the enlarged numerical ranges and the relative count
+beyond the two-thirds scale are mathematical results of this manuscript
+outside the scope of those declarations.
+
+\paragraph{How to read the formal statements.}
+In Lean a bijection is an equivalence of the finite subtypes
+corresponding to \(A\) and \(B\). The two equivalences in the client
+have the same left side
+\[
+ \exists f:A\simeq B,\quad
+   \operatorname{Injective}\bigl(a\mapsto a+f(a)\bigr).
+\]
+Their right sides are respectively
+\(\exists Z\subseteq G,\ |Z|=t,\ \sum Z=s\)
+and the negation of \eqref{eq:obstruction}. In the first equivalence
+\(Z\) is quantified separately from \(f\). In particular the
+equivalence alone does not say that the omitted set of a matching can
+be required to equal a given witness \(Z\).
+
+\paragraph{Verification records.}
+The archived build checked the imports of 148 modules and recorded
+345 axiom reports. It predates \texttt{AClient.lean}. A separate
+replay groups the modules into two batches and compares their axiom
+reports with the archive. It checks both client declarations in the
+second batch using shared imports. The replay removes the client's
+import line, so it does not test the file in isolation. The replay
+log records the Mathlib commit and working tree status before and
+after compilation. The companion README gives the command.
+
+\paragraph{Numerical checks.}
+The companion Python scripts check the two exponent identities of
+Section~\ref{sec:ranges} over the rationals. For Section~\ref{sec:free}
+they check the component inequalities, the cost of counting labels
+and the bounds on concentration and truncation errors. Direct
+small-group counts also test \eqref{eq:h2}. The uniform bounds
+follow from the inequalities proved above.
+
+\begin{thebibliography}{9}
+\bibitem{Eberhard}
+S. Eberhard, More on additive triples of bijections,
+\href{https://arxiv.org/abs/1704.02407}{arXiv:1704.02407} (2017).
+\bibitem{EMM}
+S. Eberhard, F. Manners and R. Mrazovi\'c, Additive triples of
+bijections, or the toroidal semiqueens problem,
+\emph{J. Eur. Math. Soc.} \textbf{21} (2019), 441--463.
+\href{https://doi.org/10.4171/JEMS/841}{doi:10.4171/JEMS/841}.
+\bibitem{HP}
+S. Eberhard, F. Manners and R. Mrazovi\'c, An asymptotic for the
+Hall--Paige conjecture,
+\href{https://arxiv.org/abs/2003.01798}{arXiv:2003.01798}.
+\bibitem{Li}
+D. Li, Effective rainbow transversals for Sun's distinct-powers
+conjecture, version 2, Zenodo.
+\href{https://zenodo.org/records/25402549}{doi:10.5281/zenodo.25402549}.
+\bibitem{MP}
+A. M\"uyesser and A. Pokrovskiy, A random Hall--Paige conjecture,
+\emph{Invent. Math.} \textbf{240} (2025), 779--867.
+\href{https://doi.org/10.1007/s00222-025-01328-x}{doi:10.1007/s00222-025-01328-x}.
+\end{thebibliography}
+\end{document}

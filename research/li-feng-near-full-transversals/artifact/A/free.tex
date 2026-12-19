@@ -1,0 +1,393 @@
+\section{Free colours beyond the two-thirds scale}\label{sec:free}
+
+We now prove Theorem~\ref{thm:free}. The case \(t<\sqrt N\) follows
+from Theorem~\ref{thm:main}(i). For the rest of this section assume
+\[
+ N\ge2^{50000},\quad \sqrt N\le t\le N^{2/3+\varepsilon},\quad
+ \varepsilon=4/75,\quad \gamma=.441 .
+\]
+Set
+\[
+ M=\lfloor k^\gamma\rfloor,\qquad J=\lfloor k/L^4\rfloor,\qquad
+ \Lambda=N^{3\varepsilon}.
+\]
+Here \(L\ge34000\) and \(n-L<.01\). We use
+\[
+ M\ge L^6,\qquad t\ge100M,\qquad
+ t\le k/L^4,\qquad 64\le M<J<k/2 .
+\]
+These follow by taking logarithms and comparing at \(L=34000\),
+since \(L/3-6\log L\) increases there and thereafter.
+Here \(2/3+\varepsilon=18/25\) and \(\Lambda=N^{4/25}\).
+
+For \(m\le J\) write the word as \(q\boldsymbol\psi\), where \(q\)
+is the most frequent character and \(\boldsymbol\psi\) has \(m\)
+nontrivial entries. Removing \(q\) preserves the moduli of the first
+two factors. For the last one, complete a uniform injection to a
+uniform permutation to get
+\begin{equation}\label{eq:complete}
+ F_G^{[k]}(q\boldsymbol\psi)=q(\textstyle\sum G)
+ F_G^{[N]}(\psi_1,\ldots,\psi_k,\underbrace{q^{-1},\ldots,q^{-1}}_t).
+\end{equation}
+There are \(m\) nontrivial coordinates on the right for \(q=1\),
+and \(m+t\) for \(q\ne1\). The sum \(S_*\) has no factor \(1/N\).
+We first handle the terms with \(q=1\) and \(m\le M\).
+
+\subsection{Connected components that can be summed exactly}
+
+Use \eqref{eq:partition} with holes \(X=G\setminus A\),
+\(Y=G\setminus B\) in the front layers and no holes in the third.
+All third blocks are good. Two positions are connected if one can
+pass between them through a chain of blocks from any of the three
+partitions. Different connected components have independent frequency
+sums, since frequencies on different positions may coincide. We separate \emph{all} joint components on at most sixteen
+positions. There is no singleton component because every third block
+has at least two positions. For a component of size \(j\) normalize its
+signed frequency sum, including the cycle signs and all allowed
+markings and cycles on a fixed label set, by \(j!N^{2j}\).
+
+\paragraph{Two positions.}
+The third block is a pair, contributing \(-N\) on inverse
+frequencies \(\chi,\chi^{-1}\). The first two unnormalized injection
+sums are \(|\widehat X(\chi)|^2-k\) and
+\(|\widehat Y(\chi)|^2-k\), respectively. Put
+\[
+ r_X(d)=|\{(x,x')\in X^2:x-x'=d\}|,\qquad
+ \mathcal E(X,Y)=\sum_{d\in G}r_X(d)r_Y(d).
+\]
+Parseval gives \(\sum_{\chi\ne1}|\widehat X(\chi)|^2=kt\) and
+the same identity for \(Y\). The sum over nontrivial \(\chi\) of
+the product of the two squared moduli is \(N\mathcal E(X,Y)-t^4\).
+Thus the normalized weight is
+\begin{equation}\label{eq:h2}
+ h_2=-\frac{k^2(N-1-2t)+N\mathcal E(X,Y)-t^4}{2N^3}.
+\end{equation}
+Since \(r_X\le t\) and \(\sum_d r_Y(d)=t^2\), the product sum is in
+\([0,Nt^3]\). In particular
+\[
+ 0\le -h_2=\lambda\le(1+t^3/N^2)/2\le\Lambda .
+\]
+The factor \(t^3/N^2\) explains the sensitivity of this computation
+to the exponent \(2/3\).
+
+\paragraph{Other small components.}
+For \(3\le s\le16\), define \(h_s\) by exactly the same normalization,
+summing every connected diagram of that size. The coarse bounds
+proved below suffice for all these coefficients. Including \emph{every}
+such diagram lets us use a single connectivity inequality for the
+remaining terms.
+
+\subsection{A connectivity estimate}
+
+Fix a joint component on \(r\ge3\) positions. Use the two incidence
+graphs of Section~\ref{sec:diagrams}. In each, a connected component
+will be called a node. Form an auxiliary bipartite multigraph with
+the nodes from the first graph on the left and those from the second
+on the right. Each third block joins its two containing nodes.
+The auxiliary graph is connected, since any chain of identifications
+in the three partitions maps into a walk there.
+
+Write \(g_i\) for the good block counts in the three layers,
+\(g=g_1+g_2\), and \(b\) for the total number of bad front blocks.
+Let \(u\) be the number of nodes, \(u_B\) the number with bad
+blocks. The graph has \(g_3\) edges, whence
+\begin{equation}\label{eq:aux}
+ u\le g_3+1\le\lfloor r/2\rfloor+1 .
+\end{equation}
+At a node write \(\ell\) for the number of positions and
+\(a,b'\) for the good and bad front block counts. We have
+\(\ell\ge2,\ 2a+b'\le\ell\) and \(\sum\ell=2r\).
+
+In the notation of \eqref{eq:diagram-ranks}, the sum of good ranks
+is \(g+2g_3-(u-u_B)\), and the total rank increment from adjoining
+bad rows is \(d=b-u_B\). The argument of
+Lemma~\ref{lem:raw-exp} with an empty third hole set therefore bounds
+the absolute frequency sum divided by \(N^{2r}\) by
+\(N^{E+\varepsilon(b-d/2)}\), where
+\begin{align}
+ E&=-r+\tfrac12g+\tfrac13 b+\tfrac12(u-u_B)+\tfrac13 u_B,
+       \label{eq:component-raw}\\
+ P&=2r-g-b-g_3,\qquad E_*=E+P/3 .
+ \label{eq:component-profile}
+\end{align}
+Here \(P\) accounts for the labelled cycles below. In particular
+the power of \(N\) from holes is \((2/3+\varepsilon)(b-d/2)\)
+before the terms at \(2/3\) are collected.
+
+\begin{lemma}\label{lem:strict}
+For every joint component on \(r\ge3\) positions,
+\[
+ E+\varepsilon(b-d/2)\le-7r/900 .
+\]
+If \(r\ge17\) we also have \(E_*\le-(P+b)/9\).
+\end{lemma}
+\begin{proof}
+In \(6E\) a node with a bad block contributes
+\(-3\ell+3a+2b'+2\le-\ell+2\).
+A node with no bad block contributes
+\(-3\ell+3a+3\le-3\ell/2+3\le-\ell+2\).
+Thus \(6E\le-2r+2u\le-r/2\), by \eqref{eq:aux} for \(r\ge4\)
+and by \(u\le2\) for \(r=3\). Moreover,
+\[
+ b-d/2=(b+u_B)/2\le(2r+r/2+1)/2\le17r/12.
+\]
+This proves the first claim since \(1/12-(4/75)(17/12)=7/900\).
+
+For the second claim, summing first and applying connectivity gives
+\[
+ 6E_*=g-2r-2g_3+3u-u_B\le-(P+b)+3 .
+\]
+Now \(P+b=2r-g-g_3\ge r/2\), since \(g\le r\).
+At \(r\ge17\) the integer \(P+b\) is at least nine, giving the claim.
+\end{proof}
+
+It follows that
+\begin{equation}\label{eq:atom-bound}
+ |h_s|\le ((s+1)!)^2N^{-7s/900}\quad(3\le s\le16),\qquad
+ \sum_{s=3}^{16}|h_s|\le14(17!)^2N^{-7/300}<10^{-30}.
+\end{equation}
+Indeed each front has at most \((s+1)!\) marked permutations, by
+inserting successive labels into cycles or making a singleton of
+either mark. The third has at most \(s!\) permutations, cancelled
+by the normalizing factorial.
+
+\subsection{Summing the labelled diagrams}
+
+Write \(D_r\) in this section for the signed sum on \(r\) positions
+with no joint components of size at most sixteen, divided by
+\(r!N^{2r}\). Thus \(D_0=1\), and \(D_r=0\) for \(1\le r\le16\).
+For \(17\le r\le M\), sum \(P,b,E,d\) over the components.
+All the bounds of Lemma~\ref{lem:strict} add. If \(P<0\), use
+\(r^P\le1\) and the first bound. If \(P\ge0\), use \(r^P\le N^{\gamma P}\)
+and the second. In the latter case
+\[
+ E_*+(\gamma-1/3)P+\varepsilon(b-d/2)
+ \le -(1/9-\gamma+1/3)(P+b)
+ \le -31r/18000 .
+\]
+Indeed \(\gamma-1/3>\varepsilon\). In both cases
+\(r^P N^{E+\varepsilon(b-d/2)}\le N^{-.0017r}\).
+
+Fix counts \(n_{i,j,\sigma}\) of length-\(j\) cycles with mark
+\(\sigma\) in layer \(i\). Before imposing the exclusions, the number
+of choices divided by \(r!\) is
+\[
+ (r!)^2\prod_{i,j,\sigma}\frac{j^{-n_{i,j,\sigma}}}{n_{i,j,\sigma}!}.
+\]
+For this array the bound just proved applies to every admissible
+diagram. Use \((r!)^2\le e^2r\,r^{2r}e^{-2r}\) by
+concavity of \(\log\), factor out \(r^P\), and insert
+\(2^{r-\sum_{j,\sigma}jn_{i,j,\sigma}}=1\) in each layer. After
+extracting \(r^PN^{E+\varepsilon(b-d/2)}\) using a uniform upper bound, the remaining
+array sum is bounded by
+\[
+ e^2r\,(8e^{-2})^r
+ \exp\bigl(r[2(2\log2-1/2)+(\log2-1/2)]\bigr)
+       = e^2r\,(256e^{-7/2})^r.
+\]
+Indeed each index contributes an exponential series of argument
+\(r/(j2^j)\). Each front allows one singleton mark and two marks for
+larger sizes, and the third allows one mark for \(j\ge2\).
+
+Consequently
+\[
+ |D_r|\le e^2r\,(256e^{-7/2}N^{-.0017})^r,\qquad 17\le r\le M .
+\]
+The base multiplied by four is below \(.00003\). In particular the
+polynomial \(D(z)=1+\sum_{r=17}^M D_rz^r\) satisfies
+\begin{equation}\label{eq:Dbound}
+ \sum_{r=17}^M |D_r|4^r<10^{-11}.
+\end{equation}
+
+All coefficients are real by simultaneous conjugation of the
+characters. Put
+\[
+ H(z)=-\lambda z^2+\sum_{s=3}^{16}h_s z^s,\qquad
+ T_M(z)=\sum_{m=0}^M q_m z^m,\quad
+ q_m=[z^m]\bigl(e^{H(z)}D(z)\bigr).
+\]
+The normalized low sum with \(q=1\) has the exact formula
+\begin{equation}\label{eq:resummed}
+ S_{*,0}=\sum_{m=0}^M q_m W_m^*,\qquad
+ W_m^*=\frac{N^{2m}}{(k)_m(N)_m}.
+\end{equation}
+Indeed the support factor before separation is
+\(\binom km/((k)_m^2(N)_m)=1/(m!(k)_m(N)_m)\).
+Choosing \(n_s\) disjoint components of each size \(s\le16\) and
+\(r\) remaining positions gives \(m!/(r!\prod_s (s!)^{n_s}n_s!)\)
+ways to distribute the labels. The \(n_s!\) denominators give the
+exponential series. Furthermore
+\[
+ 1\le W_m^*\le e^{\vartheta m},\qquad
+ \vartheta=4(t+M)/N<10^{-6},
+\]
+by \(-\log(1-u)\le2u\) for \(u\le1/2\). The exponent depends on
+\(m\). Replacing all the weights by one without a relative estimate
+could destroy the accuracy of the signed sum.
+
+\subsection{A relative estimate by inverse gamma moments}
+
+\begin{proposition}\label{prop:relative}
+The contribution with trivial background and \(m\le M\) satisfies
+\begin{equation}\label{eq:relative-low}
+ \left|e^\lambda S_{*,0}-1\right|<10^{-8}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take independent gamma variables \(U,V\) with shapes \(k+1,N+1\)
+and rate one, and put \(Z_0=N^2/(UV)\). Integration gives
+\(\mathbb E Z_0^m=W_m^*\) for \(m\le M\), so that
+\(S_{*,0}=\mathbb E T_M(Z_0)\). Only a finite polynomial is integrated.
+
+Set \(\omega=N^{-1/5}\), and let \(\mathcal G\) be the event that
+both variables lie in \([N(1-\omega),N(1+\omega)]\).
+On this event \(z=Z_0\) satisfies \(0<z<2\) and
+\(|z^2-1|\le8\omega\) by the bounds \((1\pm\omega)^{-4}\).
+Hence
+\[
+ |H(z)+\lambda|\le8\omega\Lambda+2^{16}\cdot10^{-30}<10^{-14}.
+\]
+Equation~\eqref{eq:Dbound} implies
+\(|e^{\lambda+H(z)}D(z)-1|<2\cdot10^{-11}\).
+To control the omitted degrees only, bound the absolute series at
+\(2z\le4\). This gives
+\[
+ |T_M(z)-e^{H(z)}D(z)|
+ \le 2^{1-M}\exp(16\Lambda+4^{16}\cdot10^{-30})
+ <10^{-12}e^{-\lambda},
+\]
+using \(M\log 2>100\Lambda\). This last comparison follows from
+\(M\ge e^{L/3}/2\) and \(\Lambda\le e^{.161L}\).
+
+For the complementary event we need weighted tails. Multiplying the
+joint density by \(Z_0^m/W_m^*\) changes the two shapes to \(k+1-m\)
+and \(N+1-m\) and retains independence. Each shape \(u\) differs
+from \(N\) by at most \(N\omega/2\), since \(t+M+1\le N\omega/2\).
+For a gamma variable \(Y\) of this shape the centered log moment
+generating function at \(|s|\le1/2\) is at most \(us^2\), by
+expanding \(-\log(1-s)-s\). At \(s=\pm\omega/10\) the probability
+in either tail is bounded by
+\(\exp(-N\omega^2/20+1.01N\omega^2/100)\).
+Taking both variables and both signs gives
+\[
+ \mathbb E[Z_0^m\mathbf1_{\mathcal G^c}]
+ \le4W_m^*\exp(-N^{3/5}/40),\qquad 0\le m\le M .
+\]
+This includes the probability bound at \(m=0\). By the absolute
+series at \(e^\vartheta\), \eqref{eq:Dbound} and \eqref{eq:resummed},
+\[
+ \sum_{m\le M}|q_m|W_m^*
+ \le 2\exp(\Lambda e^{2\vartheta}+10^{-30}e^{16\vartheta})
+ \le 2e^{2\Lambda}.
+\]
+Thus \(e^\lambda|\mathbb E[T_M(Z_0)\mathbf1_{\mathcal G^c}]|\)
+is at most \(8\exp(3\Lambda-N^{3/5}/40)<10^{-12}\).
+Combining the two events proves \eqref{eq:relative-low}.
+\end{proof}
+
+\subsection{The other frequencies}
+
+For \(q\ne1\) at \(m\le M\), there are at most
+\(N(M+1)N^{2M}\) words. In \eqref{eq:complete} we have
+\(t\le v=t+m\le2t\), \(\log(N/v)\ge.27n\). Lemma~\ref{lem:point}
+with \(\eta=0\) and \(\binom Nv\ge(N/v)^v\) bounds the third
+factor by \(\exp(-.13tn)\), since \(10\log v+2v\sqrt{v/N}
+\le10n+4t\). The other factors have modulus at most one.
+As \(t\ge100M\), this part contributes at most \(e^{-.1tn}\).
+
+Now let \(M<m\le J\) and put \(x=\log(k/m)\) and
+\(\eta=\min(1/4,2x/(5L))\). Use the regular and exceptional words
+of Lemma~\ref{lem:middle-input} on the reduced support. At \(q=1\)
+the binomial factor from the third layer in \eqref{eq:point} is
+at most \(\binom km^{-1/2}\). At \(q\ne1\) its ratio to this bound is
+\begin{equation}\label{eq:ratio}
+ \left(\frac{\binom km}{\binom N{m+t}}\right)^{1/2}
+ =\left(\prod_{j=1}^t\frac{m+j}{k+j}\right)^{1/2}
+ \le ((m+t)/k)^{t/2}\le e^{-20t},
+\end{equation}
+since \((m+t)/k\le2/L^4\). The third exponential overhead in
+\eqref{eq:point} is at most
+\(11L+4m^{3/2}/\sqrt k+4t^{3/2}/\sqrt N\), omitting the last
+term at \(q=1\).
+
+For regular words apply Cauchy--Schwarz and \eqref{eq:moment} to
+the first two layers on each support. Their binomial factor
+\(\binom km^{-1/2}\) and the corresponding factor for the third
+layer cancel the number \(\binom km\) of supports. Write
+\(R=\sqrt{m/k}\). Apart from a factor of two, the common part of
+the logarithmic error is bounded by
+\[
+ E_m=11L+12mR,\qquad
+ E_m/m\le 11/L^5+12/L^2<\eta/200 .
+\]
+Here \(m>L^6\), \(R\le L^{-2}\) and \(\eta\ge1/L\). We keep
+the term \(1.01tR\) from the first two layers separate.
+
+\paragraph{Trivial background.}
+For \(q=1\), put \(b=-\log(1-\eta)\). The third layer contributes
+\(e^{-bm/2}\), and the hole term satisfies
+\[
+ \frac{1.01tR}{m}=\frac{1.01t}{\sqrt{km}}\le .45b .
+\]
+Indeed \(e^{x/2}/[-\log(1-\eta)]\) increases for \(x\ge4\log L\).
+On the uncapped interval its logarithmic derivative is at least
+\(1/2-1/((1-\eta)x)>0\). At \(m=k^\gamma\) we have \(\eta=.2236\) and
+\[
+ \frac{t}{\sqrt{km}}\le1.01e^{-(\gamma/2-1/6-\varepsilon)L}
+   =1.01e^{-.0005L}<1.01/16,\qquad -\log(1-\eta)>.22 .
+\]
+Since \(b\ge\eta\), the exponent after summing over supports is
+at most \(E_m+1.01tR-bm/2\le-.045\eta m\).
+
+\paragraph{Nontrivial background.}
+For \(q\ne1\), completing the word in \eqref{eq:complete} adds
+at most \(t\) copies of any involution. Its multiplicity is at most
+\(m+t-\eta m\), so \eqref{eq:point} gives the factor
+\[
+ \left(1-\frac{\eta m}{m+t}\right)^{(m+t)/2}\le e^{-\eta m/2}.
+\]
+Here the binomial ratio \eqref{eq:ratio} alone absorbs all the
+terms involving \(t\). Even allowing \(6tR\) in place of \(1.01tR\)
+for use below, we have
+\[
+ -20t+4t^{3/2}/\sqrt N+6tR\le -20t+10t=-10t .
+\]
+The remaining exponent is at most \(E_m-\eta m/2\le-.495\eta m\).
+Thus for either background the regular contribution at fixed
+\(m,q\) is at most \(2e^{-m/(100L)}\).
+
+\paragraph{Exceptional words.}
+Use \eqref{eq:point} with zero parameter on all
+layers, together with the same count of words as in
+Lemma~\ref{lem:middle-input}. For fixed \(m,q\), the logarithm of
+their absolute contribution is at most
+\[
+ -mx/2+\eta mn+m\log2+34L+6t\sqrt{m/k}+8m^{3/2}/\sqrt k .
+\]
+Indeed \(n+2\log(1+2t/\sqrt k)+20\log m+11L\le34L\), and the
+binomial factors give the first term. For \(q\ne1\) the preceding
+absorption already permits us to omit \(6t\sqrt{m/k}\).
+We have \(\eta n\le.41x\)
+and \(34/L^5+8/L^2+\log2+6(1.01)/16<2\). Thus the expression is
+below \(-m\) as \(x\ge4\log L\). The whole middle range costs at
+most \(Nk(2e^{-M/(100L)}+e^{-M})\).
+
+By Lemma~\ref{lem:high} the high range contributes at most
+\(k\exp(-k/(32L^4))\). Each of the three bounds just obtained is
+less than \(e^{-10\Lambda}\). To check this, use
+\(\Lambda\le e^{.161L}\), \(M\ge e^{L/3}/2\) and \(t\ge e^{L/2}\).
+The three quantities
+\[
+ Le^{L/2}/10,\qquad e^{L/3}/(200L),\qquad e^L/(32L^4)
+\]
+exceed \(15 e^{.161L}+3L\) at \(L=34000\), and their ratios to
+both terms on the right increase thereafter. In particular
+\[
+ |S_*-S_{*,0}|\,e^\lambda\le3e^{-9\Lambda}<10^{-10},
+\]
+because \(\Lambda\ge 2^{8000}\) with our fixed \(\varepsilon\).
+
+Combining this with \eqref{eq:relative-low} proves \eqref{eq:free-count}
+by Lemma~\ref{lem:fourier}. The simpler lower bounds follow from
+\(\lambda\le(1+t^3/N^2)/2\) at the indicated endpoints. This proves
+Theorem~\ref{thm:free}.\hfill\(\square\)

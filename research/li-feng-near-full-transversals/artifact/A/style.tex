@@ -1,0 +1,28 @@
+\usepackage[left=26mm,right=26mm,top=28mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[hidelinks,unicode]{hyperref}
+\definecolor{sea}{HTML}{086563}
+\definecolor{ink}{HTML}{162F44}
+\IfFileExists{journalheads.flag}{\pagestyle{empty}}{\pagestyle{plain}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.4pt plus .5pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PaperTitle}[2]{%
+\hypersetup{pdfauthor={Li Derong and Feng Zixuan},pdftitle={#1}}%
+{\parindent=0pt\raggedright
+{\sffamily\bfseries\small\color{sea}\MakeUppercase{#2}\par}
+\vspace{7pt}{\color{sea}\hrule height 1.05pt}\vspace{14pt}
+{\fontsize{22}{26}\selectfont\color{ink}\bfseries #1\par}
+\vspace{10pt}{\large Li Derong \quad\textcolor{sea}{\textbar}\quad Feng Zixuan\par}
+\vspace{10pt}}}

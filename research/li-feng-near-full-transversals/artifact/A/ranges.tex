@@ -1,0 +1,321 @@
+\section{Two ranges for prescribed palettes}
+\label{sec:ranges}
+
+We prove the two estimates in Theorem~\ref{thm:main} together.
+Write \(n=\log N\), \(L=\log k\), \(a=1/2+\delta\) and \(z=1/8-\delta\).
+We use \(t\le N^a\) and the following parameters.
+\[
+\begin{array}{c c c c c}
+\toprule
+ &\delta& \text{lower bound on }N&\gamma&\xi\\
+\midrule
+\mathrm{(i)} & .077 &2^{358}&.176&.0126641\\
+\mathrm{(ii)} & .1\le\delta<1/8 &2^{40/z}&2\delta+z/4&.004\\
+\bottomrule
+\end{array}
+\]
+Set \(M=\lfloor k^\gamma\rfloor\). We include defect \(M\) in the low range.
+The only assumptions on the prescribed palette used below are balance and
+the bias bound \(1.47\sqrt{t n}\) for its complement.
+
+In both ranges \(t/N\le N^{-3/8}<2^{-10}\), so \(1\le N/k<1.01\),
+\(0\le n-L<.01\), \(n\ge248.14\) and \(L\ge248.13\).
+In (ii) we also have \(N\ge2^{1600}\), \(L\ge1100\) and
+\(zL\ge40\log 2-.01z>27.59\).
+For the diagram estimates put \(\alpha=a/2+\xi\). Then
+\begin{equation}\label{eq:ranges-bias}
+ 1.47\sqrt{tn}\le N^\alpha,\qquad
+ \xi\le d_0:=\frac{1-6\delta}{16},\qquad N^{d_0}\ge4096 .
+\end{equation}
+Indeed \(e^{2\xi n}/n\) increases from a value above \(1.47^2\)
+on \(n\ge248.14\) in (i) and on \(n\ge1100\) in (ii).
+In (i), \(358d_0=12.03775\), and in (ii), \(d_0\ge1/64\).
+All decimals in our estimates denote rationals. The companion script
+\texttt{verify\_ranges.py} checks the scalar comparisons and the two linear
+identities below. It bounds \(e^q\) for \(q\ge0\) by Taylor sums with
+a geometric bound for the remainder.
+
+\subsection{The middle range}
+
+Fix \(M<m\le k/L^4\) and set
+\[
+ x=\log(k/m),\qquad y=x/L,\qquad U=t/\sqrt{km}.
+\]
+Since \(.176\le\gamma<1/4\), we have \(32\le M<k/L^4<k/2\) and
+\[
+ m\ge4096L^3,\qquad 10^6m\le k,\qquad
+ 22<4\log L\le x\le(1-\gamma)L .
+\]
+For these comparisons it suffices to evaluate \(e^{.176L}/L^3\),
+\(e^{.75L}/L^4\) and \(L^4\) at \(L=248.13\), since all three increase
+thereafter. At each \(m\) we use Lemma~\ref{lem:middle-input} with a
+parameter \(0<\eta<.4\). The two exponents per slot are bounded by
+\begin{align*}
+ D_g&=5/L^2+3.61U+\tfrac12\log(1-\eta),\\
+ D_e&=4/L^2+.694-x/2+\eta n+6.06U .
+\end{align*}
+The estimate
+\begin{equation}\label{eq:ranges-U}
+ U\le \exp\bigl(.01a-(1-a-y/2)L\bigr)
+\end{equation}
+follows from \(m=ke^{-x}\). The right hand side divided by \(y\)
+is increasing in \(y\) because \(Ly>2\).
+
+In (i) take \(\eta=.465y\). At \(y=.824\) the right hand side of
+\eqref{eq:ranges-U} is below \(.066\), and at \(y=.82\) it is below \(.04\),
+by evaluation at \(L=248.13\). Thus \(U<.081y\) throughout and
+\(U<.049y\) when \(y<.82\). In this latter case
+\[
+ D_g\le 5/L^2+(3.61\cdot.049-.465/2)y<-1/(5L),
+\]
+using \(y\ge22/L\). When \(y\ge.82\), we retain the logarithm and use
+\(\log(1-.465\cdot.82)<-.48\). This gives
+\[
+ D_g\le5/L^2+3.61\cdot.066-.24<-1/(5L).
+\]
+Since \(\eta n\le.4651x\) and \(6.06U\le6.06\cdot.081x/L<.002x\),
+we obtain \(D_e\le4/L^2+.694-.0329x<-.02\).
+
+In (ii) take \(\eta=.44y\). Here \(.75\le1-\gamma\le.8\), and at
+\(y=1-\gamma\) we have \(1-a-y/2=z/8\). The endpoint bound in
+\eqref{eq:ranges-U} is at most \(e^{.00625-zL/8}<.033\).
+Consequently \(U<.044y\) and \(\eta n\le .441x\). We get
+\begin{align*}
+ D_g&\le5/L^2+(3.61\cdot.044-.22)y<-1/L,\\
+ D_e&\le4/L^2+.694+6.06\cdot.033-.059x<-.1.
+\end{align*}
+Thus the normalized absolute contribution for either range at fixed
+\(m\) is at most \(e^{-m/(5L)}+e^{-.02m}\le2/k^2\), as \(m\ge4096L^3\).
+The total middle contribution in absolute value is at most \(2/k\).
+
+\subsection{Two inequalities for the residual diagrams}
+
+In a diagram on \(r>0\) slots with no common good pair and no good
+singleton, recall the notation of Lemma~\ref{lem:raw-exp}. In particular
+\[
+ P=2r-g-h-u-v,\qquad
+ E_{\rm raw}=g+h-r-\rho/2+a(u+v-d/2-s_3)+\alpha s_3 ,
+\]
+where \(\rho=g+2h-C\) and \(d=u+C-B_*\).
+For each triple of marked permutations the absolute weight after
+division by \(N^{2r}\) is at most \(N^{E_{\rm raw}}\).
+Lemma~\ref{lem:short} and \eqref{eq:ranges-bias} therefore give
+\begin{equation}\label{eq:ranges-short}
+ N^{E_{\rm raw}}\le N^{-d_0r}\le4096^{-r}.
+\end{equation}
+For large \(r\) we need to absorb a factor \(r^P\) from the number of
+labelled diagrams. We first prove the required inequalities on the
+exponents.
+
+\paragraph{Range (i).}
+Use the nonnegative quantities of Lemma~\ref{lem:slacks} in the order
+\[
+\begin{aligned}
+ (b_1,\ldots,b_7)=\big(&w,F,d,\ 2r-g-2h-2v+s_3+C-B_*,\\
+ &r+h-2v+s_3-2C,\ 2r-u+2h-4C,\ s_3\big),
+\end{aligned}
+\]
+where \(w=2r-2g-u\) and \(F=2h-B_*\).
+Choose \(\lambda_i\) by
+\[
+\begin{aligned}
+ 480000000(\lambda_1,\ldots,\lambda_7)=\big(&47610000,56720000,21460000,\\
+ &60300000,35940000,27850000,36161232\big).
+\end{aligned}
+\]
+Indeed, substituting for \(\rho,d\) gives
+\[
+ E_{\rm raw}=g/2-r+au/2+av+(\xi-a/2)s_3+(1-a)C/2+aB_*/2 .
+\]
+Adding coefficients of \(r,g,h,u,v,s_3,C,B_*\) yields
+\[
+ E_{\rm raw}+.176P+\sum_{i=1}^7\lambda_i b_i=-\frac{179}{24000}r .
+\]
+We retain the terms with \(\lambda_1,\lambda_7>.07\) to control the
+number of markings. Put \(\beta=2^{-10}\). For \(P\ge0\) and
+\(1\le r\le M\le N^{.176}\) we obtain
+\begin{equation}\label{eq:ranges-tilt}
+ N^{E_{\rm raw}} r^P
+ \le N^{-.00738r-.07(w+s_3)}
+ \le 6.24^{-r}\beta^{w+s_3},
+\end{equation}
+since \(179/24000>.00738\), \(e^{.00738\cdot248.14}>6.24\) and
+\(358\cdot.07>10\). When \(P<0\), we use \(r^P\le1\) in
+\eqref{eq:ranges-short}.
+
+\paragraph{Range (ii).}
+Here the important extra information concerns closed components of
+the two incidence graphs. Write \(\ell\) for the number of third good
+blocks of size at least three, and
+\[
+ R_3=r+s_3-2h-2v
+    =\sum_{\substack{D\text{ a third block}\\ |D|\ge2}}(|D|-2).
+\]
+In particular \(R_3\ge\ell\).
+\begin{lemma}\label{lem:ranges-closed}
+ For every residual diagram one has \(C\le F+h+\ell\).
+\end{lemma}
+\begin{proof}
+Each closed component of either good incidence graph survives unchanged
+when the bad front rows are added. Both ends of every slot in that
+component were already incident to good blocks. Every closed component
+of the enlarged graph contains a third good block. If it contains \(l\)
+such blocks, it contributes \(l-1\) to \(F=2h-B_*\), while each third
+good block outside the closed components contributes one, separately
+in each graph. Thus \(F\) bounds the number of original closed
+components with \(l\ge2\).
+
+If an original closed component has just one third good block and this
+block is a pair, the front must consist there of the same good pair,
+since a good singleton is excluded. This can happen in at most one of the
+two graphs for each such pair, because all common good pairs have been
+removed. A longer third good block can occur in a one-block component
+of this kind in both graphs. These cases account for at most
+\((h-\ell)+2\ell\) further components.
+\end{proof}
+
+Put \(H_*=F+h+\ell-C\). Direct expansion gives
+\begin{equation}\label{eq:ranges-closed}
+\begin{aligned}
+ 2(E_{\rm raw}+2\delta P)
+ ={}&-2z(r+R_3)-(1/2-2\delta)\bigl(w+(2v-s_3)/2\bigr)\\
+    &-(R_3-\ell+H_*)/2-\delta d-2(\delta-\xi)s_3 .
+\end{aligned}
+\end{equation}
+Every term on the right is nonpositive by Lemma~\ref{lem:ranges-closed},
+\(s_3\le v\), and \(w,d\ge0\).
+For \(P\ge0\), using \(r\le N^{2\delta+z/4}\) and \(P\le2r\) gives
+\[
+ N^{E_{\rm raw}}r^P
+ \le N^{-z(r+R_3)+zP/4}\le N^{-zr/2}.
+\]
+For \(P<0\), \eqref{eq:ranges-short} gives the same conclusion because
+\(d_0\ge1/64>z/2\). In either case
+\begin{equation}\label{eq:ranges-ii}
+ N^{E_{\rm raw}}r^P\le 2^{-20r}.
+\end{equation}
+
+\subsection{Counting marked permutations}
+
+We bound \(A_r\), which includes the factor \(1/r!\) in addition to
+\(N^{-2r}\). First, for \(r=1\) only three bad singletons can occur,
+one in each partition. Here \(\rho=0\), \(d=2\), and the exponent
+is \(-1+a+\alpha\). Hence \(A_1\le N^{-1+3a/2+\xi}<2^{-43}\) in
+both ranges. For \(r=2\) each partition can be two bad singletons,
+a good pair, or a bad pair. Thus \(A_2\le27/(2\cdot4096^2)\).
+For the next sizes use the marked permutation identity
+\[
+ \sum_{\sigma\in\mathfrak S_r} b^{\#\mathrm{cycles}(\sigma)}
+    =\prod_{j=0}^{r-1}(b+j).
+\]
+Inserting the last label creates a singleton or inserts that label
+after one of \(r-1\) existing labels, which proves the identity by
+induction. Taking \(b=2\) gives \((r+1)!\) choices for each marked
+permutation, even allowing good singletons. From \eqref{eq:ranges-short},
+\begin{equation}\label{eq:ranges-small-mass}
+ \sum_{r=1}^{\min(M,150)} A_r
+ \le 2^{-43}+\frac{27}{2\cdot4096^2}
+       +\sum_{r=3}^{150}\frac{((r+1)!)^3}{r!\,4096^r}
+ <8.4\cdot10^{-7}.
+\end{equation}
+
+For \(151\le r\le M\), express
+\(r^{-P}=r^{-2r}r^{g+h+u+v}\). Giving each cycle weight \(r\)
+in addition to its two possible markings costs at most \((3r)^r\)
+per permutation by the same identity at \(b=2r\). Thus the sum of
+\(r^{-P}/r!\) over the three marked permutations is at most
+\[
+ \frac{(3r)^{3r}}{r^{2r}r!}\le81^r ,
+\]
+where \(r!\ge(r/e)^r\). In (ii) this gives \(A_r\le(81/2^{20})^r\)
+by \eqref{eq:ranges-ii}. In (i) it bounds the contribution with
+\(P<0\) by \((81/4096)^r\).
+
+It remains to count the terms with \(P\ge0\) in (i).
+In \eqref{eq:ranges-tilt}, distribute the factor \(\beta^{w+s_3}\)
+among the three permutations. Each good front cycle of length \(j\)
+receives \(\beta^{j-2}\), each bad front cycle receives
+\(\beta^{j-1}\), and in the third permutation only bad singletons
+receive \(\beta\). We still exclude good singletons. After this
+distribution we can drop every restriction involving more than one
+permutation. For one permutation let \(c_j\) be the sum of the allowed
+marking weights at length \(j\), and give every cycle the additional
+weight \(r\). The total weight \(T_r\) satisfies, for \(q>0\),
+\[
+ \frac{q^r T_r}{r!}
+ =\sum_{\sum j m_j=r}\prod_{j=1}^r
+    \frac{(r c_j q^j/j)^{m_j}}{m_j!}
+ \le\exp\left(r\sum_{j=1}^r c_j q^j/j\right).
+\]
+Indeed \(m_j\) cycles of length \(j\) give the divisor \(j^{m_j}m_j!\)
+for their choices of starting points and order among equal lengths.
+The upper bound follows by summing over all nonnegative \(m_j\)
+independently.
+
+For a front permutation, \(c_1=1\) and
+\(c_j=\beta^{j-2}+\beta^{j-1}\) for \(j\ge2\).
+At \(q=.62\),
+\[
+ \sum_{j\ge1} c_j q^j/j
+ \le q+q^2/2+\frac{\beta(q^2+q^3)}{1-\beta q}<.813,
+ \qquad T_r\le r!\,(3.64)^r.
+\]
+For the third permutation \(c_1=\beta\), \(c_j=2\) for \(j\ge2\).
+Taking \(q=1/2\) gives
+\(T_r\le r!\,(8e^{-1+\beta/2})^r<r!\,(2.945)^r\).
+Consequently the contribution with \(P\ge0\) in (i) is bounded by
+\[
+ \frac{(r!)^2}{r^{2r}}
+       \left(\frac{3.64^2\cdot2.945}{6.24}\right)^r
+ \le e^2r\left(\frac{3.64^2\cdot2.945}{e^2\cdot6.24}\right)^r
+ <8r(.85)^r.
+\]
+Here concavity of \(\log\) gives
+\(\log r!-\tfrac12\log r\le\int_1^r\log x\,dx=r\log r-r+1\)
+by summing the integrals of the chords.
+
+For either range we can now sum the numerical majorants, using the
+ratio of consecutive terms from \(r=151\) onwards. We obtain
+\[
+ \sum_{151\le r\le M} A_r
+ \le\frac{(81/4096)^{151}}{1-81/4096}
+     +\frac{8\cdot151\, (.85)^{151}}{1-.85\cdot152/151}
+ <1.9\cdot10^{-7}.
+\]
+Together with \eqref{eq:ranges-small-mass}, this yields
+\(\sum_{r=1}^M A_r<1.03\cdot10^{-6}\).
+
+\subsection{Restoring the pairs and completing the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(T=(N^M/(k)_M)^2\), the inequality
+\(-\log(1-x)\le2x\) for \(0\le x\le1/2\) gives
+\[
+ 0\le\log T\le4M(t+M)/N\le8N^{-1/8}<10^{-12},
+\]
+since \(M\le N^{1/4}\) and \(t\le N^{5/8}\).
+Hence \(T-1<2\cdot10^{-12}\). With \(J_0=\lfloor M/2\rfloor\ge16\)
+we have \(J_0/N<10^{-12}\) and \(1/(2^{J_0+1}(J_0+1)!)<10^{-12}\).
+Restoring all common good pairs by \eqref{eq:low-majorant} gives
+\[
+ |S_{\rm low}-e^{-1/2}|
+ \le e^{1/2}\left(T-1+J_0/N+T\sum_{r=1}^M A_r\right)
+       +\frac{1}{2^{J_0+1}(J_0+1)!}.
+\]
+The middle range contributes at most \(2/k\), and
+Lemma~\ref{lem:high} gives a high range contribution below \(.01/N\)
+in our normalization. Their sum is less than \(5/N<10^{-12}\).
+It follows that
+\[
+ |S-e^{-1/2}|
+ <1.65\bigl(3\cdot10^{-12}+(1+2\cdot10^{-12})\,1.03\cdot10^{-6}\bigr)
+   +2\cdot10^{-12}<2\cdot10^{-6}.
+\]
+Lemma~\ref{lem:fourier} now gives the count for the prescribed palette.
+For the existence assertion, Lemma~\ref{lem:bias} supplies a balanced
+palette with the required bias whenever the stated obstruction is absent,
+since \(n\ge248.14\) and \(t\le N/16\).
+Conversely the omitted colours of any rainbow bijection have sum
+\(\sum G-\sum A-\sum B\). In an exponent-two group two distinct
+elements cannot sum to zero, proving necessity.
+\end{proof}

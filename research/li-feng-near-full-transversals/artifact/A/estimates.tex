@@ -1,0 +1,172 @@
+\section{Fourier estimates away from the main terms}\label{sec:arcs}
+
+Throughout this section \(N\ge2^{358}\), \(t\le N^{.72}\),
+\(n=\log N\), \(L=\log k\), and \(J=\lfloor k/L^4\rfloor\).
+In particular \(L\ge248.13,\ 0\le n-L<.01\), and \(N/k<1.01\).
+The \emph{defect} \(m\) of a word of length \(k\) is \(k\) minus the
+largest multiplicity of any one character. At \(m\le J\) this character
+is unique. We will use two different cutoffs \(M<J\) for the low range.
+
+\subsection{Large defect}
+
+\begin{lemma}\label{lem:high}
+For either of the products in Lemma~\ref{lem:fourier}, the sum of
+absolute values at \(m>J\), before any division by \(N\), is at most
+\(k\exp(-k/(32L^4))<.01\).
+\end{lemma}
+\begin{proof}
+Let the \(s\) distinct characters have positive multiplicities
+\(a_1,\ldots,a_s\) and put \(Q=k!/\prod_i a_i!\). For any \(k\)-set \(E\),
+\begin{equation}\label{eq:entropy}
+ |F_E|\le Q^{-1/2}\exp\left(\tfrac12 t+
+                    \tfrac12s(1+\log(k/s))\right).
+\end{equation}
+Indeed, the coefficient of \(\prod z_i^{a_i}\) in
+\(\prod_{u\in E}\sum_i z_i\chi_i(u)\) is \(QF_E\).
+On \(|z_i|=\sqrt{a_i/k}\), orthogonality on \(G\) bounds the sum of
+squares of the moduli of the linear factors by \(N\).
+The geometric mean inequality bounds the product by \((N/k)^{k/2}\).
+Extract the coefficient by integration on these circles and use
+\(k\log(N/k)\le t\). The factorial estimate needed here is
+\[
+ \sum_i a_i\log(k/a_i)-\log Q\le\sum_i(1+\log a_i)
+           \le s(1+\log(k/s)).
+\]
+This follows by bounding \(\log j!\) between \(\int_1^j\log u\,du\)
+and that integral plus \(\log j\). Averaging \eqref{eq:entropy} over
+all \(k\)-sets gives the same bound for \(F_G^{[k]}\).
+
+For each \(s\) there are at most \(\binom Ns\binom{k-1}{s-1}\)
+choices of characters and multiplicities, with \(Q\) words per choice.
+The logarithm of the contribution at this \(s\) is thus bounded by the
+maximum, over contributing profiles, of
+\[
+ -\tfrac12\log Q+\tfrac32t+\tfrac72s(1+\log(N/s)).
+\]
+Two lower bounds suffice. First \(\log Q\ge m\log2\), by removing all
+but a largest class successively and using \(\binom{j}{b}\ge2^b\) for
+\(b\le j/2\). Second \(\log Q\ge(s-1)(L-1)\), since concentrating
+all excess above one into one class minimizes \(Q\), and the mean of
+the first \(s-1\) terms of \(\log k,\ldots,\log1\) is at least \(L-1\).
+
+Here \(1.5t/m\le1.5(1.01)L^4e^{-.28L}<10^{-5}\).
+If \(s\le m/(2L)\), monotonicity bounds the last positive term by
+\(3.5m(1.71+5\log L)/(2L)<.21m\). Otherwise it is at most
+\(3.5s(1.71+5\log L)<.415Ls\), and \((s-1)(L-1)>.994Ls\)
+since \(s>k/(2L^5)\). The numerical ratios decrease with \(L\).
+Both cases leave an upper bound \(-.06\log Q\), hence the whole sum
+is at most \(k\exp(-k/(32L^4))<.01\).
+\end{proof}
+
+\subsection{A pointwise bound sensitive to involutions}
+
+\begin{lemma}\label{lem:point}
+Let \(E\subseteq G\), \(K=|E|\), \(h=N-K\), \(1\le v\le .01K\).
+Consider \(v\) nontrivial characters. Suppose every character of order
+two occurs at most \((1-\eta)v+3\) times, with \(0\le\eta\le.4\).
+Put \(c=1.30\), or \(c=1.01\) when \(\eta=0\). Then
+\begin{equation}\label{eq:point}
+ |F_E^{[v]}|\le (1+2h/\sqrt K)(1-\eta)^{v/2}\binom Kv^{-1/2}
+  \exp\left(10\log v+c(2h+v)\sqrt{v/K}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(d=1-\eta\). Select a most frequent order-two character if any
+occur, and otherwise a most frequent character. Put it last, calling
+it \(\chi_v\). Conditional on the preceding points, summing over unused
+points gives \((K-v+1)F_E^{[v]}\) as the complete sum of \(\chi_v\) on
+\(E\) times the preceding average, minus the sum of the \(v-1\)
+averages in which \(\chi_j\) is replaced by \(\chi_j\chi_v\).
+The complete sum has modulus at most \(h\). A cancelling merge deletes
+two letters, by taking the marginal injection. There are at most
+\(dv+2\) such merges. In the absence of involutions the multiplicity
+of the selected letter's inverse is at most \(v/2\).
+
+The cap \(du+3\) is inherited at both smaller lengths \(u=v-1,v-2\).
+Indeed the selected involution, if present, loses at least one copy at
+length \(v-1\) and two at length \(v-2\). It cannot be created by the
+merge. Every other involution started with at most \(v/2\) copies and
+can gain at most one. If none occurred, at most one is created.
+
+Divide by \(g_v=d^{v/2}\binom Kv^{-1/2}\). For \(v\ge2\) the two
+coefficients multiplying the respective smaller normalized suprema are
+bounded by
+\begin{align*}
+ \frac{h+v}{\sqrt{dv(K-v+1)}}&\le c\left(\frac h{\sqrt{Kv}}+\sqrt{v/K}\right),\\
+ \left(1+\frac2{dv}\right)\sqrt{\frac v{v-1}}
+       \sqrt{\frac{K-v+2}{K-v+1}}&\le1+10/v .
+\end{align*}
+For the second line the square roots are at most \(1+1/v\) and
+\(1+1/K\), respectively. Multiply using \(d\ge.6,\ K\ge100v\).
+The normalized suprema at lengths zero and one are bounded by \(1\)
+and \(2h/\sqrt K\). Bound the running maximum by multiplying the sums of
+the two coefficient bounds. Taking logarithms and using
+\(\sum_{j=2}^v j^{-1}\le\log v\),
+\(\sum_{j=2}^v j^{-1/2}\le2\sqrt v\), and
+\(\sum_{j=2}^v\sqrt j\le v^{3/2}\) proves the claim.
+\end{proof}
+
+\subsection{A second moment on fixed positions}
+
+\begin{lemma}\label{lem:moment}
+For a \(k\)-set \(E\), \(1\le m\le J\), and \(R=\sqrt{m/k}\),
+\begin{equation}\label{eq:moment}
+ \sum_{\boldsymbol\psi\in(\widehat G\setminus\{1\})^m}
+ |F_E^{[m]}(\boldsymbol\psi)|^2
+ \le 2\binom{k}{m}^{-1/2}\exp(1.01tR+1.4mR).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Two independent injections agree on \(j\) specified positions with
+probability \(1/(k)_j\). Expanding the orthogonality factors
+\(N\mathbf1_{x=y}-1\) gives the exact sum
+\[
+ \sum_{j=0}^m(-1)^{m-j}\binom mj\frac{N^j}{(k)_j}
+   =\frac1{k!}\int_0^\infty e^{-u}u^{k-m}(N-u)^m\,du.
+\]
+Let \(Y\) have gamma density \(e^{-u}u^{H-1}/(H-1)!\), where
+\(H=k-m+1\). At \(\lambda=\sqrt{m/H}\le1.001R\), expansion of
+\(-\log(1\mp\lambda)\) gives
+\[
+ \log\mathbb E e^{\pm\lambda(Y-H)}
+ \le H\lambda^2/2+\frac{H\lambda^3}{3(1-\lambda)}
+ \le m/2+.34mR .
+\]
+Use \(|w|^m\le(m/(e\lambda))^m(e^{\lambda w}+e^{-\lambda w})\) for
+\(w=N-Y\). The displacement costs at most \(1.01(t+m)R\) in the
+logarithm. Also \((k-m)!/k!\le k^{-m}e^{m^2/k}\), where
+\(m^2/k\le.001mR\). Finally \(H\le k\) and
+\((m/(ek))^{m/2}\le\binom km^{-1/2}\) by \(m!\ge(m/e)^m\).
+Combining these inequalities gives \eqref{eq:moment}.
+\end{proof}
+
+\begin{lemma}\label{lem:middle-input}
+In the prescribed, balanced case suppose \(4096L^3\le m\le J\) and
+\(10^6m\le k\). Set \(x=\log(k/m)\), \(U=t/\sqrt{km}\), and
+\(0<\eta\le .4\). The absolute contribution at defect \(m\) to \(S\)
+is at most \(e^{mD_g}+e^{mD_e}\), where
+\[
+ \begin{aligned}
+ D_g&=5/L^2+3.61U+\tfrac12\log(1-\eta),\\
+ D_e&=4/L^2+.694-x/2+\eta n+6.06U .
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Remove the most frequent character by dividing each entry by it.
+The absolute values are unchanged, and summation over that character
+cancels \(1/N\). Call a reduced word regular if no involution occurs
+more than \((1-\eta)m\) times. On these words use Cauchy--Schwarz and
+\eqref{eq:moment} on the first two factors, and \eqref{eq:point} on
+the third. The binomial factors cancel the \(\binom km\) supports.
+Writing \(b=\log(1+2t/\sqrt k)\le L\), the terms beyond
+\(3.61U+\frac12\log(1-\eta)\) per slot are at most
+\(2.7R+(\log2+b+10\log m)/m<5/L^2\).
+
+On the exceptional words specify a repeated involution, an arbitrary
+set of positions in the support for the exceptions, and at most
+\(\eta m\) arbitrary letters there. This costs at most
+\(\binom km 2^mN^{1+\eta m}\). Use \eqref{eq:point} three times at
+\(\eta=0\) and \(\binom km\ge(k/m)^m\). The remaining overhead per slot
+is bounded by \(3.03R+(n+3b+30\log m)/m<4/L^2\).
+\end{proof}

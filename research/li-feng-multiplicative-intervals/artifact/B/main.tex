@@ -1,0 +1,614 @@
+\documentclass[11pt,a4paper]{article}
+\input{style}
+\begin{document}
+\PaperTitle{Deterministic rainbow matchings in multiplicative intervals}{Short switches and weighted coset intersections}
+\newcommand{\bF}{\mathbb F}
+\newcommand{\bZ}{\mathbb Z}
+\newcommand{\anorm}[1]{\left\|#1\right\|_{\mathcal A}}
+\newcommand{\mean}[1]{\mathbb E_{#1}}
+\newcommand{\ceilb}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floorb}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\Fa}{F_{\mathrm{all}}}
+\newcommand{\In}{\mathbf 1}
+\begin{abstract}
+Let \(W\) be an interval of \(k\) consecutive nonzero residues modulo an odd prime \(p\), and let \(B\) be any \(k\)-element subset of \(\bF_p^\times\). We prove that there is a bijection \(\pi:W\to B\) with pairwise distinct products \(x\pi(x)\) whenever \(k\ge 2^{2048}\) and \(h=1-k/(p-1)\ge k^{-1/64}\). Up to \(3h^2k/2^{36}\) rows may be replaced by other nonzero residues, keeping all rows distinct. The explicit bound is uniform in the factorization of \(p-1\). We combine short rainbow paths with a polynomial estimate on the complement of the interval. A deficit in a truncated representation sum places all but a controlled number of retained colours in at most two cosets. The minimum degree condition in a stable core then rules out every exception. Weighting the excluded colours by the reciprocal of the subgroup index permits a fixed truncation scale for all the possible subgroups. We also give a version for finite abelian groups and an elementary proof of the inverse step when \((p-1)/2\) is prime.
+\end{abstract}
+
+\section{The matching problem}
+
+For subsets \(A,B\) of a finite abelian group \(G\), a \emph{rainbow matching} pairs distinct rows in \(A\) with distinct columns in \(B\) so that the products of the paired elements are distinct. A perfect matching uses every row and column. We write the group operation multiplicatively. In the prime field the interval in our hypothesis uses field addition.
+
+\begin{theorem}\label{thm:interval}
+Let \(p\) be an odd prime, \(G=\bF_p^\times\), \(q=p-1\), and \(W=\{s+1,\ldots,s+k\}\subseteq G\) with addition modulo \(p\). Suppose \(A,B\subseteq G\) have size \(k\), and put \(h=(q-k)/q\). If
+\[
+ k\ge 2^{2048},\qquad h\ge k^{-1/64},\qquad
+ |A\setminus W|\le \frac{3h^2 k}{2^{36}},
+\]
+then there is a bijection \(\pi:A\to B\) for which \(x\mapsto x\pi(x)\) is injective.
+\end{theorem}
+
+For example, the bound on \(h\) follows from \(q-k\ge2k^{63/64}\), and hence also from \(q-k\ge k^{127/128}\) at the stated widths. Indeed \(t/(k+t)\) is increasing in \(t\), \(k^{-1/64}\le1/2\), and \(k^{1/128}\ge2\). Here the \(q-k\) missing rows will be called holes. There is no hypothesis on the sum of the columns. Distinctness of the columns is used throughout.
+
+The threshold is large. Our purpose is to give a fully specified range by a deterministic argument, without graph regularity or removal lemmas. The choice of an extremal matching can require enumeration. We make no assertion about running time or the optimality of the exponent.
+
+For a sparser table the switching argument alone gives a trade-off
+between the minimum width and the number of allowed replacements.
+For example, \(k\ge2^{64}\) suffices when \(k/q\le .42\) and
+\(|A\setminus W|\le3k/1024\), by Corollary~\ref{cor:sparse} below.
+The denser case uses the structure of small-index subgroups. We give
+its general form next.
+
+\newpage
+\begin{theorem}\label{thm:abelian}
+Let \(G\) be a finite abelian group of order \(q\), let \(W,A,B\subseteq G\) have size \(k\), and put \(h=1-k/q\). Assume the three numerical hypotheses of Theorem~\ref{thm:interval}, and suppose \(k/q>0.49\). Assume further that
+\begin{enumerate}
+\item every Sylow subgroup of \(G\) at a prime at most \(\ceilb{4/h}\) is cyclic, and
+\item for every nontrivial character \(\chi\) of \(G\),
+\[
+ \left|\sum_{w\in W}\chi(w)\right|\le6\sqrt{k}\log_2 k .
+\]
+\end{enumerate}
+Then \(A,B\) admit a rainbow perfect matching.
+\end{theorem}
+
+The first hypothesis places no rank bound on Sylow subgroups at
+larger primes. An elementary abelian group of order \(\ell^j\)
+with \(\ell>\ceilb{4/h}\) illustrates this point. Such a group has
+odd order, so Arsovski's theorem \cite{Arsovski} already gives
+existence for every pair of equal-sized subsets at every size,
+without restrictions on the rows.
+
+\paragraph{An even-order example.}
+Let \(r=\ell^j\ge 2^{2048}\) with \(\ell\ge11\) prime and \(j\ge2\).
+Write \(G=C_2\times(\bF_r,+)\) additively and take
+\(W=C_2\times D\), where \(D\) consists of zero and the nonzero
+squares in \(\bF_r\). Then \(q=2r\), \(k=r+1\), \(k/q>1/2\) and
+\(h=(r-1)/(2r)>k^{-1/64}\). As \(\ceilb{4/h}=9\), only the
+Sylow \(2\)-subgroup needs to be cyclic. The replacement condition
+holds, for instance, with \(A=W\).
+
+Characters nontrivial on \(C_2\) sum to zero on \(W\).
+For a nontrivial additive character \(\psi\) of \(\bF_r\) and the
+quadratic character \(\xi\) of \(\bF_r^\times\), the other sums are
+\[
+ 2\sum_{x\in D}\psi(x)=1+\sum_{x\ne0}\xi(x)\psi(x).
+\]
+The squared modulus of the last sum is
+\(\sum_{u\ne0}\xi(u)\sum_{y\ne0}\psi((u-1)y)=r\), by writing
+\(x=uy\). Hence the bound \(1+\sqrt r\le6\sqrt k\log_2 k\)
+verifies the second hypothesis as well.
+
+\subsection{Qualitative context}
+
+M\"uyesser and Pokrovskiy \cite[Theorem~1.4]{MP} classify equal-sized subsets without a transversal for all sufficiently large sizes in abelian groups. In our cyclic setting, their theorem and the variance bound in Lemma~\ref{lem:variance} below imply the following stronger qualitative range. For sufficiently large \(k<q\), every \(B\) works even if \(|A\setminus W|\le k/100\). To see this, a cyclic group has no elementary abelian \(2\)-subgroup of order greater than two. The other possible obstruction requires \(A\) to be a coset of a subgroup \(L\) of order \(k\). As \(k<q\), this gives \(k/q\le1/2\). For each \(x\in L\) we have
+\[
+ |xW\cap A|=|W\cap A|\ge0.99k.
+\]
+These \(k\) multipliers contribute at least \(0.49^2 k^3\) to the variance in Lemma~\ref{lem:variance}, which is impossible for \(k\ge4096\). The independent lower bound on \(k\) in \cite{MP} still applies.
+
+Earlier work on distinct powers \cite{Li} includes a sparse
+interval result and a classification when the group order is twice
+an odd prime. Here the uniform bound in Theorem~\ref{thm:interval}
+applies to all factorizations of \(p-1\). Section~\ref{sec:two}
+also identifies exactly where the inverse step can be simplified
+in the twice-prime case.
+
+Another related result is the theorem of Hou, Hu and Wang \cite[Theorem~1.1]{HHW} on consecutive positions in a cyclic addition table, allowing repeated entries in the other list. In a cyclic multiplicative group, consecutive positions in generator order give a geometric progression. An ordinary interval in \(\bF_p\) generally has a different shape. The estimates below exploit this distinction by testing products on a set ordered by field addition.
+
+\subsection{Outline}
+
+A maximum rainbow matching gives a directed graph of possible switches. We keep a subset of its unused colours. Many vertices from which short rainbow paths are available would allow an augmentation. If there are too few such vertices, the inverse estimate bounds the number of retained colours outside a union of one or two cosets. A positive number of exceptions this small is incompatible with our rule for retaining colours. Once containment is exact, a short cycle improves a secondary extremal quantity.
+
+Two estimates allow the relative number of holes to be a negative power of \(k\). First, we use the matching directly on the observed rows and only apply a polynomial approximation to bound an average over their complement. An absolute error in this conditional average costs a factor \(h\) in the group average. Second, a possible exceptional union of cosets is assigned a weight depending on its index. The indices encountered during successive restrictions have a geometric summation bound. This lets us keep a fixed polynomial degree as \(h\) tends to zero.
+
+The only inverse theorem used in the general proof is the truncated representation theorem of Grynkiewicz \cite[Theorem~1.1]{Gry}. Section~\ref{sec:two} gives an elementary replacement in the case \(q=2\ell\) with \(\ell\) prime.
+
+\section{Two estimates for the rows}\label{sec:rows}
+
+Throughout, \(\log\) denotes the natural logarithm. Put \(\alpha=k/q=1-h\) and \(U=\log_2 k\). We use the following estimate to control the columns on which too many products already occur in a matching. It is uniform in \(p/k\).
+
+\begin{lemma}\label{lem:variance}
+In the prime-field setting, for any set \(Z\subseteq G\) of size \(1\le m\le k\), define \(V(x)=|xW\cap Z|\). Then
+\[
+ \sum_{x\in G}\left(V(x)-\frac{km}{q}\right)^2\le13k^{5/2}.
+\]
+\end{lemma}
+\begin{proof}
+For \(s\in G\), let \(L_s\) be the shortest nonzero sup norm in the lattice
+\[
+ \Gamma_s=\{(x,y)\in\bZ^2:y\equiv sx\pmod p\}
+\]
+of determinant \(p\). Comparing the values of \(y-sx\) at integer points in \([0,\floorb{\sqrt p}]^2\) gives \(1\le L_s\le\sqrt p\). A shortest vector \(e\) is primitive in the lattice, so it extends to a lattice basis \(e,f\).
+
+Write \(b=k-1\). Lift \(W\) to a consecutive integer interval. The count \(H_s=|W\cap sW|\) is the number of points of \(\Gamma_s\) in the resulting square of side \(b\). In coordinates \(te+jf\) the range of \(j\) has length at most \(2bL_s/p\), by the determinant formula for this coordinate. The length \(l(j)\) of a slice in the \(t\) coordinate is at most \(b/L_s\). Each positive superlevel set of \(l\) is an interval by convexity. Counting the integers in such an interval by its length plus one and integrating in the level gives
+\[
+ \sum_{j\in\bZ}l(j)\le\int_{\mathbb R} l(j)\,dj+\max l
+ \le b^2/p+b/L_s .
+\]
+Adding one point per nonempty integer slice gives
+\[
+ H_s\le 1+b/L_s+b^2/p+2bL_s/p .
+\]
+At most \(8j\) ratios have \(L_s=j\). A shortest vector lies on the corresponding square boundary and its first coordinate is nonzero modulo \(p\), so it determines \(s\). For any set of at most \(m\) ratios, splitting at \(\floorb{\sqrt m}\) therefore gives \(\sum 1/L_s\le9\sqrt m\).
+
+Finally,
+\[
+ \sum_x V(x)=km,\qquad \sum_x V(x)^2=\sum_{z,z'\in Z}H_{z/z'} .
+\]
+Keep the diagonal \(mk\). For fixed \(z'\) the other ratios are distinct. Subtracting \(k^2m^2/q\) covers all the area terms. The remainder is at most
+\[
+ mk+m(m-1)(1+2k/\sqrt p)+9km\sqrt m\le13k^{5/2}.
+\]
+\end{proof}
+
+Use normalized Fourier coefficients on \(G\),
+\[
+ \widehat f(\chi)=q^{-1}\sum_x f(x)\overline{\chi(x)},\qquad
+ \anorm{f}=\sum_\chi|\widehat f(\chi)|.
+\]
+The characters form an orthonormal basis for normalized counting measure. This follows by decomposing \(G\) into cyclic factors and summing geometric series in the individual coordinates. In particular Parseval holds, and multiplication of functions convolves Fourier coefficients, giving \(\anorm{fg}\le\anorm f\anorm g\).
+
+\begin{lemma}\label{lem:sampling}
+For both theorems, if \(\alpha>0.49\), every complex function \(f\) on \(G\) satisfies
+\[
+ \left|\sum_{x\in W}f(x)-k\mean G f\right|\le\Lambda\anorm f,
+ \qquad \Lambda=6U\sqrt k .
+\]
+Here \(\mean D f=|D|^{-1}\sum_{x\in D}f(x)\) for nonempty \(D\).
+Under the hypotheses of Theorem~\ref{thm:abelian}, the variance in Lemma~\ref{lem:variance} is at most \(m\Lambda^2\).
+\end{lemma}
+\begin{proof}
+Fourier inversion cancels the trivial character and reduces the first assertion to a character sum over \(W\). In the prime field a nontrivial multiplicative character, extended by zero, has additive Fourier sum zero at frequency zero and modulus \(\sqrt p\) at every nonzero frequency. Indeed, in the squared modulus write \(x=uy\). At a nonzero frequency the resulting inner sum over \(y\ne0\) is \(p-1\) for \(u=1\) and \(-1\) otherwise, giving square \(p\). For each pair of additive frequencies \(\pm j\), \(1\le j\le(p-1)/2\), the interval sum at either frequency has modulus at most \(1/\sin(\pi j/p)\le p/(2j)\). Additive inversion now bounds the character sum by \(\sqrt p(1+\log p)\le6U\sqrt{k}\), since \(p\le3k\).
+
+In the general group the character sum bound is assumed. For the variance, the normalized Fourier coefficients of \(V\) are \(q\widehat{\In_Z}(\chi)\overline{\widehat{\In_W}(\chi)}\). The constant coefficient is \(km/q\). Parseval and the hypothesis bound the remaining contribution by \(\Lambda^2 q\sum_\chi |\widehat{\In_Z}(\chi)|^2=m\Lambda^2\).
+\end{proof}
+
+\section{Parameters and the switching graph}
+
+Use the following parameters in both theorems.
+\begin{align*}
+ a&=2^{-34}h^2,& \beta&=a^3,& H&=\ceilb{4/\beta}+5,\\
+ \tau&=1/128,& T&=\floorb{\tau hq},& \eta&=h/8,\\
+ \theta&=1/256,& n&=25,& M&=8/\sqrt h .
+\end{align*}
+Here \(H\) controls path lengths, \(T\) is the truncation level for a representation count, and \(\theta,n,M\) govern a polynomial estimate.
+
+\begin{lemma}\label{lem:arith}
+The numerical hypotheses imply
+\begin{align}
+ k&\ge 2^{16}a^{-6},&
+ k&\ge 40U^2a^{-3},&
+ q&\ge 2^{25}(H+1)h^{-5}, \label{eq:width}\\
+ \tfrac34\tau hq&\le T\le\tau hq,&
+ \Lambda(1+M^{50})&\le hk/1000. \label{eq:fouriercost}
+\end{align}
+\end{lemma}
+\begin{proof}
+Put \(v=\log_2(1/h)\). We have \(v\le U/64\) and \(\log_2 U\le U/128\) for \(U\ge2048\), by monotonicity of \((\log_2 U)/U\) on this range. Since \(H+1\le8a^{-3}\), the three required lower bounds in \eqref{eq:width} have binary logarithms at most
+\[
+ 220+12v,\qquad 108+2\log_2 U+6v,\qquad 130+11v,
+\]
+respectively. Each is below \(U\). In particular \(\tau hq\ge4\), which gives the floor estimate. Finally,
+\[
+ \log_2\left(\frac{1000\Lambda(1+M^{50})}{hk}\right)
+ \le 164+\log_2 U+26v-U/2
+ \le 164-11U/128<0.\qedhere
+\]
+\end{proof}
+
+Suppose a maximum rainbow matching has size \(m<k\). We shall specify a tie-breaking rule for choosing it in Section~\ref{sec:core}. The conclusions of this section and the next apply to any such matching. Write its cells as \((u_i,v_i)\) for \(1\le i\le m\), and set
+\[
+ Z=\{u_iv_i:1\le i\le m\},\qquad \Fa=G\setminus Z,\qquad l=k-m .
+\]
+
+\begin{lemma}\label{lem:defect}
+We have \(l(l+1)\le k\). In particular,
+\[
+ m\ge0.99k,\qquad l\le am,\qquad \beta m\ge2000(H+30).
+\]
+\end{lemma}
+\begin{proof}
+Regard each matched cell as an edge from a column to a product, labelled by its row. Initially mark the \(l\) free columns. In each of \(l\) rounds use a different unused row \(u\). From each column \(v\) marked before the round, consider the edge to \(uv\). A free product would augment the matching. Indeed, each marked column can be reached from a free column by alternating forward edges labelled by earlier unused rows in increasing round order with backward matching edges. The rows on the forward edges are distinct and absent from the matching. A new free product ends such a path, and reversing the matched status along it gives the augmentation.
+
+Thus all products in the round are matched. Mark their partner columns. Each newly marked column gets a simple alternating path since its last matching edge uses a column outside the earlier marked set and hence a product absent from that path. If \(s\) columns were marked, the round gives \(s\) distinct products, of which at most \(s-l\) have partners already marked. At least \(l\) new columns are therefore marked per round, proving the first bound.
+
+Now \(l\le\sqrt k\) and \(1/\sqrt k\le a^3/256\) by \eqref{eq:width}. This proves the estimates on \(m,l\). For the last inequality use \(H+30\le 8a^{-3}\) and \(\beta m\ge0.99\cdot 2^{16}a^{-3}\).
+\end{proof}
+
+Let \(F\subseteq\Fa\) be a set of retained unused colours. We shall take \(F=\Fa\) for \(\alpha\le0.49\), and require \(|\Fa\setminus F|\le\eta q\) otherwise. Set \(\gamma=0\) in the first case and \(\gamma=3\eta\) in the second. In the second case \(q<3m\), so at most \(\gamma m\) colours are discarded in either case.
+
+On the matched indices draw an arc \(i\to j\) of colour \(u_iv_j\) whenever \(u_iv_j\in F\). There are no loops. The incoming arcs at a vertex have distinct colours, and so do its outgoing arcs. A colour may occur in both lists. For index sets \(I,J\), write \(e(I,J)\) for the number of arcs from \(I\) to \(J\).
+
+\begin{lemma}\label{lem:source}
+There are sets \(G_0,B_0\subseteq\mathcal U\subseteq\{1,\ldots,m\}\) with the following properties.
+\begin{enumerate}
+\item Every partition of \(\mathcal U\) into parts \(I,J\) of size at least \(am\) has \(e(I,J)\ge\beta m^2\).
+\item Each vertex in \(G_0\) sends at least \(2am\) arcs into \(\mathcal U\). Each vertex in \(B_0\) receives at least \((h-4a-\gamma)m\) arcs from \(\mathcal U\).
+\item Writing \(\lambda=|G_0|/m\) and \(Q=G_0\cap B_0\), we have
+\[
+ |\mathcal U|\ge(h-4a-\gamma)m,\quad
+ \lambda\ge h-6a-\gamma,\quad
+ |Q|\ge(\lambda-a)m.
+\]
+\item Put \(C=\{v_i:i\in\mathcal U\}\), \(c=|C|\), \(X=\{u_i:i\in G_0\}\), and \(r(x)=|xC\cap F|\). Then
+\begin{equation}\label{eq:smallrows}
+ \sum_{x\in A\setminus X}r(x)\le5amc.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Call \(j\) bad if more than \((\alpha+2a)m\) of the products \(u_iv_j\) belong to \(Z\). The replacement allowance is \(3ak/4\le am\). Thus for a bad \(j\) the count \(|v_jW\cap Z|\) exceeds \(\alpha m\) by more than \(am\). By Lemma~\ref{lem:variance} the proportion of bad indices among the \(m\) matched columns is at most \(13k^{5/2}/(a^2m^3)\le32/(a^2\sqrt k)\le a\) in the prime field. In Theorem~\ref{thm:abelian} Lemma~\ref{lem:sampling} bounds this proportion by \(\Lambda^2/(a^2m^2)\le a\), using \eqref{eq:width}. Every good vertex receives at least \((h-2a-\gamma)m\) arcs in total and at least \((h-3a-\gamma)m\) from good vertices.
+
+Start with all good vertices. Whenever the current set has a partition \(I,J\) violating the first assertion, delete \(I\). The set \(\mathcal U\) left at the end has size at least \(am\). There were at most \(1/a\) deletions, so the deleted good vertices send at most \(a^2m^2\le am|\mathcal U|\) arcs into \(\mathcal U\). Hence
+\[
+ e(\mathcal U,\mathcal U)\ge(h-4a-\gamma)m|\mathcal U|.
+\]
+This proves the lower bound on \(|\mathcal U|\). Take \(G_0\) to consist of all vertices in \(\mathcal U\) of internal outdegree at least \(2am\). The other tails in \(\mathcal U\) contribute at most \(2am|\mathcal U|\) arcs, giving the bound on \(\lambda\). Take \(B_0\) to consist of vertices in \(\mathcal U\) receiving at most \(am\) arcs each from deleted good vertices. All but at most \(am\) vertices of \(\mathcal U\) qualify. This proves the assertions about \(B_0,Q\).
+
+In \eqref{eq:smallrows}, unmatched rows and rows of bad indices contribute at most \(amc\) each. Rows of deleted good indices contribute at most \(a^2m^2\le amc\). The remaining rows outside \(X\) contribute at most \(2amc\) by their internal outdegrees.
+\end{proof}
+
+\section{Short rainbow paths and augmentation}\label{sec:path}
+
+\begin{lemma}\label{lem:path}
+If \(x\in G_0\), \(y\in B_0\) and \(x\ne y\), there is a simple directed rainbow path from \(x\) to \(y\) inside \(\mathcal U\) of length at most \(H+1\). We may prescribe up to \(10H+100\) forbidden internal vertices and up to \(10H+100\) forbidden colours.
+\end{lemma}
+\begin{proof}
+Fix \(x\) and choose \(\ceilb{am}\) distinct successors of \(x\) in \(\mathcal U\) as starters. They will never be marked. Initially there are no marks. After round \(j\), each marked vertex will admit a path from \(x\) of length at most \(j+1\), with the stated avoidance property for all choices of up to \(12H+130-j\) bans of each kind.
+
+While at least \(am\) vertices lie outside the starters and marks, apply Lemma~\ref{lem:source} to the cut from the starters and marks to their complement in \(\mathcal U\). At least \(\beta m/2\) outside heads have at least \(\beta m/2\) predecessors on the first side, since otherwise the cut has fewer than \(\beta m^2\) arcs. Discard \(x\) and each such head \(t\) for which
+\[
+ \big|\{i:u_i/v_i=u_x/v_t\}\big|\ge\beta m/4 .
+\]
+The ratios on the right are distinct as \(t\) varies. At most \(1+4/\beta\) heads were discarded, leaving at least \(\beta m/4\) to mark by Lemma~\ref{lem:defect}.
+
+For any one of these new heads \(t\), fix bans for the new round. Exclude a predecessor \(i\) if \(i\) is forbidden, if \(u_iv_t\) is forbidden, or if \(i\) is a starter and \(u_xv_i\) is forbidden. These exclusions cost at most \(3(12H+130)<\beta m/4\). A starter might also give \(u_xv_i=u_iv_t\), but this costs fewer than \(\beta m/4\) choices by the discarded-head test. Thus a predecessor remains. A starter gives a path of length two. For an earlier mark, add \(t\) and \(u_iv_t\) to the respective bans on its path, then append \(i\to t\). The previous round allows both extra bans. This proves the induction.
+
+There are at most \(\ceilb{4/\beta}\) rounds. At termination the marks miss at most \(2am+1\) vertices of \(\mathcal U\). The target \(y\) has at least \((h-6a-\gamma)m-1\) marked predecessors, more than \(2(10H+100)\) since \(h-7a-\gamma>h/2>\beta\) and Lemma~\ref{lem:defect} holds. Choose one avoiding the vertex bans and giving an allowed final colour. For its path forbid \(y\) and that colour as well. The remaining budget is at least \(10H+101\), and appending the last arc gives the required path.
+\end{proof}
+
+In particular, each \(x\in Q\) lies on a simple rainbow cycle of length at most \(2(H+1)\). Join \(x\) to a second member of \(Q\) and back, forbidding all internal vertices and colours of the first path on the return. Such a member exists since \(|Q|\ge(h-7a-\gamma)m>10H+100\). Replacing the diagonal cells of a cycle by its arc cells gives a rainbow matching of the same size, using only colours in \(F\) for the new cells.
+
+\begin{proposition}\label{prop:majority}
+Under the assumption \(m<k\), one has \(\lambda\le1/2+12a\). Consequently \(\alpha>0.49\).
+\end{proposition}
+\begin{proof}
+Suppose \(\lambda>1/2+12a\). Then \(|Q|>(1/2+11a)m\). Fix an unused row \(u\) and an unused column \(v\). If the colour \(uv_i\) belongs to \(Z\), let \(b(i)\) be the index of the matched cell of that colour. Similarly let \(d(j)\) be the owner of \(u_jv\) whenever it exists. Both partial maps are injections with no fixed points. Complete them separately to permutations with at most one fixed point each. An arbitrary completion suffices after swapping the images of pairs of newly fixed points.
+
+More than \(22am\) indices have \(i,b(i)\in Q\), since \(|Q\cap b^{-1}(Q)|\ge2|Q|-m\). The same holds for \(j,d(j)\). Choose \(i\) with \(i\ne b(i)\). Then choose \(j\) with \(j\ne d(j)\), avoiding all overlaps with the first pair and also \(u_jv=uv_i\). This excludes at most six choices, fewer than \(22am\).
+
+Find a path from \(i\) to \(j\), avoiding \(b(i),d(j)\) and the two colours \(uv_i,u_jv\). Next construct disjoint cycles through \(b(i)\) and \(d(j)\), also disjoint from the path. For each cycle take a fresh auxiliary vertex of \(Q\) and use two opposite paths. Reserve the other required vertices, and at each of the five path calls forbid the previously used vertices except for prescribed endpoints, all used colours and both reserved colours. At most \(5(H+2)+6<10H+100\) bans of either kind are needed, and \(|Q|>10H+100\) allows both auxiliary choices.
+
+Remove the matched cells on all these vertices and insert the arc cells. The two cycles preserve size. The path loses one cell, leaving its first column \(v_i\) and last row \(u_j\) free. Now insert \((u,v_i)\) and \((u_j,v)\). Their colours are different and were avoided by all paths. Any original owners were removed on the cycles. The size increases by one, contradicting maximality.
+
+If \(\alpha\le0.49\), then \(\gamma=0\), and Lemma~\ref{lem:source} gives \(\lambda\ge0.51-6a>1/2+12a\), also impossible.
+\end{proof}
+
+\begin{corollary}[A sparse range]\label{cor:sparse}
+In the prime-field setting let \(0<a\le1/64\). For arbitrary distinct
+columns, a rainbow perfect matching exists provided
+\[
+ k\ge2^{16}a^{-6},\qquad k/q<1/2-18a,\qquad
+ |A\setminus W|\le3ak/4 .
+\]
+\end{corollary}
+\begin{proof}
+Use this value of \(a\), \(\beta=a^3\) and \(H=\ceilb{4/\beta}+5\).
+Take every unused colour, so \(\gamma=0\).
+For clarity, Lemma~\ref{lem:defect} uses only the first width
+inequality, since \(H+30\le8a^{-3}\). The bad-column estimate in
+Lemma~\ref{lem:source} uses \(32/(a^2\sqrt k)\le a\) and
+\(3ak/4\le am\). The same cut construction thus gives
+\(\lambda\ge h-6a>1/2+12a\).
+As \(h>1/2\) and \(7a<h/2\), the path lengths, forbidden sets and
+cycle sizes in Lemma~\ref{lem:path} obey the same bounds. The
+augmentation in Proposition~\ref{prop:majority} is now a contradiction.
+No sampling or inverse estimate is needed. The example in the
+introduction uses \(a=1/256\).
+\end{proof}
+
+\section{Selecting unused colours by weighted degrees}\label{sec:core}
+
+By Proposition~\ref{prop:majority} we may assume \(\alpha>0.49\). The choice of a maximum matching must now allow us to improve it by a cycle whenever the unused colours are too concentrated. We build a single extremal quantity for all candidate concentrations.
+
+\subsection{Intersections of unions of cosets}
+
+Put \(D_*=\ceilb{4/h}\). For each divisor \(d\) of \(q\) with \(2\le d\le D_*\), consider the unions of one or two cosets of a subgroup of index \(d\). We call such a union, tagged by \(d\), a \emph{mask}. Equal subsets with different tags are allowed.
+
+In both theorems there is exactly one subgroup of any of these indices. For the prime field this follows from cyclicity of \(G\). In Theorem~\ref{thm:abelian}, the product of the Sylow subgroups at primes above \(D_*\) lies in every subgroup under consideration, since its image in the quotient is trivial. The remaining Sylow subgroups are cyclic of pairwise coprime orders and have cyclic direct product. This proves uniqueness. In particular there are at most \(\sum_{d=2}^{D_*}d(d+1)/2\le D_*^3\) masks.
+
+\begin{lemma}\label{lem:intersection}
+Let \(I\) be a nonempty intersection of masks, possibly \(G\). For any mask \(D\) with \(I\not\subseteq D\),
+\[
+ |I\cap D|\le\tfrac23 |I|.
+\]
+If \(I_0=G\) and \(I_j=I_{j-1}\cap D_j\) form a strictly decreasing sequence of nonempty sets, where \(D_j\) has index \(d_j\), then
+\begin{equation}\label{eq:geometric}
+ \sum_{j=1}^s d_j\le 6q/|I_s|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a cyclic Sylow subgroup at a prime \(p_0\le D_*\), choose an additive coordinate modulo its order, written in base \(p_0\). A coset of index \(d\) specifies the low digits in each such coordinate up to the exponent of \(p_0\) in \(d\), by the Chinese remainder theorem. All other coordinates are unrestricted. Thus each mask allows one or two tuples on a list of digit positions.
+
+Intersect first the permitted sets at each individual digit. A mentioned digit now has either one or two choices. For each two-valued digit name those choices by bits. In a two-tuple constraint, the positions where the tuples differ must all use the same choice of tuple. If any such position is fixed, it determines the choice. Otherwise the relation between the corresponding bits is equality or inequality, depending on the naming. The full system therefore fixes some bits and imposes pairwise equations modulo two of the form \(b_i-b_j=\epsilon_{ij}\) on the rest. Nonemptiness guarantees consistency. Each connected component without a fixed bit has two assignments determined by one free bit. Under the uniform distribution on \(I\) these free bits are independent and uniform, and all unmentioned digits retain their independent uniform distributions.
+
+If \(D\) uses a previously unmentioned digit with at least three possibilities, it keeps at most two thirds of \(I\). Otherwise its tuple depends only on fixed digits and some number \(b\) of independent uniform bits, including any new binary digits. Each bit used is visible in at least one position, so exactly \(2^b\) equiprobable tuples occur. For \(b\ge2\) at most half are accepted. For \(b\le1\), a nonredundant constraint also keeps at most half. This proves the first assertion.
+
+Since \(|I_j|\le2q/d_j\), we have \(d_j\le2q/|I_j|\). Reading the sequence backwards, the reciprocals decrease by a factor of at most \(2/3\) at each step. Summing gives \eqref{eq:geometric}.
+\end{proof}
+
+\subsection{A stable choice of the retained colours}
+
+Use the masks as vertices of a hypergraph. A colour \(z\) labels the edge consisting of all masks that exclude \(z\). Use one edge for each \(z\in\Fa\), retaining distinct labels even for identical edges. For a vertex set \(Y\), let \(F(Y)\) consist of the labels of edges contained in \(Y\), including empty edges. Thus deleting a mask \(D\) intersects the current palette with \(D\). For \(D\in Y\) of index \(d\), its normalized degree is
+\[
+ \deg_Y(D)=|F(Y)\setminus D|/d.
+\]
+At scale \(\rho\ge0\), the \emph{core} is the largest set \(Y\) with every normalized degree at least \(\rho\). This exists since unions of qualifying sets qualify. Repeatedly deleting any vertex of degree below the threshold gives exactly the core. Such a deletion cannot remove a vertex of any qualifying subset.
+
+Each mask \(D\) has a largest scale \(b(D)\) at which it belongs to the core. It is the maximum over \(Y\ni D\) of the minimum normalized degree in \(Y\). Removing at most \(L\) colours from \(\Fa\) and adding at most \(L\) others changes each degree on each fixed set by at most \(L\), hence changes \(b(D)\) by at most \(L\).
+
+\begin{lemma}\label{lem:stable}
+For any matching of size \(m\), we can choose
+\begin{equation}\label{eq:rho}
+ \tfrac32 Th\le\rho\le2Th
+\end{equation}
+so that the core stays unchanged under removal and addition of at most \(2(H+1)\) colours each. For every scale in \eqref{eq:rho} the core \(Y\) satisfies
+\[
+ |\Fa\setminus F(Y)|<\eta q .
+\]
+\end{lemma}
+\begin{proof}
+Split the interval in \eqref{eq:rho} at all values \(b(D)\) inside it. Since \(D_*\le5/h\), there are at most \(126/h^3\) subintervals. Some subinterval has length at least
+\[
+ \frac{(3/8)\tau h^5q}{126}>4(H+1)
+\]
+by Lemma~\ref{lem:arith}. Its midpoint has the required stability, by the bound on changes of \(b(D)\).
+
+For the second claim, follow the deletion procedure, recording only those deletions that remove at least one colour. If these masks are \(D_j\), the surviving labels after their first \(s\) steps are \(\Fa\cap I_s\), with \(I_s\) defined as in Lemma~\ref{lem:intersection}. A lost label witnesses a strict decrease of the ambient intersection. Suppose the loss first reaches \(hq/8\) at step \(s\). This last step removes fewer than \(\rho d_s\le10\tau hq\) labels. As \(|\Fa|\ge hq\), the surviving set still has more than \((1-1/8-10\tau)hq>0.79hq\) labels. In particular every ambient intersection so far is nonempty. The total loss is then less than
+\[
+ \rho\sum_{j=1}^s d_j\le2\tau h^2q\,\frac{6q}{|I_s|}
+ <\frac{12\tau}{0.79}hq< hq/8 .
+\]
+This contradiction proves the claim.
+\end{proof}
+
+For any order of deleting all masks, form the vector listing the normalized degree of each mask at the time it is deleted. Define the \emph{signature} of the unused palette to be the lexicographically least of these vectors. Choose a maximum rainbow matching with lexicographically largest signature. Only now select a stable scale \(\rho\) as in Lemma~\ref{lem:stable}, write \(Y\) for its core, and take \(F=F(Y)\). All the previous switching estimates apply.
+
+\begin{lemma}\label{lem:exchange}
+No switch on at most \(2(H+1)\) matched cells can preserve the size of the rainbow matching, use only distinct colours of \(F\) on the new cells, and release an old colour excluded by some mask outside \(Y\).
+\end{lemma}
+\begin{proof}
+A minimizing deletion order always deletes a vertex of minimum current normalized degree. A smaller next entry would improve the vector with the same prefix. Moreover the order deletes all vertices outside the core first. As long as a strict superset of the core remains, its minimum degree is below \(\rho\), and each core vertex still has degree at least \(\rho\).
+
+After a switch as described, the core is unchanged by stability. Take a minimizing deletion order for the new palette and compare the same order for the old one. Throughout the prefix outside \(Y\), the consumed colours contribute nothing to the degrees at deletion because their edges lie inside \(Y\). Each released colour can only increase these entries, and at the first deleted mask excluding the specified released colour there is a strict increase. Thus the new signature is strictly greater than the old vector for this order, which was at least the old signature. This contradicts the extremal choice.
+\end{proof}
+
+\section{Truncation and sampling on the holes}\label{sec:transfer}
+
+Keep the matching and colours just chosen, and use the sets and notation of Lemma~\ref{lem:source}. Write \(f=|F|\). Our bounds give
+\begin{equation}\label{eq:sizes}
+ \tfrac78 hq\le f\le(h+a)q\le\tfrac98 hq,\qquad
+ c\ge(5h/8-4a)m>0.30hq,\qquad
+ \lambda\le1/2+12a<0.501.
+\end{equation}
+Indeed \(q-m=hq+l\), \(l\le am\), and \(m\ge0.99k>0.99\cdot0.49q\). In particular \(f,c\ge T\), and \(f+c\le q\) since \(c\le m\). We study
+\[
+ P(x)=r(x)/f,\qquad g(x)=\min(1,r(x)/T),\qquad
+ S=\sum_{x\in G}g(x),\qquad S_T=\{x:r(x)\ge T\}.
+\]
+A bound for \(S\) allows an inverse theorem to be applied to the pair \(F,C^{-1}\). On \(W\) we can use \eqref{eq:smallrows} directly. Only the sum on \(G\setminus W\) requires an approximation to \(g\).
+
+\begin{lemma}\label{lem:poly}
+Let \(T_j\) denote the Chebyshev polynomial of the first kind, given by \(T_0=1\), \(T_1(y)=y\), \(T_{j+1}=2yT_j-T_{j-1}\). Put
+\[
+ y(z)=\frac{1+\theta-2z}{1-\theta},\qquad
+ R(z)=1-\left(\frac{T_n(y(z))}{T_n(y(0))}\right)^2.
+\]
+For \(0\le z\le1\) we have
+\[
+ \frac{127}{128}\min(1,z/\theta)\le R(z)\le\min(1,8n^2z).
+\]
+Furthermore \(\anorm{R(P)}\le1+M^{50}\).
+\end{lemma}
+\begin{proof}
+The recurrence gives \(T_n(\cos t)=\cos(nt)\) and \(T_n(\cosh t)=\cosh(nt)\). For \(\theta\le z\le1\), \(y(z)\in[-1,1]\), whereas
+\[
+ \operatorname{arcosh} y(0)=2\operatorname{artanh}\sqrt\theta\ge2\sqrt\theta .
+\]
+Thus \(1-R(z)\le4\exp(-4n\sqrt\theta)=4\exp(-25/4)<1/128\) on this interval. For the last strict bound, the terms through degree four of the exponential series at \(25/36\) sum to more than two. On \(0\le z\le\theta\), \(T_n(y(z))\) is positive, decreasing and convex. Indeed for \(w\ge0\) the hyperbolic cosine identity gives
+\[
+ T_n(1+w)=\sum_{j=0}^n\binom{2n}{2j}(w/2)^j(1+w/2)^{n-j}.
+\]
+Its square is convex there as well, so \(R\) is concave on \([0,\theta]\). The chord from \(R(0)=0\) to \(R(\theta)\) gives the claimed lower bound. For the upper bound use \(T_n'(y)/T_n(y)\le n^2\) for \(y\ge1\). This follows at \(y=\cosh t>1\) from \(n\tanh(nt)/\sinh t\le n^2\), and by continuity at \(1\). Thus \(R'(0)\le4n^2/(1-\theta)\le8n^2\), and concavity suffices on \([0,\theta]\). Beyond \(\theta\) we have \(8n^2z\ge1\).
+
+The Fourier coefficients of \(P\) are \(q\widehat{\In_F}(\chi)\overline{\widehat{\In_C}(\chi)}/f\). Parseval and Cauchy--Schwarz give
+\[
+ \anorm P\le\sqrt{c/f}\le\sqrt{2/h}.
+\]
+Since \(0<h<0.51\),
+\[
+ 2\anorm{y(P)}+1
+ \le 2\,\frac{1+\theta+2\sqrt{2/h}}{1-\theta}+1\le M .
+\]
+For the last inequality multiply by \(\sqrt h\) and use \(\sqrt h<0.715\), \(\sqrt2<1.415\). Submultiplicativity and the recurrence now give \(\anorm{T_j(y(P))}\le M^j\) by induction. Since \(T_n(y(0))\ge1\), the norm of \(R(P)\) is at most \(1+M^{2n}\).
+\end{proof}
+
+\begin{proposition}\label{prop:transfer}
+The normalized truncated count satisfies
+\begin{equation}\label{eq:transfer}
+ S\le\lambda m+(\lambda+0.007)hq,\qquad
+ S\le c+0.51hq,\qquad S<0.51q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:fouriercost} and \eqref{eq:sizes}, \(T/f\ge(3/4)\tau/(9/8)>\theta\), so \(R(P)\ge(127/128)g\). On \(W\cap X\) we use \(R(P)\le1\), and the rows of \(W\setminus A\) are at most \(ak\) in number. On the remaining rows use the linear upper bound in Lemma~\ref{lem:poly} and \eqref{eq:smallrows}. This gives
+\[
+ \mean W R(P)\le\lambda+a+40n^2a\,c/f
+ \le\lambda+a+80n^2a/h<\lambda+0.001 .
+\]
+Put \(J=G\setminus W\). Since \(\mean G=\alpha\mean W+h\mean J\), Lemmas~\ref{lem:sampling}, \ref{lem:arith} and \ref{lem:poly} give
+\[
+ \left|\mean J R(P)-\mean W R(P)\right|
+ \le\frac{\Lambda(1+M^{50})}{kh}\le0.001.
+\]
+Hence \(\mean J g\le(128/127)(\lambda+0.002)<\lambda+0.006\), using \(\lambda<0.501\). Directly on \(W\) we have the sharper bound
+\[
+ \sum_{x\in W}g(x)\le\lambda m+ak+5amc/T
+ <\lambda m+0.001hq ,
+\]
+since \(a+5a/((3/4)\tau h)<0.001h\). Combining the two estimates proves the first inequality in \eqref{eq:transfer}. The other two follow from \(\lambda m\le c\), \(m\le(1-h)q\) and \(\lambda<0.501\).
+\end{proof}
+
+\section{From approximate to exact containment in cosets}\label{sec:inverse}
+
+We recall the precise consequence of Grynkiewicz's theorem that we use. For subsets \(E,V\) of a finite abelian group let \(r_{E,V}(x)\) count ordered representations \(x=ev\) with \(e\in E,v\in V\). For a positive integer \(t\) put
+\[
+ S(E,V,t)=\frac1t\sum_x\min(t,r_{E,V}(x)),\qquad
+ L_t(E,V)=\{x:r_{E,V}(x)\ge t\}.
+\]
+In particular \(S=S(F,C^{-1},T)\) and \(S_T=L_T(F,C^{-1})\).
+
+\begin{theorem}[Grynkiewicz {\cite[Theorem~1.1, (6)--(9)]{Gry}}]\label{thm:gry}
+If \(1\le t\le\min(|E|,|V|)\) is an integer and
+\[
+ S(E,V,t)<|E|+|V|-2t+1/t,
+\]
+there exist \(E'\subseteq E\), \(V'\subseteq V\) with fewer than \(t\) deletions in total and \(E'V'=L_t(E,V)\). The latter set has a nontrivial stabilizer \(L\), with \(|L|\ge |E|+|V|-S(E,V,t)\).
+\end{theorem}
+
+Indeed \(tS(E,V,t)=\sum_{j=1}^t |L_j(E,V)|\), which converts the cited theorem to this normalization. We also use its \(t=1\) consequence that a nonempty product set \(EV\) with trivial stabilizer has size at least \(|E|+|V|-1\).
+
+\begin{lemma}\label{lem:inverse}
+Assume \(f,c\ge T\), \(f\ge(7/8)hq\), \(1\le T\le hq/128\), \(S\le c+0.51hq\) and \(S<0.51q\). Then a mask \(D\) of index \(d\) satisfies
+\begin{equation}\label{eq:mask}
+ |D|\le |S_T|,\qquad |F\setminus D|<\tfrac32 Thd .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have \(f+c-S\ge0.365hq>2T\), so Theorem~\ref{thm:gry} gives \(F'\subseteq F\), \(C'\subseteq C\) with fewer than \(T\) deletions in total and \(F'(C')^{-1}=S_T\). Both trimmed sets are nonempty. Let \(L=\stab(S_T)=\{z:zS_T=S_T\}\), \(K=|L|\), \(d=q/K\). Then \(K\ge0.365hq\). Since \(0<|S_T|\le S<0.51q\), we have \(2\le d\le D_*\).
+
+Let \(u,v,s\) be the numbers of \(L\)-cosets meeting \(F',C',S_T\), respectively. The image of \(S_T\) in \(G/L\) has trivial stabilizer, by the definition of \(L\) and the fact that \(S_T\) is a union of full cosets. Applying the \(t=1\) consequence in the quotient gives \(s\ge u+v-1\). Write \(B_*=0.51hq+T<0.518hq\). Then
+\begin{align*}
+ (u-1)K&\le sK-vK\le S-c+T\le B_*,\\
+ uK&\ge |F'|> f-T\ge (7/8-1/128)hq>0.867hq .
+\end{align*}
+If \(u\ge3\), the first left side is at least \((2/3)uK>B_*\), a contradiction. Thus \(D=F'L\) is a mask, with \(|D|=uK\le sK=|S_T|\).
+
+If \(u=2\), we have \(K\le B_*<hq\). Thus \(hd=hq/K>1\), and the original deletion bound \(|F\setminus D|<T\) suffices.
+
+Suppose \(u=1\). Let \(a_0\) be the sole class of \(F'\), and \(V\) the image of \((C')^{-1}\) in \(G/L\). The image of \(S_T\) is \(a_0V\), so \(s=v\). For \(x\in F\setminus D\), let \(b_0\ne a_0\) be its class. We cannot have \(b_0V\subseteq a_0V\), since equal cardinalities would then give a nontrivial period. Thus there is a coset meeting \((C')^{-1}\) whose entire product with \(x\) is outside \(S_T\). The total number of missing elements in the \(v\) occupied cosets of \((C')^{-1}\) is at most \(sK-|C'|\le B_*\). As \(K>0.867hq\), the chosen coset contains at least \(K-B_*>0.40K\) elements of \((C')^{-1}\).
+
+Each such element paired with \(x\) gives a representation outside \(S_T\). Different \(x\)'s give different ordered pairs even if their products agree. The total number of representations there is exactly \(T(S-sK)\), since every term on \(S_T\) is truncated at \(T\). Also \(sK\ge |C'|>c-T\). We obtain
+\[
+ |F\setminus D|\le\frac{TB_*}{0.40K}
+ <\frac{0.518}{0.40}Thd<\tfrac32 Thd .
+\]
+This is the required bound at small indices.
+\end{proof}
+
+\begin{remark}\label{rem:outlier}
+The hypotheses of Lemma~\ref{lem:inverse} alone allow outliers.
+In additive notation let \(G=C_{16384}\), let \(L\) be the subgroup
+of even residues, and take \(F=L\cup\{1\}\), \(V=-C=L\setminus\{0\}\),
+\(h=1/2\), \(T=64\). In \(F+V\) each even residue has \(8191\)
+representations, while the odd residues other than \(1\) have one
+each and \(1\) has none. Thus \(S_T=L\) and
+\[
+ S=8192+8191/64<0.51q,\qquad S\le |V|+0.51hq .
+\]
+The size conditions hold, yet \(|F|=8193>|S_T|\). No set
+\(D\) of size at most \(|S_T|\) can contain \(F\). The extra
+information used next is how the matching determines \(F\).
+\end{remark}
+
+\begin{proof}[Proof of Theorems~\ref{thm:interval} and~\ref{thm:abelian}]
+Assume \(m<k\). Proposition~\ref{prop:majority} excludes the range \(\alpha\le0.49\). Choose the matching, stable core \(Y\) and \(F\) of Section~\ref{sec:core}. By \eqref{eq:sizes} and Proposition~\ref{prop:transfer}, Lemma~\ref{lem:inverse} applies. If its mask \(D\) belonged to \(Y\), the normalized degree \(|F\setminus D|/d\) would be strictly below \(\tfrac32 Th\le\rho\), contrary to the definition of \(Y\). Thus \(D\) was deleted and \(F\subseteq D\) exactly.
+
+The old colours in \(D\) number at most \(|D|-f\). This estimate over the whole union is enough, since
+\begin{align}
+ |Q|-|Z\cap D|
+ &\ge (\lambda-a)m-S+f \notag\\
+ &\ge f-am-(\lambda+0.007)hq>0.36hq .\label{eq:capacity}
+\end{align}
+Here \(|D|\le|S_T|\le S\), and the second line follows from \eqref{eq:transfer}, \(f\ge(7/8)hq\) and \(a\le2^{-34}h\). Therefore some \(x\in Q\) has old colour outside \(D\). The cycle through \(x\) constructed after Lemma~\ref{lem:path} uses only colours in \(F\) and has length at most \(2(H+1)\). Switching on it releases a colour excluded by the deleted mask \(D\), contradicting Lemma~\ref{lem:exchange}.
+\end{proof}
+
+\section{An elementary inverse argument for twice a prime}\label{sec:two}
+
+When \(q=2\ell\) with \(\ell\) prime, one can replace Theorem~\ref{thm:gry} by a direct argument. We include the details because the same truncated deficit is sufficient and the selection of the retained colours simplifies.
+
+\begin{lemma}[Pollard's inequality {\cite{Pollard}}]\label{lem:pollard}
+Let \(E,V\subseteq\bZ/\ell\bZ\) have sizes \(b_1,b_2\), and let \(t\) be an integer with \(1\le t\le\min(b_1,b_2)\). In additive notation,
+\[
+ \sum_x\min(t,r_{E,V}(x))\ge t\min(\ell,b_1+b_2-t).
+\]
+\end{lemma}
+\begin{proof}
+Induct on \(b_2\). If \(b_1+b_2-t\ge\ell\), inclusion-exclusion gives at least \(t\) representations everywhere. If \(b_2=1\), the result follows by translation. In the remaining case \(E\) is proper. Some translate \(V+y\) meets \(E\) in a set \(Y\) of size \(1\le u<b_2\). Otherwise every translate meeting \(E\) lies in \(E\), and the difference of any two distinct elements of \(V\) is a period of \(E\). A nonzero period generates the whole group.
+
+Write \(D=E\setminus Y\), \(J=(V+y)\setminus Y\), \(U_0=E\cup(V+y)\). Expansion and commutativity give \(r_{E,V+y}=r_{U_0,Y}+r_{D,J}\), while the translation leaves the truncated total unchanged. If \(u\ge t\), apply induction to \(U_0,Y\), whose sizes sum to \(b_1+b_2\). If \(u<t\), the first summand is at most \(u\) everywhere, so we may count it in full and truncate the other at \(t-u\). Apply induction to \(D,J\), using \(1\le t-u\le\min(b_1-u,b_2-u)\) and \(b_1+b_2-t-u<\ell\). The resulting lower bound is
+\[
+ u(b_1+b_2-u)+(t-u)(b_1+b_2-t-u)=t(b_1+b_2-t).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+Let \(L\) be a subgroup of order \(\ell\) in an abelian group of order \(2\ell\). Suppose \(F,V\) have sizes \(f,w\) with \(f+w\le2\ell\), \(f\ge T\) and \(w\ge2T\). Assume every nonempty intersection of \(F\) with an \(L\)-coset has size at least \(T\). If \(S(F,V,T)<f+w-2T\), then \(F\) lies in a single \(L\)-coset and \(L_T(F,V)\) is a full \(L\)-coset.
+\end{lemma}
+\begin{proof}
+Order the two fibre sizes of \(F\) as \(x\ge y\), and those of \(V\) as \(b\ge e\). We have \(x,b\ge T\), and \(y=0\) or \(y\ge T\). Each pair of fibres of sizes \(i,j\ge T\) contributes at least \(\min(\ell,i+j-T)\) to the normalized truncated sum on its output coset by Lemma~\ref{lem:pollard}, after translation to \(L\). For pairs with the same output coset we may use the larger lower bound. The pairs of sizes \(x,b\) and \(y,e\) go to one coset, and the other two pairs to the other coset.
+
+In the following cases the total is at least \(\min(\ell,x+b-T)+\min(\ell,z-T)\), with \(z\le x+b\) as given.
+\[
+ \begin{array}{ccl}
+ e\ge T,\ y=0       &\quad& z=x+e,\\
+ e\ge T,\ y\ge T   && z=\max(x+e,y+b),\\
+ e<T,\ y\ge T       && z=y+b.
+ \end{array}
+\]
+If neither term reaches \(\ell\), then \(z\ge y+e\) gives the lower bound \(f+w-2T\). If both reach \(\ell\), use \(f+w\le2\ell\). If only the first reaches \(\ell\), it suffices that \(f+w-z\le\ell+T\). In the first row \(f+w-z=b\le\ell\). In the second row it is \(\min(x+e,y+b)\le\ell\) by the bound on \(f+w\). In the third row it is \(x+e<\ell+T\). All three cases contradict the deficit.
+
+Thus \(e<T\) and \(y=0\). If \(x+b\le\ell+T\), the first output alone contributes at least \(x+b-T>f+w-2T\). Consequently \(x+b>\ell+T\). Every point in the first output coset has at least \(T\) representations by inclusion-exclusion, while each point in the other has at most \(e<T\).
+\end{proof}
+
+To apply this argument, use just the two individual cosets of \(L\) as masks of index two in Section~\ref{sec:core}, and choose \(\rho\in[T,2T]\). At most two thresholds cut this interval, so a gap of length at least \(T/3>4(H+1)\) is available by Lemma~\ref{lem:arith}. At most two deletions each lose fewer than \(2\rho\) colours. The total loss is less than \(8T<hq/8\). Thus the exchange rule and all estimates through Proposition~\ref{prop:transfer} remain valid. Every nonempty fibre of \(F\) has size at least \(2\rho\), since the opposite mask must remain in the core and its normalized degree is half that fibre size.
+
+Take \(V=C^{-1}\). We have \(f+c\le q\), \(c\ge2T\) and \(f+c-S\ge0.365hq>2T\). By Lemma~\ref{lem:two} there is a single coset \(D\) containing \(F\) with \(|D|=|S_T|\). Its degree would be zero if it remained in the core. Thus it was deleted, and \eqref{eq:capacity} and the same cycle switch conclude the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Arsovski}
+B.~Arsovski, A proof of Snevily's conjecture,
+\emph{Israel J. Math.} \textbf{182} (2011), 505--508.
+\href{https://doi.org/10.1007/s11856-011-0040-6}{doi:10.1007/s11856-011-0040-6}.
+
+\bibitem{Gry}
+D.~J. Grynkiewicz,
+On extending Pollard's theorem for \(t\)-representable sums,
+\emph{Israel J. Math.} \textbf{177} (2010), 413--439.
+\href{https://doi.org/10.1007/s11856-010-0053-6}{doi:10.1007/s11856-010-0053-6}.
+
+\bibitem{HHW}
+J.~Hou, C.~Hu and H.~Wang,
+A proof of the K\'ezdy--Snevily conjecture,
+preprint (2026).
+\href{https://arxiv.org/abs/2612.18393}{arXiv:2612.18393}.
+
+\bibitem{Li}
+D.~Li, Effective rainbow transversals for Sun's distinct-powers
+conjecture, version 2, Zenodo.
+\href{https://zenodo.org/records/25402549}{doi:10.5281/zenodo.25402549}.
+
+\bibitem{MP}
+A.~M\"uyesser and A.~Pokrovskiy,
+A random Hall--Paige conjecture,
+\emph{Invent. Math.} \textbf{240} (2025), 779--867.
+\href{https://doi.org/10.1007/s00222-025-01328-x}{doi:10.1007/s00222-025-01328-x}.
+
+\bibitem{Pollard}
+J.~M. Pollard,
+A generalisation of the theorem of Cauchy and Davenport,
+\emph{J. London Math. Soc.} (2) \textbf{8} (1974), 460--462.
+\href{https://doi.org/10.1112/jlms/s2-8.3.460}{doi:10.1112/jlms/s2-8.3.460}.
+\end{thebibliography}
+\end{document}
