@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Bidirectional doubled-sum matchings for Sun's conjecture},
+  pdfauthor={Derong Li},
+  pdfsubject={Sun's Conjecture 3.4(ii) in additive combinatorics},
+  pdfkeywords={additive combinatorics, rainbow matching, abelian group, Lean}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\forward}{\mathrm{F}}
+\newcommand{\reverse}{\mathrm{R}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\title{Bidirectional doubled-sum matchings for Sun's conjecture}
+\author{Derong Li\\[2pt]
+\normalsize Hohai University\\
+\small\href{https://orcid.org/0009-0003-6283-1264}{ORCID: 0009-0003-6283-1264}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Given two equally sized finite subsets of an additive abelian group,
+Sun's Conjecture~3.4(ii) asks for a bijection with pairwise distinct sums
+in at least one of the two orientations \(a+2b\) and \(2a+b\).
+We prove the conjecture for sizes four and five in arbitrary abelian
+groups using finite certificates of integer linear identities; only the
+size-four instance was checked in Lean. We give all-size results for
+small doubled images and for doubled images contained in translates of
+a common small subgroup, including the elementary abelian group of
+order eight. A parity allocation yields that last case, whereas a
+Gale--Ryser allocation and Snevily's theorem apply to comparable fibre
+partitions over an elementary two-group factor. We also give a finite
+difference-load criterion, a large-size obstruction in terms of
+additive energy and approximate closure under affine fourfold maps, and
+a reduction of potential counterexamples for each fixed common subgroup
+to a bounded integer quota problem. The bounds for cyclic common
+subgroups of orders six and eight are \(810\) and \(4536\), respectively;
+the bounded searches are not asserted to have been completed.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/certificates}
+\input{sections/structured}
+\input{sections/odd-factor}
+\input{sections/load}
+\input{sections/asymptotic}
+\input{sections/fixed-subgroups}
+\input{sections/closing}
+\appendix
+\input{sections/verification}
+\input{sections/references}
+\end{document}

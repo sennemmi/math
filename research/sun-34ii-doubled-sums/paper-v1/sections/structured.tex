@@ -1,0 +1,229 @@
+\section{Two labels and small common subgroups}\label{sec:structured}
+
+\begin{lemma}[Two-shift criterion]\label{lem:orbit}
+Let \(S\subseteq G\) be finite, and assign the shift \(t\ne0\) to
+\(r\) points and \(0\) to the rest. If \(t\) has finite order \(\ell\),
+write \(f\) for the number of complete \(t\)-orbits in \(S\) and
+\(u=\card S-\ell f\). An assignment with distinct outputs exists
+exactly when \(r=\ell j+v\) for some \(0\le j\le f\) and \(0\le v\le u\).
+When \(t\) has infinite order, every \(r\) is feasible.
+\end{lemma}
+\begin{proof}
+A shifted point \(x\) can collide only with an unshifted point
+\(x+t\). The shifted points must therefore be successor-closed
+within each connected component of \(S\) along translation by \(t\).
+A full cycle is wholly shifted or wholly unshifted. The incomplete
+components are finite paths, including singleton paths. Their
+possible suffix lengths give every total from \(0\) through \(u\).
+\end{proof}
+
+\begin{theorem}[Two doubled labels]\label{thm:two-labels}
+If \(\card{2A},\card{2B}\le2\), at least one orientation succeeds.
+\end{theorem}
+\begin{proof}
+If either doubled image is constant, the corresponding orientation
+works with any pairing. Otherwise let the two differences between
+the doubled labels be \(s\) on the \(A\)-side and \(t\) on the
+\(B\)-side, after removing offsets. If both orientations fail,
+Lemma~\ref{lem:orbit} gives a full \(t\)-orbit in \(A\) and
+a full \(s\)-orbit in \(B\). Doubling a full orbit shows
+\(\ord(2t),\ord(2s)\le2\); hence \(s,t\) have orders in \(\{2,4\}\).
+
+For step of order two, failure means that the quota is odd and
+there are no incomplete points. If both steps have order two,
+the full \(s\)-orbits of \(B\) contribute even multiplicities
+to each doubled \(B\)-label, contradicting forward failure.
+Otherwise by symmetry take \(t\) of order four. A full \(t\)-orbit
+has the two doubled labels differing by \(2t\), so \(s\) has
+order two. Reverse failure makes \(B\) a union of \(s\)-pairs and
+forces an odd multiplicity on the \(A\)-side. The \(B\)-label quotas
+and \(n\) are even. An even quota for the order-four step cannot
+fail if there are at least two incomplete points, by
+Lemma~\ref{lem:orbit}; the number of these points is even.
+Thus \(A\) is a union of full \(t\)-orbits, each of which gives two
+copies of each doubled label. This contradicts the odd multiplicity.
+\end{proof}
+
+\begin{example}
+In \(\Z/6\Z\), let \(A=\set{0,1,2,4}\) and \(B=\set{0,1,3,4}\).
+The two copies of shift \(2\) cannot be assigned to \(A\): there
+is one full three-cycle and just one other point. Thus no forward
+matching exists. In the displayed order on \(B\), pair with
+\(0,1,4,2\) in \(A\), giving reverse values \(0,3,5,2\).
+\end{example}
+
+\begin{proposition}[Common prime-order subgroup]\label{prop:prime}
+Let \(H\le G\) have prime order \(p\), with
+\(2A\subseteq\alpha+H\) and \(2B\subseteq\beta+H\) for some
+\(\alpha,\beta\in G\). Alon's multiset theorem implies that one
+orientation succeeds, for every \(n\).
+\end{proposition}
+\begin{proof}
+In the two input sets count the \(H\)-cosets that are completely
+occupied. Up to exchanging \(A,B\), there are no more such cosets
+on the \(A\)-side. Pair each full \(A\)-coset with a different full
+\(B\)-coset by \(c+h\leftrightarrow e-h\), \(h\in H\).
+The forward outputs are \(c+2e-h\) and the reverse outputs
+\(2c+e+h\), so the same pairing works in both directions on each
+full pair. Assign the remaining \(B\)-labels in arbitrary groups
+of the sizes of the remaining \(A\)-blocks. Each size is \(k<p\).
+To fill a block, subtract the output coset representative and
+apply Alon's Theorem~1.2~\cite{alon} to the \(k\) distinct row
+coordinates in \(H\cong\Z/p\Z\) and the \(k\) shifts, which may
+repeat. Across different \(A\)-cosets, the forward outputs
+are separated. The reflection on the full blocks is needed
+because the multiset theorem does not cover \(k=p\).
+\end{proof}
+
+\begin{theorem}[Common subgroup of order at most five]\label{thm:small-H}
+If \(2A\subseteq\alpha+H\), \(2B\subseteq\beta+H\) and
+\(\card H\le5\), then one orientation succeeds for every \(n\).
+\end{theorem}
+\begin{proof}
+Order one is immediate. For prime orders \(2,3,5\) the full-block
+argument is the same as in Proposition~\ref{prop:prime}. In Lean, the
+local checks for 3 and 5 are verified independently of Alon, and
+order 2 is covered by the elementary two-group branch.
+For completeness an elementary written check at \(p=5\) works as
+follows. For \(k\le4\) and distinct row coordinates forming a
+\(k\)-set in \(\F_p\), use the polynomial
+\[
+ \prod_{i<j}(x_i-x_j)(t_i+x_i-t_j-x_j),
+\]
+where the \(t_i\) are the given shifts. Its coefficient of
+\(\prod_i x_i^{k-1}\) is \((-1)^{\binom{k}{2}}k!\ne0\) in
+\(\F_p\), by expanding the two Vandermonde determinants in its
+top degree. Evaluating on the Cartesian power of the row set,
+the coefficient formula from univariate Lagrange interpolation
+in each variable implies the polynomial cannot vanish on the
+whole grid. Indeed the weighted sum of all evaluations using weights
+\(\prod_i\bigl(\prod_{y\ne x_i}(x_i-y)\bigr)^{-1}\) recovers that
+coefficient because the total degree is at most \(k(k-1)\).
+The same computation works for \(k<p\) at the other two primes.
+
+For \(H\) of order four, \(H\cong C_4\) or \(C_2^2\), where \(C_m\)
+denotes the cyclic group of order \(m\). Remove as many paired full
+cosets as possible by the reflection just described. The deleted
+pairing works in both orientations and is separated from every
+remaining row coset in either orientation. Exchange sides if
+necessary so that no full \(A\)-coset remains. For a side \(S\),
+write \(f_S\) for its remaining full blocks, \(q_S\) for its
+two-point blocks with involution difference, and \(v_S\) for
+the total number of points in its other blocks. The remaining
+total is \(n'=4f_S+2q_S+v_S\).
+The other blocks consist of singletons, triples and pairs whose
+difference has order four. They accept any list of shifts of
+their own size. A singleton is immediate. An order-four pair
+cannot collide under both relative assignments, since that
+would force its row difference to be its own negative.
+For a triple with two equal shifts, put the exceptional shift
+on a point sent outside the triple by the displacement from the
+repeated shift; a triple cannot be invariant under any nonzero
+translation of a group of order four. If the triple's shifts
+are distinct, independently translate rows and shifts to
+\(\{0,1,2\}\) in \(C_4\), using the order \(1,2,0\) for the
+shifts, or to the three nonzero elements in \(C_2^2\), using
+a three-cycle. Equal shifts throughout are immediate.
+A rigid pair accepts two identical shifts. A full block accepts
+\(u,u,v,v\) when \(u=v\), or when \(u-v\) has order two,
+by assigning the two shifts on the separate cosets of
+\(\langle u-v\rangle\).
+
+Let \(o_S\) be the number of odd multiplicities among the
+doubled labels issued by \(S\). Full and rigid pair blocks
+issue only even multiplicities, so \(o_S\le v_S\), and both
+numbers have parity \(n'\). If \(v_A\ge o_B\), there are at
+least \(q_A\) same-colour pairs to fill the rigid \(A\)-pairs,
+since \(f_A=0\). The other \(A\)-blocks take all remaining
+labels. If \(v_A<o_B\), then \(v_B\ge o_A+2\) by parity.
+The \(A\)-labels now supply
+\(P=(n'-o_A)/2\ge2f_B+q_B+1\) same-colour pairs.
+In \(C_4\) let \(P_0,P_1\) count the pairs in the two parity
+classes of shifts. Then
+\(\lfloor P_0/2\rfloor+\lfloor P_1/2\rfloor
+\ge\lfloor(P-1)/2\rfloor\ge f_B\).
+Use two same-class pairs per full \(B\)-block, one remaining
+pair per rigid \(B\)-block, and give the rest to the other
+\(B\)-blocks. In \(C_2^2\) there is no class restriction.
+This produces a reverse matching in the remaining case.
+Coset separation and the deleted full pairs finish the proof.
+\end{proof}
+
+\subsection{Paired shifts in a cube}
+
+\begin{lemma}[Paired shifts]\label{lem:cube-shifts}
+Let \(H=C_2^3\), \(S\subseteq H\), and let a multiset of
+\(\card S\) shifts of \(H\) have at most one odd multiplicity.
+The shifts can be assigned to the rows of \(S\) so that all
+row-plus-shift outputs are distinct.
+\end{lemma}
+\begin{proof}
+A multiset satisfying the hypothesis is a list of identical-colour
+pairs and, for odd \(\card S\), one singleton. In an elementary
+two-group, shifts \(u,v\) can be assigned on each complete pair
+for translation by \(v-u\) by using a constant shift on that
+pair, and on every singleton freely. Consequently every even
+quota is possible and, if any singleton is present, every quota is
+possible. The case \(u=v\) is immediate.
+
+In the plane \(V=C_2^2\), four shifts whose sum is zero fit all
+four rows: possible patterns are four identical, two equal
+pairs, and four different. Use the preceding tool for the first
+two patterns. For the last, take a linear automorphism \(L\)
+cycling the three nonzero points and assign \(Lx\) to row \(x\).
+The map \(\id+L\) is invertible because \(L\) fixes no nonzero
+point. Any three shifts fit any three rows of \(V\). Add a
+fourth shift so the sum is zero, solve on the full plane, then
+translate the row positions together (keeping their assigned
+labels) to move the row of the added shift to the missing
+position. All outputs are translated by the same amount.
+
+Now write \(k=\card S\). The cases \(k=0,1,2\) are immediate;
+\(k=3,4\) use the two-shift tool (a three-row set has a singleton).
+For \(k=5\), let \(u,u\) and \(v,v\) be the pairs and \(w\) the
+singleton. With at most two colours use the same tool. Otherwise
+subtract \(w\) from the shifts: they lie in the plane spanned by
+\(u-w,v-w\). The two plane cosets have row sizes \(4+1\) or
+\(3+2\). Give both pairs to the four-row block in the first
+case, and one entire pair to the two-row block in the second.
+The three-row plane fact finishes the second case. Outputs from
+different plane cosets remain separated.
+
+For \(k=6\), let \(d\) be the difference of the two missing
+rows. The rows are three complete \(d\)-pairs. The three
+paired shift representatives can be matched to their
+three row classes in \(H/\langle d\rangle\) by the three-row plane
+fact. Use a constant shift within each pair to lift the matching.
+For \(k=8\), choose \(d\ne0\) to be the sum of the four paired
+shift representatives if that sum is nonzero, and choose
+any nonzero \(d\) otherwise. Their images sum to zero in
+\(H/\langle d\rangle\), so the four-row plane fact and the same
+lift apply. For \(k=7\), add one copy of the singleton colour to
+make four pairs. Solve the eight-row case, translate the row
+positions to put the added copy at the omitted row, and delete it.
+\end{proof}
+
+\begin{theorem}[Common cube subgroup]\label{thm:cube}
+Suppose \(H\le G\) embeds in \(C_2^3\) and the two doubled images
+lie in possibly different translates of \(H\).
+Then one orientation succeeds for every \(n\).
+\end{theorem}
+\begin{proof}
+Partition the inputs by their \(H\)-cosets. On each \(B\)-block
+doubling is constant because \(2H=0\), so the number of
+odd doubled \(B\)-colour counts is at most the number of
+odd \(B\)-blocks. Select the side with more odd blocks as
+the rows; suppose it is \(A\). The chosen row side has at least
+as many odd blocks as there are odd shift multiplicities, and
+both counts have parity \(n\). Reserve one label of each odd
+multiplicity and split enough of the remaining same-colour
+pairs to give exactly one singleton to each odd block.
+There are enough pairs since the singleton count cannot
+exceed \(n\). Distribute the other pairs in the residual
+even slots. After subtracting the common shift offset,
+Lemma~\ref{lem:cube-shifts} applies on every block, using the
+embedding when \(H\) is smaller. Each output is a sum of two
+elements of \(H\) in the local coordinates, so it stays in
+the embedded subgroup. Coset separation gives the result.
+If \(B\) is the row side, invert the resulting matching.
+\end{proof}

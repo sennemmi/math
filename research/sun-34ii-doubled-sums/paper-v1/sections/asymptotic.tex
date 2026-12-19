@@ -1,0 +1,131 @@
+\section{Large inputs: an obstruction to simultaneous failure}
+\label{sec:large}
+
+Let
+\[
+ K_A=\max_y\card{\{a\in A:2a=y\}},\qquad
+ K_B=\max_y\card{\{b\in B:2b=y\}},\qquad
+ E(A)=\sum_{g\in G}D_A(g)^2,
+\]
+and define \(E(B)\) likewise. Thus \(E(A)\) is the ordinary
+additive energy of \(A\). Write the colour multiplicities as
+\[
+ m_{\forward}(z)=\card{\{b\in B:z-2b\in A\}},\qquad
+ m_{\reverse}(u)=\card{\{a\in A:u-2a\in B\}}.
+\]
+For fixed \(0<\delta<1/2\), call a colour heavy in an orientation
+if its multiplicity there is \(>(1-\delta)n\). Let
+\(q_{\forward},q_{\reverse}\) count the heavy colours.
+
+\begin{theorem}[Heavy colours, energy and affine fourfold maps]
+\label{thm:heavy}
+For every \(0<\delta<1/2\) there exist
+\(0<\eta\le1/4\) and \(N\) such that the following hold for
+all \(n\ge N\) and all \(A,B\) as above. Put \(c_\delta=\eta^2/16\).
+If \(K_B\le\eta n/(\log n)^2\) and there is no forward matching,
+then
+\begin{equation}\label{eq:heavy}
+ q_{\forward}>c_\delta n/K_B,\qquad
+ E(A)>c_\delta(1-2\delta)^2n^3/K_B^3 .
+\end{equation}
+The reverse claims exchange \(A,B\) and \(\forward,\reverse\).
+If both local bounds hold and both orientations fail, then for
+every pair of heavy colours \(z,u\) in the respective orientations,
+\begin{align}
+ \card{\{a\in A:z-2u+4a\in A\}}&\ge (1-(K_A+1)\delta)n,\label{eq:closureA}\\
+ \card{\{b\in B:u-2z+4b\in B\}}&\ge (1-(K_B+1)\delta)n.\label{eq:closureB}
+\end{align}
+For each fixed heavy \(u\), the first inequality therefore
+holds for more than \(c_\delta n/K_B\) distinct shifts \(z-2u\).
+The analogous assertion holds with a fixed heavy \(z\) on the
+\(B\)-side.
+\end{theorem}
+
+\begin{proof}
+Use Kim, K\"uhn, Kupavskii and Osthus~\cite[Theorem~5.1(ii)]{kkko}
+with two parts, \(F=K_2\), \(f=h=a=1\) in their notation,
+the density parameter \(d=1\), and \(\alpha=\delta\).
+It supplies a rainbow \emph{perfect} matching of a sufficiently
+large balanced bipartite graph if the graph is
+\((\eta,1)\)-superregular, each colour has at most
+\((1-\delta)n\) edges, and each vertex is incident to at most
+\(\eta n/(\log n)^2\) edges of any one colour. Shrink \(\eta\)
+if needed. In the forward colouring, each colour occurs
+at most once at each column and at most \(K_B\) times at
+each row.
+
+If \(q_{\forward}\le c_\delta n/K_B\), delete all edges of
+all heavy colours. Each vertex loses at most \(c_\delta n\)
+edges. For two sets \(X,Y\) in the opposite parts with
+\(\card X,\card Y\ge\eta n\), the missing proportion between
+them is at most \(c_\delta n/\card Y\le c_\delta/\eta<\eta\).
+Together with the degree bound this is
+\((\eta,1)\)-superregularity in the cited definition.
+The remaining colours meet both colour bounds, giving a
+forward perfect matching. This proves the strict lower
+bound for \(q_{\forward}\) upon failure.
+
+Fix a heavy \(z_0\). For every heavy \(z\), more than
+\((1-2\delta)n\) actual columns \(b\) contribute both
+\(z_0-2b\) and \(z-2b\) in \(A\). Every resulting pair is
+counted at most \(K_B\) times. Thus
+\(D_A(z-z_0)\ge(1-2\delta)n/K_B\). The differences \(z-z_0\)
+are distinct over the heavy colours, and summing squares
+and using the preceding strict bound gives \eqref{eq:heavy}.
+
+For \eqref{eq:closureA} first discard the at most \(\delta n\)
+elements \(a\) with \(u-2a\notin B\). Among the others discard
+those with \(b=u-2a\) in the at most \(\delta n\) exceptional
+\(B\)-columns for \(z\); each such \(b\) has at most \(K_A\)
+preimages. All remaining \(a\) satisfy
+\(z-2b=z-2u+4a\in A\). Exchange roles for
+\eqref{eq:closureB}. Varying a heavy colour while holding the
+other fixed gives the claimed distinct shifts.
+\end{proof}
+
+Fix \(\delta\) before taking \(n\) large. For bounded
+\(K_A,K_B\), arbitrarily small deficits in
+\eqref{eq:closureA}--\eqref{eq:closureB} can be enforced by
+choosing \(\delta\) first, then taking \(n\) sufficiently large.
+There is no assertion of exact coset structure, and the
+closure estimates may be vacuous when \(K_A,K_B\) grow.
+One consequence of \eqref{eq:heavy} is the following.
+
+\begin{corollary}
+Along a sequence with \(n\to\infty\), if
+\(K_B^3E(A)=o(n^3)\), then a forward matching exists for all
+sufficiently large \(n\). There is a corresponding reverse
+criterion.
+\end{corollary}
+\begin{proof}
+Since \(E(A)\ge D_A(0)^2=n^2\), the hypothesis implies
+\(K_B=o(n^{1/3})\). Thus the local bound in
+Theorem~\ref{thm:heavy} holds eventually for a fixed \(\delta\).
+Its energy lower bound is then inconsistent with failure.
+\end{proof}
+
+\begin{theorem}[Injective doubling on one side]\label{thm:injective}
+There is an absolute threshold such that, for \(n\) at least this
+threshold, \(K_A=1\) or \(K_B=1\) implies a matching in at least
+one orientation.
+\end{theorem}
+\begin{proof}
+By symmetry assume \(K_B=1\). Apply M\"uyesser and
+Pokrovskiy~\cite[Theorem~1.4]{mp} to the two \(n\)-sets
+\(A\) and \(2B\). A transversal of their sum array gives a
+forward matching, since every element of \(2B\) has a unique
+preimage in \(B\). In the first listed exception, \(A=c+H\)
+and \(2B=e+H\) are full cosets of a finite subgroup.
+Write \(H=H_2\oplus H_{\mathrm{odd}}\) for the primary
+decomposition into two-primary and odd-order parts.
+The map \(v\) that acts by \(1\) on \(H_2\) and by \(-2\)
+on \(H_{\mathrm{odd}}\) is an automorphism, and \(4\id+v\)
+is an automorphism (multipliers \(5\) and \(2\)).
+Pair \(c+h\) with the unique \(b\) for which \(2b=e+v(h)\).
+The doubles of the reverse outputs are
+\(4c+e+(4\id+v)(h)\), which are distinct, so the outputs
+themselves are distinct. In the other exception \(A\) lies
+in a coset of an elementary two-group (with two points
+omitted). Then \(2a\) is constant on \(A\), so all reverse
+outputs are distinct for any pairing.
+\end{proof}

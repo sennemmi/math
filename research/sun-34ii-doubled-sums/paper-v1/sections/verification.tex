@@ -1,0 +1,104 @@
+\section{Verification and finite replay}\label{sec:verification}
+
+\paragraph{Unconditional Lean coverage.}
+The archived Lean~4.33.1 empty project-cache log reports \(100/100\)
+modules passed, \(100\) rebuilt, zero failures, and \(152.2\) seconds.
+The preinstalled Lean and Mathlib were retained in that run.
+The source and transcript audit verified all 100 source hashes
+after restoring the documented line endings, and all 87 axiom
+receipts. Their dependencies were subsets of
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}:
+83 receipts listed all three, three listed \texttt{propext} and
+\texttt{Quot.sound}, and one listed \texttt{propext} alone.
+The local source scope contains no proof placeholders, native
+proof oracle, or custom axioms. This manuscript's audit did
+not rerun Lean.
+
+Selected interfaces follow. \texttt{Finset} means a finite set,
+and a labelled interface uses injective maps from a common
+finite index type unless otherwise noted.
+\begin{itemize}
+\item \texttt{Sun34.four} (module \texttt{SizeFour}) is the finite-set
+statement of Theorem~\ref{thm:small-n} for two sets of cardinality
+four. \path{Sun34.DAG.Cert.sound} gives generic soundness for a
+certificate with an additive evaluation, injective evaluated inputs
+and vanishing root relations.
+\item \path{Sun34.torsion_killed_by_two} assumes all finite-order
+elements are doubled to zero and yields a single permutation
+succeeding in both orientations (Theorem~\ref{thm:torsion-two}).
+\path{Sun34.Binary.binary} assumes there are at most two distinct
+doubled labels on each side (Theorem~\ref{thm:two-labels}).
+\item \path{Sun34.smallCosetsSets} takes two equicardinal
+finite sets, a common finite subgroup of order at most five, and
+the two translated inclusions (Theorem~\ref{thm:small-H}).
+\path{Sun34.cubeCosetsSets} takes the same
+set and inclusion data plus an injective additive map from
+the subgroup into an elementary cube. The labelled
+\path{Sun34.Elementary.rankThree} and
+\path{Sun34.Cube.global} use, respectively, a geometric and a
+separate finite-certificate argument for the local step in
+Theorem~\ref{thm:cube}.
+\item \path{Sun34.Differential.forward} assumes \(n\ge3\), an
+injective row enumeration, a finite linearly ordered index type,
+and bounds \(R,C\) for the row and column collision triple counts
+with \(8(R+C)\le n(n-1)\). No column injectivity is needed in that
+interface. This is the engine of Theorem~\ref{thm:lll}.
+\path{Sun34.Rectangle.extendEither} takes injective labels,
+a separating quotient map, ordered equal doubled sequences
+within each selected class of blocks, constant projected
+doubles on each side, and a complement matching; it proves the
+extension in Lemma~\ref{lem:rectangle}.
+\item \path{Sun34.Dominance.galeRyser} takes antitone row quotas,
+the column-capacity bound by the number of rows, all prefix
+inequalities and equality of total counts. It produces a label
+allocation with the given row sizes and no repeated column
+coordinate within a row.
+\end{itemize}
+
+\paragraph{Kernel checks with explicit external arguments.}
+\path{Sun34.Quota.comparable} (module \texttt{GaleSnevily})
+takes \path{Sun34.OddPart.FiniteOddSnevily},
+an exponent-two factor, a factor with no nonzero element
+killed by two, two injective labels, antitone row enumerations,
+and one of the two dominance inequalities.
+\path{Sun34.twoPrimarySets} takes the same published argument,
+equicardinal finite sets, the premise \(4x=0\Rightarrow2x=0\),
+and at most one nonzero involution. These premises distinguish
+Theorem~\ref{thm:dominance} from an assertion about arbitrary
+groups having a single involution. The finite odd-order input
+quantifies over finite additive abelian groups of odd order
+and two injective lists of equal length.
+\path{Sun34.Alon.commonPrime} takes the explicit
+\path{Sun34.Alon.Theorem12} premise (the prime-field multiset
+statement for \(k<p\)), a finite common subgroup of prime
+order, injective labels, and the two coset inclusions. These
+are theorem arguments, not new axioms.
+
+\paragraph{Written proofs and finite replay outside Lean.}
+The size-five certificate is checked by an independent Python
+integer replay, rather than by Lean; the fixed-\(H\) numerical
+bounds and the large-\(n\) results are also outside the archived
+kernel checks. The finite experimental checks below verify the
+specified data only. They do not complete the \(C_6\) or \(C_8\)
+kernels or settle unrestricted \(n\ge6\).
+
+\paragraph{Scope of the experiments.}
+The paired-shift cube fixture checks 5,162 prescribed histograms on
+45 row translation classes. Exact local enumeration in \(C_6\),
+\(C_8\), \(C_4\times C_2\) and \(C_2^3\) covers respectively
+13, 35, 39 and 45 row translation classes. It reproduces the
+obstructions in Example~\ref{ex:local}.
+
+The mixed fixture is a deterministic, targeted sample, not a
+randomly representative or exhaustive population. It comprises
+220 pairs in each of eight ambient groups, with repeated
+doubled values on both sides. The verifier recomputes the sums
+with cyclic coordinates. Of the 1,760 certified pairs, 1,756
+store a forward and four store a reverse witness. These
+are not counts of pairs admitting only one orientation.
+The audit counted 17 pairs with no periodic half-full block
+on either side, 134 with one side having such a block, and
+1,609 with both sides having such a block. It separately
+replayed 104 stored resampled witnesses. Neither the local
+examples nor the sampling counts are used to prove a
+universal matching statement.

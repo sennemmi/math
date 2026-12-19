@@ -1,0 +1,84 @@
+\section{A finite difference-load criterion}\label{sec:load}
+For \(g\in G\), define the ordered difference counts
+\[
+ D_A(g)=\card{\{(a,a')\in A^2:a'-a=g\}},\qquad
+ D^\ast_{2B}(g)=\card{\{(b,b')\in B^2:2b'-2b=g\}}.
+\]
+The second count retains actual \(B\)-labels. Define
+\[
+ L_r=\max_{a\in A}\sum_{\substack{a'\in A\\a'\ne a}}D^\ast_{2B}(a'-a),
+ \qquad
+ L_c=\max_{b\in B}\sum_{\substack{b'\in B\\2b'\ne2b}}D_A(2b'-2b).
+\]
+Only nonzero differences are relevant: equal doubled labels
+cannot cause a collision between distinct rows.
+
+\begin{theorem}[Difference-load criterion]\label{thm:lll}
+If \(n\ge3\) and
+\[
+                     8(L_r+L_c)\le n(n-1),
+\]
+then a forward matching exists. The corresponding reverse statement
+follows by exchanging the inputs.
+\end{theorem}
+\begin{proof}
+Choose a uniformly random permutation matching the rows to the
+columns. For each pair of disjoint edges of the same colour,
+take the bad event prescribing both edges. Its probability is
+\(p=1/[n(n-1)]\). Events are adjacent if they share a row or a
+column. By the two difference counts, any row lies in at most
+\(L_r\) events and any column in at most \(L_c\). For example,
+at a fixed row \(a\) and a different row \(a'\), the
+choices of the ordered column pair are the occurrences of
+\(a'-a\) as an ordered doubled difference; either sign convention
+gives the same count by pair reversal. Hence the closed
+neighbourhood of any event has size at most \(D=2(L_r+L_c)\).
+
+Fix an event \(E\) prescribing two edges. Starting with a
+uniform permutation, pin its first edge by swapping the image
+of the prescribed row with the prescribed column. Then pin
+the second edge by the same operation on the remaining rows
+and columns. The two maps have constant preimage counts
+\(n\) and \(n-1\), respectively, on their images, so the result
+is uniform conditioned on \(E\). An occurring non-neighbour of
+\(E\) keeps its prescribed edges: neither of its rows is a
+pinned row nor is its current column a pinned column.
+Thus for a family \(T\) of non-neighbours, the probability of
+avoiding \(T\) after the map is at most the probability of
+avoiding \(T\) before it. By Bayes' rule, conditioning on
+avoidance of \(T\), when this has positive probability, makes
+the conditional probability of \(E\) at most \(p\).
+
+If there are no events, we are done. Otherwise \(D\ge1\).
+Set \(x=1/(2D)\); Bernoulli's inequality gives
+\(x(1-x)^{D-1}\ge1/(4D)\ge p\).
+For completeness, the standard finite lopsided induction
+now gives positivity of avoidance. Induct on the number of
+events conditioned away. For an event outside that family,
+separate the family into its non-neighbours and at most
+\(D-1\) neighbours. Condition on avoidance of the non-neighbours
+first; the numerator for its conditional probability is at
+most \(p\). Avoiding the remaining neighbours has conditional
+probability at least \((1-x)^{D-1}\): expose them one at a
+time and use the induction hypothesis on the strictly
+smaller families already avoided. If there are no neighbours,
+use the bound \(p\) directly. The resulting event probability
+is at most \(x<1\). The same bound at the preceding induction
+level ensures the avoidance conditions have positive probability,
+and the empty family starts the induction. Applying this
+to all events gives a matching with no collision.
+\end{proof}
+
+\begin{corollary}
+If \(D_A(g)\le M_A\) and \(D^\ast_{2B}(g)\le M_B\) on all
+common nonzero differences of \(A\) and the doubled labels
+of \(B\), then \(8(M_A+M_B)\le n\) suffices in the forward
+orientation.
+\end{corollary}
+\begin{proof}
+The sums defining \(L_r,L_c\) have at most \(n-1\) terms,
+and each nonzero term involves a common difference.
+Apply Theorem~\ref{thm:lll}.
+\end{proof}
+A large load only limits this sufficient criterion; it is not
+evidence that the orientation fails.

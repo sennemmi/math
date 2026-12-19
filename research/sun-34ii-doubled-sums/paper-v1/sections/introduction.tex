@@ -1,0 +1,62 @@
+\section{Introduction}\label{sec:intro}
+Let \(G\) be an additive abelian group and \(A,B\subseteq G\) finite
+sets with \(\card A=\card B=n\). Call a bijection \(f:A\to B\) a
+\emph{forward matching} if the values \(a+2f(a)\) are distinct, and a
+\emph{reverse matching} if the values \(2a+f(a)\) are distinct. We denote
+the two orientations by \(\forward\) and \(\reverse\). Conjecture~3.4(ii)
+of Sun~\cite{sun} asks whether at least one exists whenever \(n\geq4\).
+The direction is chosen once for the entire matching. The two alternatives
+need not use the same bijection. We write \(2B=\set{2b:b\in B}\) for the
+image of doubling, not for \(B+B\). When selecting or assigning shifts
+we keep a separate label for each element of \(B\), even if several
+labels have the same doubled value.
+
+The problem is symmetric under exchanging \(A\) and \(B\): a forward
+matching for \((B,A)\), inverted, is a reverse matching for \((A,B)\).
+Independent translations of the two input sets preserve both existence
+questions. One may equivalently view a matching as a rainbow perfect
+matching in the complete bipartite graph on \(A\) and \(B\) with edge
+colour \(a+2b\) or \(2a+b\). Whereas Snevily's original conjecture
+concerns ordinary sums in groups of odd order, the doubled columns here
+can repeat. Sun's Remark~3.4(ii) notes the odd-order implication from
+Arsovski's theorem and records the size-four case \(A=B\). The
+unrestricted size-four and size-five results below allow distinct
+input sets, infinite ambient groups, and arbitrary torsion.
+
+Our results and their verification status are as follows.
+\begin{enumerate}
+\item \textbf{Unconditional Lean results.}
+The archived Lean 4.33.1 empty project-cache run checked 100 modules.
+It covers the unrestricted size-four result, simultaneous matching
+when all torsion is killed by two, the two-label result
+\(\card{2A},\card{2B}\le2\), and the common-subgroup results for order
+at most five and subgroups that embed in \((\Z/2\Z)^3\).
+It also covers generic integer-DAG soundness, the finite
+difference-load criterion, rectangle extension, and Gale--Ryser
+quota realization. All printed dependencies are subsets of the three
+standard axioms listed in Appendix~\ref{sec:verification}.
+\item \textbf{Lean results with explicit published theorem arguments.}
+The dominance and small two-primary torsion results take the
+finite odd-order Snevily theorem as an argument. The common-prime
+reduction takes Alon's multiset theorem as an argument. The proof
+arguments are hypotheses rather than added axioms; the cited theorems
+themselves are not claimed to have been formalized here.
+\item \textbf{Written and independently replayed results outside Lean.}
+The size-five result uses an exact replay of a finite integer
+certificate over an arbitrary abelian group. The explicit fixed-subgroup
+bounds and the large-\(n\) results are written proofs, the latter using
+published rainbow matching or transversal theorems.
+\item \textbf{Scope not claimed.} The unrestricted conjecture for
+general \(n\ge6\) remains open. The order-six and order-eight finite
+reductions do not constitute an exhaustive search, and the size-five
+instance is not Lean-checked.
+\end{enumerate}
+
+For common-subgroup arguments we will repeatedly use the following
+observation. Suppose \(2A\subseteq\alpha+H\) and
+\(2B\subseteq\beta+H\) for a subgroup \(H\le G\). In the forward
+orientation, the output of an \(A\)-row in the coset \(g+H\) lies
+in \(g+\beta+H\). Thus all collision checks may be made within each
+row coset, once a single orientation and a global allocation of
+column labels have been fixed. The reverse orientation has the
+corresponding separation by the \(B\)-row cosets.
