@@ -1,0 +1,926 @@
+\section{Extreme-width and composite-board results}\label{v2:aux}
+Here a legal interval board has rows \(W=r+[1,k]\subseteq
+(\mathbb Z/d\mathbb Z)^\times\) and \(k\) distinct unit columns.
+\begin{theorem}[Three holes and auxiliary board criteria]
+The following are distinct assertions, not a classification of all cyclic boards.
+\begin{enumerate}
+\item For any prime \(p\ge5\), any two sets of \(p-4\) nonzero residues admit a rainbow product matching.
+\item Every legal interval board with \(k\ge16000\) and \(d>64k\) has a rainbow matching. For every fixed \(\varepsilon>0\) there is an effectively computable \(k_0(\varepsilon)\) for which \(d>(3+\varepsilon)k\), \(k\ge k_0(\varepsilon)\), suffices.
+\item Under the order exclusion of Theorem~\ref{v2:main}, if \(n\ge42901\), the weights can be allocated so that all composite-order classes have matchings and all prime-order classes retain disjoint consecutive intervals. This is a reduction to the prime-order boards, not a guarantee that those boards match.
+\item Let \(d>n^2\) have least prime factor \(>n+1\). For
+\(W\subseteq[1,n]\), matching to arbitrary distinct unit columns
+of the same size is guaranteed in each of three cases: \(d\) has
+a factor \(p\equiv3\bmod4\); a full prime-power component \(p^a\)
+with \(p\equiv5\bmod8\) has no two weights summing to \(p^a\);
+or at least two prime factors of \(d\), with multiplicity, are
+not \(1\bmod8\). These guarantees do not require consecutive
+weights or cover all composite moduli.
+\end{enumerate}
+\end{theorem}
+
+\subsection{A deterministic switch for the linear envelope}
+In a properly coloured \(k\)-square let a maximum rainbow matching have
+\(m=k-t\) edges. Regard columns and old colours as the two vertex sets
+and the original rows as new colours. Initially the \(t\) unused
+columns can be freed. In each of the \(t\) unused row colours, the
+edges from the currently freeable columns have distinct right
+endpoints. If one endpoint is unmatched, augment along its alternating
+path. Otherwise at most the current number of reached columns minus
+\(t\) can land at already reached partners. Append a new-colour edge
+and delete its matched partner to reach at least \(t\) new columns.
+No old path is revisited because that partner was not reached. Thus
+\(t(t+1)\le k\).
+
+Write the matched cells as \((u_i,v_i)\) and their colours as \(z_i\);
+set \(Z=\{z_i\}\). For an unused row \(u\) and unused column \(v\), let
+\(f(i)\) be the owner of the colour of \((u,v_i)\), when that colour is
+in \(Z\); define \(g(j)\) from \((u_j,v)\) similarly. Extend these
+partial injections to permutations; each can be made to have at
+most one fixed point by swapping two fixed images in its unprescribed
+part. If \(i,f(i),j,g(j),h,l\) are distinct, replace their six edges by
+the two anchors and the five cells
+\[
+ (u_{g(j)},v_{f(i)}),\quad (u_i,v_h),(u_h,v_j),
+       \quad (u_{f(i)},v_l),(u_l,v_{g(j)}).
+\]
+The displayed cells and anchors cover each released endpoint and the
+two new endpoints once. Old anchor colours have lost their owners.
+It remains to choose the five displayed colours outside \(Z\) and all
+seven colours distinct.
+
+Suppose at most \(\eta m\) matched columns have \(Z\)-load exceeding
+\(cm\) in the matched square. The sum of row loads is at most
+\((c+\eta)m^2\). Choose \(i\) with row loads at \(i,f(i)\) at most
+\(r_*m\), column load at \(f(i)\) at most \(cm\), and \(i\ne f(i)\).
+This is possible if
+\[
+ \bigl(1-2(c+\eta)/r_*-\eta\bigr)m>1 .
+\]
+For \(j\), exclude columns \(j,g(j)\) of load exceeding \(cm\) and
+centres in \(Z\), costing at most \((2\eta+c)m\). Exclude the six
+index and anchor coincidence possibilities and additionally exclude
+a centre equal to either anchor. The first anchor costs at most one
+more value since its colour is fixed. To handle the second, choose
+the completion of \(g\) \emph{after} fixing \(i\): a uniform completion
+among the unassigned values has expected total at most two for fixed
+points and equality of the centre with a fresh second anchor. Both
+conditions forbid at most one image at each unassigned index. There
+is a completion with at most two such failures. For prescribed images
+a second anchor in \(Z\) is already different from a fresh centre.
+Thus a conservative constant bound of ten suffices for these finite
+exclusions.
+
+Put \(\gamma=1-r_*-c>0\). Exclude also either target ratio \(u_i/v_j\)
+or \(u_{f(i)}/v_{g(j)}\) having multiplicity at least \(\gamma m/2\)
+among \(u_e/v_e\); this costs at most \(4/\gamma\) choices. For the
+first bridge there are at least \(\gamma m\) indices \(h\) for which
+both cells avoid \(Z\). The two bridge colours agree only if
+\(u_h/v_h=u_i/v_j\), eliminating fewer than \(\gamma m/2\).
+The four prescribed indices and the three colours already chosen
+eliminate at most ten more. The second bridge needs at most fifteen
+such exclusions. Hence the construction works if also
+\[
+ (1-2\eta-c)m>10+4/\gamma,\qquad \gamma m/2>15.
+\]
+
+For \(d=p\le64k\) prime, put \(q=p-1\) and \(V(x)=|xW\cap Z|\).
+The Gauss sum identity and the bound \(p/(2|s|)\) on the nonzero
+additive Fourier coefficients of an interval give
+\(\left|\sum_{w\in W}\chi(w)\right|\le\sqrt p(1+\log p)\)
+for nontrivial multiplicative characters. Indeed, expanding the
+square of a nonzero-frequency Gauss sum and putting \(a=x/y\), the
+inner sum is \(p-1\) for \(a=1\), and \(-1\) otherwise; character
+orthogonality then gives \(p\). Completing the interval by additive
+Fourier inversion costs at most \(1+\log p\).
+Multiplicative Parseval gives
+\[
+ \sum_x|V(x)-km/q|^2\le mp(1+\log p)^2 .
+\]
+It follows that matched columns exceeding \(cm\) account for at
+most the fraction \(p(1+\log p)^2/[m^2(c-k/q)^2]\), provided
+\(c>k/q\). For \(p>(3+\varepsilon)k\), choose rational \(c\) between
+\(1/(3+\varepsilon)\) and \(1/3\), then \(2c<r_*<1-c\) and small
+rational \(\eta>0\). Use \(m\ge k-\sqrt k\) and \(p\le64k\); the
+fraction tends effectively to zero and the three selection
+inequalities follow. One may double \(k\) until the upper bound with
+these substitutions is below \(\eta\) and decreasing. Every prime
+factor of a legal interval modulus is \(>k\), so composite \(d\)
+already satisfies \(d>64k\) in this large-width range.
+
+\subsection{The large-group splice}
+We describe the audited implication from the local board criteria
+to the large part of Theorem~\ref{v2:main}. This is not a way to
+remove the local repair lemma. Write \(n\) for total width and \(k\)
+for a class width. Allocate the small classes using the mirror pool
+with paired positions summing to one more than the size of the pool.
+If the actual small-slot count \(T\) is at least \(2^{70}\), use its
+own prefix. Otherwise, if no width \(2^{85}\) donor is present, take
+the entire pool, since \(4096(2^{85})^4+1<2^{358}\). If a donor is
+present, fill the prefix of length \(2^{70}\) with virtual singleton
+slots and restore the unused prefix positions to that donor. The
+donor's row set differs from a standard interval by at most \(T\)
+exchanges. For this pool argument the point requiring proof is the
+negative-dependence estimate for permutation assignments with
+mirror pairs, together with maximum weighted neighbourhood
+\(656 B^4/\lfloor T'/2\rfloor<1/2\), where \(B\) is the corresponding
+class-size bound and \(T'\) the actual pool size. The sum of a mirror
+pair is smaller than the least prime factor of each modulus, so
+the pair is not antipodal. The full polynomial count and the permutation switch proof are in the accompanying proof supplement. The pool estimate is independent of all
+dense-board results.
+
+For \(d>64k\) use the large-modulus switch criterion in its
+permutation-local-lemma form. In the donor version each ratio load
+increases by at most \(2T\); the audited inequality is
+\(137/k+2/\sqrt{64k}+2T/k<.001\).
+If \(d\le64k\), the modulus must be prime: every prime factor exceeds
+\(n+1\), so a composite would exceed \(64n\). Put \(q=p-1>n\); here
+\(\log k>(358-6)\log2>243\), not necessarily \(248.13\).
+For \(t=q-k\le q^{1/2+\delta}\), use the near-full theorem.
+In the cyclic case its missing-sum condition is automatic in this
+range. At and above \(47900\sqrt q(\log q)^{3/2}\), up to \(q/256\),
+use the thin-board repair. These two intervals overlap because at
+\(u=248.13\)
+\(\delta u-\frac32\log u>\log47900\) and its derivative stays
+positive. At and above \(q/256\) use the middle-board repair.
+The donor remains admissible for the two repair estimates: replacing
+\(T\) rows increases any character sum by at most \(2T<\sqrt p\),
+so the same bound \(2\sqrt p\log q\) applies. This checks the
+transition and the order of the calls; the pool and repair estimates
+must still be justified independently.
+\subsection{The lattice bound for \(d>64k\)}
+For a unit \(z\) let \(h_z\) count ordered row pairs with ratio \(z\),
+and use the lattice \(\Lambda_z=\{(a,b):b=za\bmod d\}\).
+Its determinant is \(d\), and its shortest nonzero sup norm \(L\) is
+at most \(\sqrt d\) by the pigeonhole principle in the square of
+integer side \(\lfloor\sqrt d\rfloor\). A shortest vector \(u\) is
+primitive in the lattice and extends to a basis by Bézout. In that
+basis, write \(s=k-1\). The parallel slices of the translated row
+square are indexed in an interval of length at most \(2sL/d\), and
+their lengths along \(u\) are at most \(s/L\). Each superlevel set
+of slice length is an interval by convexity. Counting integer
+indices by one plus length, then integrating superlevel sets, gives
+a slice-length sum at most \(s^2/d+s/L\). Adding the number of
+nonempty slices proves
+\[
+ h_z\le1+s/L+s^2/d+2sL/d.
+\]
+If \(h_z\ge2\), then \(L\le s\), and both coordinates of \(u\) are
+nonzero units modulo \(d\); all prime factors of \(d\) exceed \(k\).
+Thus \(u\) determines \(z\) and is primitive even in \(\mathbb Z^2\).
+Choose its first coordinate positive. There are at most
+\(4\varphi(j)\) choices of height \(j\).
+For the collision-event load \(C\) at a column, put \(N_k=k(k-1)\).
+Truncate \(1/L\) at \(1/113\), and bound the excess by summing over
+primitive vectors of height at most 112. This gives
+\[
+ C/N_k <137/k+1/113+k/d+2/\sqrt d,
+\]
+using the finite rational inequality
+\[
+ 2\!\!\sum_{\substack{1\le i,j\le112\\(i,j)=1}}
+ (1/\max(i,j)-1/113)<136 .
+\]
+The right side is \(<.0351\) for \(k\ge16000,d>64k\).
+If colour \(b\) has multiplicity \(a_b\), then
+\(\sum_b a_b(a_b-1)\le kC\).
+For each row its \(k\) colours are distinct; Cauchy--Schwarz
+on \(a_b-1\) therefore gives row load \(R\) with \(R^2\le k^2 C\).
+Thus \(R/N_k<.1874\). The permutation-local-lemma criterion for
+two-cell collisions, whose neighbourhood is covered by the two
+row and two column cliques, is
+\[
+ (1+y/N_k)(1+.1874y)^2(1+.0351y)^2\le y .
+\]
+At \(y=17/5\) it suffices to check \(k=16000\), and the rational
+comparison is strict. The underlying lopsided coupling is the
+two-position swap of a uniform permutation that forces the two
+specified images; it preserves any existing assignment disjoint
+in domain and range. The clique criterion bounds the independent-set
+sum over a closed neighbourhood by the product of the four clique
+sums and the singleton for the event itself.
+
+\subsection{Allocating the composite classes at \(42901\)}
+Let \(B=222\), \(L=B-1=221\), \(H=5995\), and let \(q=167\) be
+an auxiliary prime, not an element order. Trial division verifies
+primality; \((-2)^2\ne1\) and \((-2)^{83}=-1\bmod q\) prove that
+\(-2\) generates \(\mathbb F_q^\times\). Allocate a consecutive
+initial segment of length \(A\) to the prime-order classes and the
+composite classes of width at least 223, one interval per class.
+The latter use the square-modulus criterion: for width \(k\ge223\)
+any consecutive unit board modulo \(d>(k-1)^2\) is matchable.
+Its two-anchor two-bridge estimates and the exact 3,918 endpoint
+inequalities are given in the companion
+\texttt{COMPOSITE\_BOSS\_FINALE.md}, with the corrected fresh-anchor
+selection in the audit. It is essential here that \(d>n^2\).
+
+If \(A\ge H\), assign the remaining classes successive intervals.
+If a positive reduced ratio \(a/b>1\) appears three times within an
+interval of width \(k\le B\), its parameter values range from \(t\)
+to at least \(t+2\). Thus \((a-b)t+2a\le k-1\).
+The first weight \(w\) in that interval would satisfy
+\[
+ w\le bt\le(a-1)(k-1-2a)\le (k-3)^2/8\le H
+\]
+for \(k\ge3\), a contradiction; smaller widths are immediate.
+
+Suppose instead \(A<H\). Set \(T=n-A\ge qL\) and treat the unused
+identity and infinite-order positions as singleton classes.
+Partition the remaining weights into residue channels modulo \(q\).
+Write \(z\) for the number of zero weights, \(c\) for the number of
+classes, and \(e\) for the number of classes of size at least two.
+The capacity \(c+e=\sum_i\min(2,k_i)\ge2T/B\) is at least
+\(\lceil T/q\rceil\), because \(2q\ge B\). The number of full-width
+classes is at most \(\lfloor T/B\rfloor\le z\). If \(z\le c\), give
+a zero weight to each of \(z\) distinct classes, prioritising the
+full-width ones; otherwise give one to each class and a second to
+\(z-c\le e\) nonsingletons.
+
+For the latter case pair zeros safely. A pair is safe if the two
+\(q\)-adic valuations differ, or if they coincide and the ratio
+larger over smaller, after removing the common \(q\)-power, is not
+\(1\) or \(-2\bmod q\). Dividing all zero weights by \(q\) gives
+\(z\) consecutive integers. For any one of them, its forbidden
+partners have the same valuation and stripped residue in at most
+three classes: the given stripped residue multiplied by
+\(1,-2,-1/2\). Each has at most \(\lceil z/q\rceil\) representatives.
+Thus the graph of safe pairs has minimum degree at least \(z/2\):
+use \(z\ge L\) and \(3(1/q+1/L)+1/L<1/2\). A maximum matching
+leaves at most one vertex unmatched. Indeed, otherwise two
+unmatched vertices have no unmatched neighbour, and each matched
+edge contributes at most two to the sum of their degrees, or an
+augmentation is possible. Take \(z-c\) such pairs and use single
+zeros for the other slots. Each class now requires at most \(L\)
+additional weights.
+
+Order nonzero channels by powers of \(-1/2\), internally increasing.
+Give each class its remaining number of weights as one consecutive
+piece of this list. Every channel has at least \(L\) weights, so a
+piece meets at most two adjacent channels. If it straddles them,
+taking the last \(s_1\) of the former and first \(s_2\) of the latter,
+all former weights are larger: their minimum is at least
+\(n+1-qs_1>A+qs_2\), an upper bound for the latter. Thus a large
+ratio between nonzero weights is \(1\bmod q\) in one channel and
+\(-2\bmod q\) across channels.
+
+A cross-channel reduced ratio \(a/b>1\) repeated three times has
+three parameters in a fixed nonzero residue, spaced in total by
+at least \(2q\). The two channel portions together then require
+at least \(2(a+b)+2\) slots. But \(4q\ge3L\) and
+\(0<a+2b<3(a+b)/2\le 3(L-2)/4<q\) contradict
+\(q\mid a+2b\). For a same-channel ratio, \(a-b=jq\) with
+\(j\ge1\). Three in one channel need at least \(2a+1>L\) slots.
+For two in one channel and one in the other, let \(t_1,t_2\) be
+the two smallest parameters in their respective channels. These
+occupy at least \(a+j(t_1+t_2)+2\) slots. In one ordering
+\(t_1+2t_2=0\bmod q\) and in the other \(2t_1+t_2=0\bmod q\).
+In both cases \(t_1+t_2>q/2\), requiring more than \(3q/2>L\)
+slots. These counts use the fact that each piece contains all
+intermediate same-channel weights between any selected endpoints.
+
+A ratio with exactly one zero-channel endpoint has nonzero
+\(q\)-valuation, which determines whether that endpoint is larger
+or smaller. At most one occurrence uses each given zero weight.
+An internal zero-pair of equal valuation cannot add an occurrence
+to a nonzero-channel ratio, by safety. For unequal valuations
+\(u,v\ge1\), a matching mixed occurrence requires a zero weight of
+valuation \(|u-v|\), and at most one of the available zeros has
+that valuation. Thus in every class each positive ratio occurs at
+most twice.
+
+Finally, as \(d>n^2\), unequal positive reduced ratios of weights
+cannot become equal modulo \(d\); cross-multiply, using that a
+nonzero cross-product difference has absolute value \(<n^2\).
+Likewise two ratios \(>1\) cannot become inverses modulo \(d\).
+A random pairing in a class of size \(k\ge3\) has at most one
+expected collision: each column pair supports at most two row-pair
+events, each of probability \(1/[k(k-1)]\). If every pairing had
+a collision, equality would be required. If every colour appears
+at most twice, the number of events is at most \(k^2/2<k(k-1)\);
+otherwise three cells of a common colour in different rows and
+columns extend to a pairing with at least three collisions, also
+contradicting equality. For size two failure of both pairings
+would give \(d\mid(w-w')(w+w')\), impossible by the same size
+bound. Singleton classes are immediate. Finally permute the
+weights assigned to infinite-order elements within their
+commensurability classes using the slope argument. No previously
+assigned prime-order interval changes.
+
+\appendix
+\section{Proof records and reproducibility boundaries}
+\subsection{The binary carry construction and the common-layer reduction}
+Use triples \((x,y,z)\) with \(x+y+z=0\bmod h\), encoding negative
+colour in the third position. To lift a triple from \(C_h\) to
+\(C_{2h}\), choose its three high bits so their sum is the negative
+of the carry, modulo two. Each repeated label must use its two
+different high bits, and a label used once is either fixed or
+free as required by the holes. Build the incidence graph with a
+vertex for each triple and for each resource label. A bit on each
+edge occurs in exactly the equations at its endpoints. In every
+connected component, set the non-tree free variables to zero and
+solve from leaves toward a root. If there is a free singleton
+label, root there and omit its equation; otherwise a solution
+exists exactly when the total right-hand side is zero. Fixed bits
+are first moved to the right-hand side. This proves the lifting
+test without a uniformity assumption on the actual high bits.
+
+Independently translate the two sets of holes so each includes
+zero, and let \(v\) be the smallest valuation of a nonzero hole.
+Solve on the subgroup of multiples of \(2^{2\lfloor v/2\rfloor}\).
+The omitted layers arise in pairs \(j,j+1\) with \(j\) even and
+can be completely filled, independently of the holes. In the
+half-order group \(C_h\), partition these two layers into triples
+of labels \(\{x,x+h/2,z\}\), where \(0<x<h/2\),
+\(v_2(x)=j\) and \(z=-2x\bmod h\). For each such set take the three
+cyclic rotations of \((x,x,z)\) and of \((x+h/2,x+h/2,z)\).
+Each resource label on each side is used twice. The incidence
+graph is connected: each rotation family connects via its repeated
+lower-layer label, and the two families connect through \(z\).
+The total carry is odd because the sum of the three label
+representatives is \(h/2\bmod h\), and each occurs six times in
+the joint list of all coordinates. The nine high-bit pairing
+equations have odd total right-hand side as well, so the lift
+exists. Negative colour preserves these valuation layers, and
+different sets of labels use disjoint resources.
+
+The subgroup left over has common valuation zero or one. In the
+latter case division by two leaves a mixed-parity board. Here is
+the interface for lifting it back once. In \(C_h\), let \(M\) be
+a matching and \(P\) a pairing of the holes. For each bottom edge
+\(x\mapsto y\) use the two rows \(2x,2(x+s)+1\) and columns
+\(2y,2(y+t)+1\), with \(s-t=h/2\) and \(s+t+1=d\) odd. A straight
+pair creates even colour indices \(z,z+d\), where \(z=x+y\);
+a crossed pair creates odd indices \(z+t,z+s\), which are
+antipodal. Group bottom colours into tracks modulo \(h/2\).
+On full tracks pick one straight pair and make the other crossed;
+on nonfull tracks use only crossed pairs. In each consecutive
+run of full tracks along \(+d\), alternate the lift relative to
+the preceding choice shifted by \(d\), so no even indices clash.
+No odd indices clash because only one crossed pair uses each track.
+The remaining odd rows and columns are paired by \(P\) and produce
+even indices \(p_x+d\), with \(p_x=x+P(x)\).
+
+This works if the projected multiset of missing bottom colours
+equals that of the \(p_x\) and these projections are distinct:
+the beginning of a full run can avoid the extra index from the
+preceding nonfull track. It also works if two distinct actual
+\(p_x\) share one track and the third track differs from it by an
+odd step: take that step for \(d\). The double-defect track is
+empty, the next track sends its sole used bottom colour through a
+crossed pair, and its two even indices are reserved for the two
+extra colours. The remaining extra colour is handled at the
+next track as before. This interface makes no promise of returning
+a new hole pairing suitable for a second doubling.
+
+To close the binary proof one must construct the indicated mixed
+boards with \(P\), or directly construct the aligned double
+antipode case. These constructions are separate from the
+common-layer reduction, and must also be compatible with the
+odd-index lifting bases.
+
+\subsection{Mixed parity: straight layers and two pinned cross-edges}
+Work in the bottom board \(C_h\). The two layers
+\(F(x)=\lambda x\) and \(G(x)=x+e\), with
+\(\lambda\equiv1\bmod4\) and \(e\) odd, each use one parity
+of bottom colours, every colour twice. Their alternating
+row--column graph is a single cycle. Indeed \(F^{-1}G\) is an
+affine transformation with slope \(1\bmod4\) and odd constant;
+successive squaring increases the valuation of the constant by
+exactly one, giving an orbit of length \(h\). Translation by
+\(h/2\) preserves the orientation and no vertex, so the two
+copies of each colour are antipodal. After three deletions any
+component without a free colour would contain both ends of every
+colour pair it meets. Its boundary with a missing adjacent pair
+on the quotient cycle requires both members of that pair to have
+been deleted. At most one pair is entirely deleted, and the
+remaining quotient cycle or path is connected and contains a
+singly deleted pair. This is impossible. The same argument
+applies with two deletions of different colours.
+
+If both hole triples are mixed, translate their majority parity
+to even and choose even anchors zero. Write the other projected
+holes as \(a,a_o\) and \(b,b_o\), with subscripts indicating
+odd parity. Use \(F(x)=x\) and delete \(0\mapsto0\).
+Require \(G\) to send \(a\mapsto b_o\), \(a_o\mapsto b\);
+write \(G(2x)=2g_0(x)+1,\ G(2x+1)=2g_1(x)\).
+The required pins are \(g_0(p)=q_0\) and \(g_1(v)=t\), where
+\[
+ p=a/2,\quad q_0=(b_o-1)/2,\quad
+ v=(a_o-1)/2,\quad t=b/2 .
+\]
+If \(p+q_0\) and \(v+t\) have different parities, use the two
+translations \(q_0-p,t-v\). Their sum is odd, so the
+alternating row--column cycle is again connected, and the two
+copies of each colour are antipodal. The two deleted cross
+colours are different already modulo four.
+
+Otherwise put \(h=4H\), \(r=2H\), \(\delta=q_0-v\),
+\(\epsilon=t-p\), and use the permutation of \(C_r\)
+\[
+ f(x)=
+ \begin{cases}x&0\le x<H,\\
+ x+1&H\le x<r-1,\\ H&x=r-1 .
+ \end{cases}
+\]
+The multiset of \(x+f(x)\) misses \(r-1\) and repeats \(H-1\);
+the outputs on \(x,x+H\) project to consecutive elements
+\(x,x+1\) modulo \(H\).
+Choose \(U,V\) together in the lower block or together in the
+ordinary upper block so
+\(U-V=(\delta-\epsilon+H)/2\bmod H\).
+For \(H\ge4\) both choices are possible because differences in
+either block represent every residue modulo \(H\).
+Use translates of \(f\) with offsets
+\[
+ v_0=p-U,\quad w_0=q_0-f(U),\quad
+ v_1=v-V,\quad w_1=t-f(V),\qquad g_j(x)=f(x-v_j)+w_j .
+\]
+This meets both pins. The two spectra differ by \(H\bmod r\)
+so together give every odd bottom colour twice. Contract each
+pair of copies of an even colour. Relabel their indices using
+\(x-v_j\bmod H\), and put \(s=w_0-v_1\bmod H\). The
+cross-edges then include the two Hamilton cycles
+\[
+ E_i \sim O_{i+s},O_{i+s+1},\qquad
+ O_i \sim E_{i+s},E_{i+s+1}.
+\]
+Each loses one pinned edge and at most one edge incident with
+the contraction block \(R\) of the deleted \(F\)-edge.
+
+If \(2s\notin\{0,-2\}\bmod H\), a proper component would have
+exactly two boundary edges deleted in each cycle, so is an
+interval in each. When both parities occur as nonempty proper
+subsets, compare the two possibilities \(i+s,i+s+1\) for its
+odd starting index in the first cycle with \(i-s-1,i-s\) in
+the second; their equality would give \(2s=0,-1,-2\bmod H\),
+and the middle option is forbidden by parity. If one parity
+is full or empty, the candidate is a singleton or its
+complement (the two parities alternate). A singleton other
+than \(R\) would need both cycles to join it to \(R\), but the
+cycles have disjoint neighbour sets at \(R\) under the given
+condition. If \(R\) is isolated it still has one free even
+colour, and the other component has a free odd colour when
+the two deleted odd colours differ. If \(a=0\) or \(b=0\),
+one cycle loses only one edge because the two deletions there
+coincide. If \(a=b=h/2\), both pairs of missing edges are
+incident with \(R\), leaving paths on the remaining vertices.
+These exceptions do not require the condition on \(s\).
+In the aligned case \(a=b=0,\ a_o=b_o\), use instead the
+diagonal on nonzero bottom labels and the \(+1\) rotation
+skipping zero. The odd colours \(1,-1\) are singletons,
+the other odd colours and all even colours occur twice.
+The row--column cycle becomes a path after deleting the
+diagonal edge at \(a_o\), with both free odd colours retained.
+
+For the anchor choice, the two segment choices above yield
+\(s_0=(\delta+\epsilon-H)/2\) and \(s_0-1\bmod H\).
+If \(H\ge8\), they cannot both fail unless
+\(\Delta=b+b_o-a-a_o=0\bmod h/2\). Writing the original even
+anchors as \(\alpha,\beta\), put \(D=\beta-\alpha\bmod h\).
+Equality of the two deleted odd colours forbids one residue
+\(D\bmod h\). The condition \(\Delta=0\) forbids one residue
+\(D\bmod h/2\), since the translated difference is the original
+difference of sums minus \(3D\). If one even pair projects to
+the same point, the second restriction was unnecessary by the
+degenerate cycle case; both restrictions can fail only in the
+aligned branch already handled. Otherwise there are two,
+three or four possible \(D\)'s. Four suffice since at most
+three are forbidden. Two means each even difference is the
+unique order-two element, so only the first restriction is
+needed. For three, normalise the candidates to \(-x,0,x\).
+If they coincide modulo \(h/2\), only the endpoints can
+coincide, with \(x\) of order four. If the second restriction
+removes both endpoints, the original odd-hole difference is
+nonzero modulo \(h/2\). Hence neither restriction removes
+the middle candidate. If no residues coincide, at most two
+of the three candidates are removed.
+
+\paragraph{The fixed low-order projections.}
+If one even difference is nonzero modulo four, switch that anchor
+to make the cross-colours different modulo four; the straight
+layers then apply. If both even differences are zero modulo four
+and the cross-colours already differ modulo four, the same applies.
+Otherwise scale by a common odd unit so that \(a_o=1\) and
+\(a,b\equiv0\bmod4,\ b_o=c\equiv1\bmod4\). For \(h=4\) this
+is the aligned case. For \(h=8,16\), if \(a+c=1+b\) switch
+the column even anchor if \(b\ne0\), or the row even anchor
+if \(a\ne0\); if both are zero, the equality is the aligned
+case. Otherwise use the lower block above with \(U=0\) and
+take \(V\) to be the indicated residue modulo \(H\).
+Starting with all singly covered colours, repeatedly add edges
+sharing any resource with a retained edge. Here is the number
+of rounds to reach every edge. Within each tuple \(c\) runs
+through \(1,5\) or \(1,5,9,13\), and a dash denotes aligned:
+\[
+\begin{array}{c|cc}
+ h=8&b=0&4\\\hline
+ a=0&(-,3)&(4,4)\\
+ 4&(4,4)&(4,4)
+\end{array}\qquad
+\begin{array}{c|cccc}
+ h=16&b=0&4&8&12\\\hline
+ a=0&(-,4,5,5)&(6,4,4,5)&(5,5,5,4)&(4,4,4,6)\\
+ 4&(4,5,4,6)&(4,5,6,5)&(6,5,4,5)&(6,5,5,4)\\
+ 8&(5,5,5,4)&(4,5,4,5)&(5,4,5,5)&(6,4,5,5)\\
+ 12&(6,4,5,4)&(5,4,4,4)&(4,6,4,6)&(4,4,4,5)
+\end{array}
+\]
+For example, \(h=8,a=b=0,c=5\) gives
+\(g_0=(2,3,1,0),g_1=(0,1,3,2)\) and three rounds.
+There are seven plus 63 arithmetic checks of the projection
+formula, not checks over actual high-bit assignments. The
+carry criterion handles all those assignments.
+
+\subsection{Just one mixed triple}
+After transposition and translation, all row holes are even,
+and the columns have two even holes and one odd hole. Suppose
+first the even column holes have distinct projections. Pin two
+even edges \(0\mapsto0,a\mapsto b\) with \(a,b\) nonzero
+even, and use an odd translate \(G\) for the third pin. At
+equal valuations, reversing the column anchor makes the
+odd parts agree modulo four, so \(F(x)=\lambda x\),
+\(\lambda\equiv1\bmod4\), suffices. The deleted colours are
+distinct except when \(a=b=h/2\).
+
+At unequal valuations put \(j=\min(v_2(a),v_2(b))\),
+\(L=2^{j-1}\), and modify the diagonal only on \(K=LC_h\).
+Divide the coordinates on \(K\) by \(L\) and the odd unit
+\((b-a)/2^j\). The nonzero pin becomes \(2w\mapsto2(w+1)\)
+with \(1\le w\le r-2\), \(r=h/(2L)=2H\). Use
+\[
+ f_0(i)=f(i+U)-U,\qquad f_1(i)=f(i)+H-2U-1,\qquad
+ U=\max(0,H-w)
+\]
+in the two parity slots \(2i+\eta\) of \(K\).
+The even slot meets both pins because \(U\) is in the lower
+segment and \(U+w\) in the ordinary upper segment.
+The two spectra, in the internal even colour indices, differ by
+\(H\). Hence exactly the original double coverage of the
+\(2K\) colours is restored.
+
+Contract the equal-colour pairs of the layer \(G\). A cell
+\(F:x\mapsto y\) connects the contracted nodes \(x,y-e\).
+Outside \(K\) the diagonal makes parallel pairs of links from
+\(x\) to \(x-e\); deletion of one \(G\)-copy can damage at most
+one link in either of the two affected pairs. Contract these
+paths to the first \(K\)-node reached. The links from \(K\)
+now connect \(x\) to \(y-Le\). The odd slot of \(K\) alone,
+by the consecutive-output property of \(f\), connects each
+odd node to the two successive even nodes (with fixed
+translation of their indices). This is a single cycle.
+Both deleted \(F\)-edges are even-slot pins and do not affect
+it. The one deleted \(G\)-copy affects at most one link of that
+cycle: if \(L>1\) its row and column are of opposite ordinary
+parities, so at most one lies in \(K\); if \(L=1\) they occupy
+different slots. The remaining links therefore connect the
+contracted graph. Each remaining \(F\)-edge still touches a
+\(G\)-copy since \(F\) preserves parity and \(G\) reverses it.
+The surviving counterpart of the deleted odd colour is free.
+
+If the even column holes are actual antipodes, exchange columns
+and negative colours before doing the construction. The new
+virtual column high bits are free, while the two holes in the
+negative-colour coordinate have projected colour zero and fixed
+actual values. Pin \(0\mapsto0,a\mapsto-a\) using two distinct
+projected row holes, with an odd translate at the third pin.
+If \(a=h/2\), take the diagonal. The double even deletion
+removes a pair of parallel links, and the one \(G\)-deletion
+cannot remove both links anywhere else; a connected path
+remains. Otherwise \(j=v_2(a)\); on \(K\), now scaled by
+\(L\) and \(a/2^j\), use \(f\) in the odd slot and in the
+even slot use
+\[
+ f_*(2i)=i,\quad f_*(2i+1)=H+i-1\ (i>0),\quad f_*(1)=r-1 .
+\]
+The latter pins \(0\mapsto0\), \(1\mapsto-1\) in slot
+indices; its spectrum misses \(H\) and repeats zero,
+complementing the spectrum of the odd slot. The connectedness
+argument uses only the odd slot's consecutive-output property.
+The virtual column projections \(0,-a\) and the odd third
+column are distinct, furnishing a free root. When exchanging
+back, the colouring signs are reversed, with high bits fixed
+only for the original prescribed holes.
+
+In the equal-valuation exception \(a=b=h/2\), when no other
+choice of nonzero projected differences is available, the
+row projections comprise two points, one repeated. Choose
+the row antipode and third point for the \(F\)-deletions so
+that the first actual pinned pair has colour zero. Switching
+which even column hole is the anchor changes the other real
+even colour by \(h\) and can make it \(h\). The two deleted
+even colours are therefore distinct in \(C_{2h}\) although
+in the same track; the third is odd. This is the adjacent
+double-track branch of the one-step lift.
+
+\subsection{Odd prime index: the three-distinct-slots branch}
+Let the quotient be \(\mathbb F_g\), \(g\) an odd prime, and
+the kernel be cyclic of even order. An inner block aligns
+row \(i\), column \(\lambda i+C\), and colour
+\((1+\lambda)i+C\), where \(\lambda\ne0,-1\). Standardise
+columns and colours by these labels. A cross-edge from \(i\)
+to column \(j\) requests colour \((i+\lambda j)/(1+\lambda)\).
+The affine formulas are in the quotient and do not assume
+a split extension. In the kernel the chosen free endpoints
+of cross-edges each have one occurrence with coefficient
+\(+1\), and if their corresponding vacant inner colour is
+used they have at most one occurrence of coefficient \(-1\).
+The constants include the carries of chosen coset
+representatives. Thus the coefficient matrix is a grounded
+incidence matrix: if each component has a free variable with
+only one occurrence, eliminate along a tree rooted at a vertex
+with such a variable. This works in the cyclic kernel using
+only coefficients \(\pm1\). In particular, writing \(X,J,K'\)
+for row, column and requested-colour blocks of a component
+that is not grounded, at every variable row block \(i\) we
+must have \(i\in X\) iff \(i\in K'\); at every variable column
+block \(i\) we must have \(i\in J\) iff \(i\in K'\).
+
+Suppose both hole triples have three distinct quotient
+coordinates. Translate each to have a hole at zero. Match
+the other row labels \(a,b\) to column labels \(u,v\),
+ordering the latter so that \(\lambda=(v-u)/(b-a)\ne-1\);
+it is already nonzero. In the initial inner alignment \(C=0\),
+the remaining columns standardise to \(a+d,b+d\) with
+\(d=u/\lambda-a\). If \(d=0\), use cross maps \(x\mapsto
+\lambda x\) in actual columns after changing the *inner*
+intercept \(C\) to a nonzero quotient value. After standardisation the cross-map is a nonzero translation. All its participating endpoints are variable (the omitted projected coordinates match up under the translation). Therefore in any ungrounded component the equivalences give $X=J=K'$, and $J$ is a translate of $X$. Such a set is empty or full by primeness, and it cannot be full because rows are omitted.
+
+For \(d\ne0\), borrow an edge from the actual one-hole
+matching in block zero. Fix its two endpoints as extra
+cross-edge resources and its colour as an extra vacancy;
+the remaining matching stays unchanged. The other
+blocks use one-hole matchings. Cross from each
+\(x\notin\{a,b\}\) to \(x+d\), which requests \(x+e\) for
+\(e=\lambda d/(1+\lambda)\ne0,d\). The row and column
+zeros are both used in cross-edges, since \(a+d,b+d\ne0\).
+If a nonempty ungrounded component exists, its row
+indicator \(x_i\) has \(x_a=x_b=0\) and
+\(x_i=x_{i-e}\) away from \(0,a,b\). In units of \(e\)
+it must be the interval \(I=[0,m-1]\) with
+\(m=\min(a/e,b/e)\), using positive quotient representatives.
+Set \(k=\max(a/e,b/e)\) and \(n_0=d/e\in[2,g-1]\).
+The column conditions say \(I+n_0\) and \(I+1\) may differ
+only at \(0,m+n_0,k+n_0\bmod g\). They are distinct
+intervals of the same length, hence the symmetric
+difference has size two. For circular intervals of length
+\(m\) displaced by \(s\), its half-size is
+\(\min(m,g-m,s,g-s)\), as follows by counting the overlap
+on the two intervals in a linear representative. Here
+\(m\le g-2\) and \(s=n_0-1\le g-2\); the only options are
+\(m=1\) or \(n_0=2\). In the first case the difference
+contains \(n_0\), which is none of the three allowed labels.
+In the second case it contains \(m+1\); the only possible
+allowed equality would be \(k=m-1\bmod g\), contrary to
+\(1\le m<k\le g-1\). Hence every component is grounded.
+
+\subsection{Odd prime index: two repeated-slot triples}
+Translate the doubled holes to block zero on each side and write
+\(a,b\ne0\) for the other row and column hole blocks. If \(a\ne b\),
+choose \(\lambda=-b/a\), \(C=b\). Block 0 then has two actual
+row holes and one actual column hole; block \(a\) has one actual
+row hole and two actual column holes. Add an artificial hole on
+the smaller side of each for two-hole matching. If the kernel is
+\(C_4\), choose the artificial hole not antipodal to its partner.
+The other blocks are one-hole boards. Use cross-edges from
+\(x\ne0\) to \(x+a\), with colours \(x+e\),
+\(e=\lambda a/(1+\lambda)\notin\{0,a\}\).
+The two-endpoint equivalences at every ordinary block give
+\(X\setminus\{a\}=J\setminus\{0\}\) in an ungrounded component,
+with \(J=X+a\), \(0\notin X\), and \(a\notin J\).
+If \(a\notin X\), cardinalities give \(0\notin J\), so \(X=X+a\)
+and there is no nonempty such component. Otherwise the
+equivalences in steps of \(a\) give every nonzero block in \(X\).
+Then block \(e\) has a variable row but no requested colour,
+again a contradiction.
+
+If \(a=b,\ g\ge5\), choose \(\lambda=1,C=-a\). Blocks \(0,a,2a\)
+have respective actual hole counts \((2,0),(1,2),(0,1)\);
+complete to equal counts as above, using two holes in each of
+the first two and one in all remaining blocks. Cross from
+\(x\ne0\) to \(x+a\), except cross from \(a\) to a second
+standardised column in block zero. The colours are \(x+a/2\)
+except that \(a\) requests \(a/2\); the only omitted colour
+block is \(3a/2\). In units of \(a/2\), the row equivalences
+give \(x_0=0,\ x_1=x_2,\ x_3=0,\ x_j=x_{j-1}\) for
+\(4\le j<g\). Thus a nonempty ungrounded component would have
+row set \(\{1,2\}\), column set \(\{3,0\}\), and colour set
+\(\{2,1\}\); block \(1\)'s variable column rules it out.
+If \(g=3,\ a=b\), work instead with the unshifted diagonal:
+in block zero perform a two-hole match, leaving two vacant
+colours \(Z,Z'\). Borrow an edge \(A\mapsto B\) from the
+one-hole matching in block \(a\). In block \(2a\) reserve
+the row \(Z-B\) and column \(Z'-A\) for the cross-edges.
+Their colours are precisely \(Z,Z'\). The \(C_4\) kernel in
+this last branch uses the direct \(C_{12}\) base check.
+
+\subsection{Odd prime index: one repeated-slot triple}
+Suppose the row holes project to \(0,0,a\), with \(a\ne0\),
+and the column projections are all distinct. For \(g\ge5\),
+choose one of the column labels \(z_a\) whose translate
+\(z_a+a\) is not in their triple. This exists by primeness.
+Name the others \(z_0,z_b\), and take
+\[
+ \lambda=(z_a-z_0)/a,\quad C=z_0,\quad
+ b=(z_b-z_0)/\lambda,\quad e=\lambda b/(1+\lambda).
+\]
+Thus \(\lambda\ne0,-1\) and \(e\notin\{0,a,b\}\).
+Do a two-hole matching in block zero (choose a nonantipodal
+artificial column hole for kernel \(C_4\)); borrow an inner
+edge from the one-hole matching in block \(a\). Block \(b\)
+has a fixed true column hole and variable row endpoint.
+All remaining blocks are one-hole boards. Cross from \(x\ne0\)
+to \(x+b\), with distinct requested colour blocks \(x+e\).
+The borrowed edge fixes the resources at \(a\); only one
+vacancy is requested in any block.
+
+For an ungrounded component the row indicators satisfy
+\(x_i=x_{i-e}\) except at \(0,a\), and the column equations
+give \(x_{i-b}=x_{i-e}\) except at \(0,a,b\). Since \(x_0=0\),
+a nonempty set must be \([m,g-1]\) in units of \(e\),
+where \(m=a/e\). Put \(n_0=b/e\in[2,g-1]\). The column
+equations allow its translates by 1 and \(n_0\) to differ
+only at \(0,m,n_0\). As above the circular interval formula
+requires \(m=1\), \(m=g-1\), or \(n_0=2\).
+The first contradicts \(e\ne a\). In the second,
+\(n_0-1\) lies in the difference but is not allowed; in
+the third the same holds for 1, unless \(m=1\).
+Thus the grounded equations solve the lift.
+When \(g=3\), use the unshifted alignment, choose an artificial
+column \(B_0\) in block zero and do a two-hole matching there.
+Block \(a\) has an actual one-hole matching with vacancy \(Z_a\).
+In block \(2a\) prescribe row \(Z_a-B_0\) for its one-hole
+matching and then use \((Z_a-B_0,B_0)\) as the sole cross-edge.
+A transpose handles the reverse distribution.
+
+\subsection{Odd prime index: a concentrated side}
+Transpose if necessary so the three row holes occupy block zero.
+Translate columns so block zero contains as many true holes as
+possible. Inner block zero is a three-hole matching, replacing
+missing column holes by artificial endpoints; ordinary blocks have
+a one-hole matching. Denote the row and standardised actual column
+holes in block \(x\) by \(A_x,B_{\lambda x}\); the unique vacant
+colour there, for \(x\ne0\), is \(A_x+B_{\lambda x}+s_H\), where
+\(s_H\) is the involution of the kernel. This follows by summing
+colours in a one-hole board. For each \(x\ne0\) send \(A_x\)
+to an available actual column \(\widetilde B_{q(x)}\) in quotient
+slot \(q(x)\). Put \(K(x)=(x+q(x))/(1+\lambda)\). If \(K(x)=0\)
+specify an available vacant block-zero colour \(Z\) and solve
+\(A_x=Z-\widetilde B_{q(x)}\); otherwise solve
+\[
+ A_x-A_{K(x)}=B_{\lambda K(x)}+s_H-\widetilde B_{q(x)}.
+\]
+The quotient positions on both sides agree. A chain into 0 can be
+solved backwards; a cycle can be solved if the right-hand sides
+sum to zero.
+
+For three columns at zero, take \(\lambda=1\) and cycle the
+nonzero column slots \(q(x)=x+1\), except \(q(g-1)=1\).
+The original \(K(x)=x+1/2\) is a generating translation.
+Deleting 0 and changing the last arrow to 0 leaves chains,
+and exactly two edges request distinct vacant block-zero colours.
+For column distribution \(0,0,a\), use \(\lambda=1\) and
+\(q(x)=x+a\), which uses the artificial zero-column and every
+available nonzero slot. The translation \(K(x)=x+a/2\) again
+leaves a chain after removing 0.
+
+For column distribution \(0,a,b\) with distinct labels, put
+\(\lambda=(b-a)/a\), \(e=a/(1+\lambda)\).
+Use \(q(x)=\lambda x+a\) except \(q(a)=0\).
+It avoids slots \(a,b\) and uses two artificial columns of
+block zero. The requested colours are distinct: the correction
+restores the colour label \(a\) and removes \(a+b\).
+The map \(K(x)=x+e\), except \(K(a)=e\), has a single cycle
+\(S=\{e,2e,\ldots,me\}\), with \(m=a/e\) represented between
+2 and \(g-1\); all other arrows form a chain to 0.
+The compatibility condition is
+\[
+ \sum_{x\in S}\widetilde B_{q(x)}
+   =\sum_{x\in S}B_{\lambda x}+m s_H.
+\]
+If an ordinary free column occurs on only one side, vary its
+position to meet this equation. Otherwise all ordinary
+column labels occur on both sides, so a nonempty set of
+zero-labelled artificial columns is being compared to
+equally many true columns in slots \(a,b\). Summing quotient
+labels around the cycle forces two such columns and \(a+b=0\).
+Then \(m=g-1\) is even and the condition merely specifies their
+sum. In a kernel of order at least six there are at most four
+forbidden values of the first artificial column: either one
+equals the true block-zero hole, or the two agree. In \(C_4\)
+and \(g\ne3\), choose a block-zero hole which is not the
+midpoint of the other two projected holes; otherwise two
+midpoint equations force a nonzero difference killed by 3.
+For \(C_4,g=3\), the \(C_{12}\) finite base case suffices.
+For kernel order two the concentrated branch never occurs.
+
+\paragraph{Three-hole boundary.}
+The reduction from an even cyclic group to a finite prime field is
+literal: a finite subgroup of a field's multiplicative group is
+cyclic, since its exponent is attained by multiplying elements of
+maximal primary orders, and the polynomial \(X^e-1\) has at most
+\(e\) roots. Every prime \(p\ge5\) therefore uses the even cyclic
+group of order \(p-1\). The source proof first treats the binary
+kernel, peeling two common even layers at a time; at most one
+odd-step doubling remains. Its two fixed projection formula tables
+have 7 and 63 entries, not a search over \(C_{512}\). Odd prime
+extensions use grounded incidence equations in the kernel, including
+the case of three distinct occupied quotient slots on both sides.
+For a tree component the variable on an edge can be obtained by
+solving at a leaf with coefficient \(1\) or \(-1\); a free vertex
+removes the last compatibility condition. This argument works over
+the actual cyclic kernel, even when the extension does not split.
+The first extensions from \(C_2,C_4\) must not assume the false
+two-hole assertion for the doubly antipodal board in \(C_4\):
+the artificial holes are chosen to avoid that case, and \(C_6,C_{12}\)
+have separate finite base checks. The full branch proofs are in
+\texttt{C2M\_THREE\_HOLES\_UNIFIED.md} and
+\texttt{ROUND7\_REPEATED\_THREE\_LIFT.md}; the three-hole branches and fixed projection tables are transcribed above, while the auxiliary two-hole transfers and the initial finite base check remain in the companion files.
+
+\paragraph{Characteristic-two saturation.}
+For a character of order \(2^\nu\) write \(\pi=1-\eta\) and
+\(E=2^{\nu-1}\). At a prime above two in the joint cyclotomic ring
+of the even and odd characters, \(2\) is a unit times \(\pi^E\).
+The odd-character roots stay distinct in the residue field because
+their defining polynomial is separable. In one odd fibre, track a
+nonzero minor: when the reduced rows are dependent, replace one row
+by a relation with a unit coefficient on that row and divide by
+\(\pi\). This lowers the valuation of the tracked minor by exactly
+one. Upon reaching a unit minor, the new rows span the whole
+intersection of the original row space with the integral coordinate
+lattice: the unit minor solves for the coordinates of every integral
+vector in that intersection. Character translation preserves this
+lattice because it permutes coordinates and scales original rows by
+units.
+
+For a fibre of size \(b\), the difference between permanent and
+determinant is twice the sum of odd permutation terms. If a common
+division budget is \(D<E\), this difference vanishes modulo \(\pi\)
+after division. If \(D=E\), this remains true for \(b\ge4\):
+all odd terms have the same residue and \(b!/2\) is even.
+At \(b=3\) there are three terms and that argument is unavailable.
+The common division condition is checked for every exponent minor,
+not just the witness minor. Different fibres can be combined:
+the Laplace expansion partitions the same exponent set among
+fibres, and every term is divisible by the product of the local
+divisors. There is no requirement that the sum of local budgets
+be less than \(E\). This is the input to the CRT family results,
+not a theorem about all composite boards. In the audited four-row
+residual table, the raw 99 triples contain ten cases with
+\(n_0=3\), hence without four weights. The effective table has 89
+cases; both counts should be reproduced.
+
+\paragraph{Arithmetic consequences of the two-element-fibre criterion.}
+The companion common-basis theorem applies when the projection
+of the weights to the odd part has fibres of at most two,
+with no pair in a fibre having order-two quotient. There is
+no condition on the fibres of the other side. For distinct
+weights \(w,w'\le n\) the order-two quotient is impossible
+since \(0<|w^2-(w')^2|<d\). Reduction to a full prime-power
+factor \(p^a\) is always injective on weights. Its group of
+units has order \(p^{a-1}(p-1)\). If \(p\equiv3\bmod4\),
+the local two-part contains only \(\pm1\). If \(p\equiv5\bmod8\)
+there are at most four elements in that part and any
+three of them include an antipodal pair. Positive weights
+projecting to antipodes have sum exactly \(p^a\), excluded
+by the stated condition. Finally, retain a divisor \(d_0>n^2\)
+formed of prime-power factors with primes not \(1\bmod8\).
+For any two weights in the same odd-projection fibre their
+squares are equal or opposite in each retained factor. If
+equal in one factor, its prime power divides \(w+w'\)
+(it cannot divide their difference); thus the sum is that
+odd prime power. If always opposite, \(d_0\) divides the
+positive \(w^2+(w')^2<2d_0\), which then equals \(d_0\).
+In both cases the weights have opposite parity. Three
+weights cannot be pairwise of opposite parity.
+
+\paragraph{Independent verification.}
+The original non-effective Lean chain has a stated external
+matching hypothesis, with no global axiom for it. The archived
+\texttt{COMPLETE\_N8\_VERIFICATION.md} records a 628/628 clean rebuild
+and the standard three axioms. The checks in
+\texttt{N9\_LEAN\_VERIFICATION.md} are component checks, not that
+arbitrary-group theorem at nine. Likewise the 62 successful modules
+in \texttt{LEAN\_DENSE\_VERIFICATION.md} support specified local
+results only. For the finite positive certificates use the archived
+\texttt{replay\_cpp.sh}, \texttt{REPLAY\_CPP.txt}, and the independent
+\texttt{audit\_all\_v2.py}; retain the carrier-enumeration and
+witness-validation logs separately. A timeout is not a verified case.
+
+
+
+
+
+
+
+
+
+
+
+\paragraph{Formalization and disclosure.}
+Several standalone theorems have separate Lean~4.33.1 machine-check records using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}):
+\begin{itemize}
+\item the arbitrary-group \(n=8\) theorem, formalized as {\small\texttt{distinct\_powers\_eight\_arbitrary}} in namespace {\small\texttt{SunDistinctPowers}} (\(628/628\) cold-rebuilt modules, \(1518.8\)\,s);
+\item the all-prime interval two-hole theorems {\small\texttt{twoHole\_all\_primes}} and {\small\texttt{twoHole\_allowed\_ratio}} in namespace {\small\texttt{DensePrime}} (\(90/90\) cold-rebuilt modules, \(95.6\)\,s; \(273\) checked axiom reports; covering \(p\ge7\) and admissible consecutive rows of size \(p-3\), not every arbitrary two-hole row set);
+\item the unconditional linear modulus envelope {\small\texttt{LinearEnvelope.rainbow}} in namespace {\small\texttt{DensePrime}} for \(k\ge 16{,}000\) and \(d>64k\) (\(27/27\) cold-rebuilt modules, \(27.6\)\,s; \(58\) checked axiom reports), alongside the signed-lift and \(k\ge 4096\) quadratic-envelope modules.
+\end{itemize}
+These formalizations do not certify the three-hole proof, the full Fourier argument, or the \(2^{358}\) main theorem. AI assistance was used to explore proof routes, implement exact replays, and prepare the manuscript and Lean code. The stated verification boundaries distinguish kernel checking, exact finite computation, and written mathematical arguments.
+

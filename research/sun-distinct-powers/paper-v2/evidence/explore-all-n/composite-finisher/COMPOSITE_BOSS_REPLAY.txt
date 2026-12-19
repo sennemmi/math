@@ -1,0 +1,12 @@
+positive checked (k,m)=3918, weakest (slack,k,m)=(1, 223, 209)
+signed k=223, m=209: B_cap=14399, slack/repair=(1, (147, 97, 119, 50, 41, 15))
+signed k=224, m=210: B_cap=14502, slack/repair=(3, (149, 97, 118, 49, 42, 16))
+signed k=226, m=212: B_cap=14760, slack/repair=(3, (149, 99, 122, 51, 41, 14))
+signed k=250, m=235: B_cap=17662, slack/repair=(29, (183, 106, 133, 40, 47, 15))
+signed k=300, m=284: B_cap=24529, slack/repair=(73, (241, 126, 174, 31, 51, 10))
+signed k=400, m=381: B_cap=41034, slack/repair=(140, (348, 160, 245, 21, 64, 8))
+signed k=449, m=429: B_cap=50519, slack/repair=(171, (398, 178, 287, 19, 67, 7))
+signed checked (k,m)=3918, weakest (slack,k,m)=(1, 223, 209)
+signed analytic tail k >= 450: all seven inequalities exact
+q=167, B=222, H=5995, composite schedule N=42901
+independent concrete schedule replay: 4 cases, 1189 actual classes

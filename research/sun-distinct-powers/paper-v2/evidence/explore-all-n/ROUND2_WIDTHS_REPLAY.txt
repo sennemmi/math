@@ -1,0 +1,83 @@
+path rebate maximum 12 66 (9, 6, 6, 6, 3)
+path rebate maximum 13 71 (10, 6, 7, 7, 4)
+collision lower 11 2728/23 hard-ring E maximum 44
+collision lower 12 1836/13 hard-ring E maximum 39
+collision lower 13 4810/29 hard-ring E maximum 48
+bad-loop product candidate census 11 3 173 complete pure count 6 max 961 mixed count 53 max 1313 after removing factors 17,19,23,29,31 13
+11 all mixed candidates [221, 247, 299, 323, 377, 391, 403, 437, 481, 493, 527, 533, 551, 559, 589, 611, 629, 667, 689, 697, 703, 713, 731, 767, 779, 793, 799, 817, 851, 871, 893, 899, 901, 923, 943, 949, 989, 1007, 1037, 1073, 1079, 1081, 1121, 1139, 1147, 1189, 1207, 1219, 1241, 1247, 1261, 1271, 1313] pure [169, 289, 361, 529, 841, 961]
+bad-loop product candidate census 12 5 1120 complete pure count 39 max 160801 mixed count 5429 max 248777 after removing factors 17,19,23,29,31 3142
+final mixed candidates after large-prime lifting 12 273
+bad-loop product candidate census 13 5 1890 complete pure count 63 max 160801 mixed count 13893 max 371279 after removing factors 17,19,23,29,31 8413
+final mixed candidates after large-prime lifting 13 1708
+11 prime exceptions [13] independent distinct F13 boards PASS
+factorization-free ALL prime powers 12 M 253299889036695556896034185659084357664099976973 prime escapes 3.. 127 product 2007238469666518094547220599513022568322942623865
+factorization-free ALL prime powers 13 M 245160779336745526793866787753872437566341342983416010460359167 prime escapes 3.. 163 product 2883076109987975829511815017668067153282692007803033159928034405
+projection layers {1: 0, 2: 6, 3: 15, 4: 28, 5: 43, 6: 62, 7: 79, 8: 100, 9: 121, 10: 145} max for residual 136 160 explicit high-score bad ring 1517 158 243/1760 still matches
+layout 11 (3, 2, 2, 2, 2) ((1, 2, 3), (4, 5), (6, 8), (7, 9), (10, 11))
+layout 11 (5, 2, 2, 2) ((1, 2, 3, 4, 5), (6, 8), (7, 9), (10, 11))
+layout 11 (4, 3, 2, 2) ((1, 2, 3, 4), (5, 6, 7), (8, 10), (9, 11))
+layout 11 (7, 2, 2) ((1, 2, 3, 4, 5, 7, 9), (6, 8), (10, 11))
+layout 11 (3, 3, 3, 2) ((1, 2, 3), (4, 5, 6), (7, 8, 9), (10, 11))
+layout 11 (6, 3, 2) ((1, 2, 3, 4, 5, 7), (6, 8, 9), (10, 11))
+layout 11 (5, 4, 2) ((1, 2, 3, 4, 5), (6, 7, 8, 10), (9, 11))
+layout 11 (9, 2) ((1, 2, 5, 6, 7, 8, 9, 10, 11), (3, 4))
+layout 11 (5, 3, 3) ((1, 2, 3, 4, 5), (6, 7, 8), (9, 10, 11))
+layout 11 (4, 4, 3) ((1, 2, 3, 4), (5, 6, 7, 8), (9, 10, 11))
+layout 11 (8, 3) ((1, 2, 3, 4, 5, 7, 9, 11), (6, 8, 10))
+layout 11 (7, 4) ((1, 2, 3, 4, 5, 7, 9), (6, 8, 10, 11))
+layout 11 (6, 5) ((1, 2, 3, 4, 5, 7), (6, 8, 9, 10, 11))
+layout 12 (2, 2, 2, 2, 2, 2) ((1, 2), (3, 4), (5, 6), (7, 8), (9, 11), (10, 12))
+layout 12 (4, 2, 2, 2, 2) ((1, 2, 3, 4), (5, 6), (7, 8), (9, 11), (10, 12))
+layout 12 (3, 3, 2, 2, 2) ((1, 2, 3), (4, 5, 6), (7, 8), (9, 11), (10, 12))
+layout 12 (6, 2, 2, 2) ((1, 2, 3, 4, 5, 7), (6, 8), (9, 11), (10, 12))
+layout 12 (5, 3, 2, 2) ((1, 2, 3, 4, 5), (6, 7, 8), (9, 11), (10, 12))
+layout 12 (4, 4, 2, 2) ((1, 2, 3, 4), (5, 6, 7, 8), (9, 11), (10, 12))
+layout 12 (8, 2, 2) ((1, 2, 3, 4, 5, 7, 9, 11), (6, 8), (10, 12))
+layout 12 (4, 3, 3, 2) ((1, 2, 3, 4), (5, 6, 7), (8, 9, 11), (10, 12))
+layout 12 (7, 3, 2) ((1, 2, 3, 4, 5, 7, 9), (6, 8, 11), (10, 12))
+layout 12 (6, 4, 2) ((1, 2, 3, 4, 5, 7), (6, 8, 9, 11), (10, 12))
+layout 12 (5, 5, 2) ((1, 2, 3, 4, 5), (6, 7, 8, 9, 11), (10, 12))
+layout 12 (10, 2) ((1, 2, 3, 5, 7, 8, 9, 10, 11, 12), (4, 6))
+layout 12 (3, 3, 3, 3) ((1, 2, 3), (4, 5, 6), (7, 8, 9), (10, 11, 12))
+layout 12 (6, 3, 3) ((1, 2, 3, 4, 5, 7), (6, 8, 9), (10, 11, 12))
+layout 12 (5, 4, 3) ((1, 2, 3, 4, 5), (6, 7, 8, 10), (9, 11, 12))
+layout 12 (9, 3) ((1, 2, 3, 5, 7, 8, 9, 10, 11), (4, 6, 12))
+layout 12 (4, 4, 4) ((1, 2, 3, 4), (5, 6, 7, 8), (9, 10, 11, 12))
+layout 12 (8, 4) ((1, 2, 3, 4, 5, 7, 9, 11), (6, 8, 10, 12))
+layout 12 (7, 5) ((1, 2, 3, 4, 5, 7, 9), (6, 8, 10, 11, 12))
+layout 12 (6, 6) ((1, 2, 3, 4, 5, 7), (6, 8, 9, 10, 11, 12))
+layout 13 (3, 2, 2, 2, 2, 2) ((1, 2, 3), (4, 5), (6, 7), (8, 10), (9, 11), (12, 13))
+layout 13 (5, 2, 2, 2, 2) ((1, 2, 3, 4, 5), (6, 7), (8, 10), (9, 11), (12, 13))
+layout 13 (4, 3, 2, 2, 2) ((1, 2, 3, 4), (5, 6, 7), (8, 10), (9, 11), (12, 13))
+layout 13 (7, 2, 2, 2) ((1, 2, 3, 4, 5, 7, 9), (6, 8), (10, 11), (12, 13))
+layout 13 (3, 3, 3, 2, 2) ((1, 2, 3), (4, 5, 6), (7, 8, 9), (10, 11), (12, 13))
+layout 13 (6, 3, 2, 2) ((1, 2, 3, 4, 5, 7), (6, 8, 9), (10, 11), (12, 13))
+layout 13 (5, 4, 2, 2) ((1, 2, 3, 4, 5), (6, 7, 8, 10), (9, 11), (12, 13))
+layout 13 (9, 2, 2) ((1, 2, 3, 4, 5, 7, 9, 11, 13), (6, 8), (10, 12))
+layout 13 (5, 3, 3, 2) ((1, 2, 3, 4, 5), (6, 7, 8), (9, 10, 11), (12, 13))
+layout 13 (4, 4, 3, 2) ((1, 2, 3, 4), (5, 6, 7, 8), (9, 10, 11), (12, 13))
+layout 13 (8, 3, 2) ((1, 2, 3, 4, 5, 7, 9, 11), (6, 8, 10), (12, 13))
+layout 13 (7, 4, 2) ((1, 2, 3, 4, 5, 7, 9), (6, 8, 10, 11), (12, 13))
+layout 13 (6, 5, 2) ((1, 2, 3, 4, 5, 7), (6, 8, 9, 10, 11), (12, 13))
+layout 13 (11, 2) ((1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13), (4, 6))
+layout 13 (4, 3, 3, 3) ((1, 2, 3, 4), (5, 6, 7), (8, 9, 10), (11, 12, 13))
+layout 13 (7, 3, 3) ((1, 2, 3, 4, 5, 7, 9), (6, 8, 10), (11, 12, 13))
+layout 13 (6, 4, 3) ((1, 2, 3, 4, 5, 7), (6, 8, 9, 11), (10, 12, 13))
+layout 13 (5, 5, 3) ((1, 2, 3, 4, 5), (6, 7, 8, 9, 10), (11, 12, 13))
+layout 13 (10, 3) ((1, 2, 3, 5, 7, 8, 9, 10, 11, 12), (4, 6, 13))
+layout 13 (5, 4, 4) ((1, 2, 3, 4, 5), (6, 7, 8, 10), (9, 11, 12, 13))
+layout 13 (9, 4) ((1, 2, 3, 4, 5, 7, 9, 11, 13), (6, 8, 10, 12))
+layout 13 (8, 5) ((1, 2, 3, 4, 5, 7, 9, 11), (6, 8, 10, 12, 13))
+layout 13 (7, 6) ((1, 2, 3, 4, 5, 7, 9), (6, 8, 10, 11, 12, 13))
+p=13 k=11 canonical multiset orbits 58786; DFS nodes 107086127; pruned prefixes 35266 PASS
+p=17 k=11 canonical multiset orbits 482885; DFS nodes 16527787; pruned prefixes 230260 PASS
+p=19 k=11 canonical multiset orbits 1193010; DFS nodes 28059599; pruned prefixes 518744 PASS
+p=23 k=11 canonical multiset orbits 5864750; DFS nodes 116940973; pruned prefixes 2176978 PASS
+p=29 k=11 canonical multiset orbits 42975796; DFS nodes 612194461; pruned prefixes 13121475 PASS
+p=31 k=11 canonical multiset orbits 77060048; DFS nodes 1108722247; pruned prefixes 22217893 PASS
+p=17 k=12 canonical multiset orbits 1086601; DFS nodes 67657284; pruned prefixes 509231 PASS
+p=19 k=12 canonical multiset orbits 2883289; DFS nodes 95681113; pruned prefixes 1236896 PASS
+p=23 k=12 canonical multiset orbits 16128424; DFS nodes 366360173; pruned prefixes 5966239 PASS
+p=29 k=12 canonical multiset orbits 139672312; DFS nodes 2264314203; pruned prefixes 43163453 PASS
+p=31 k=12 canonical multiset orbits 263289838; DFS nodes 4304702491; pruned prefixes 77192417 PASS
+ROUND 2 WIDTH CERTIFICATES PASSED

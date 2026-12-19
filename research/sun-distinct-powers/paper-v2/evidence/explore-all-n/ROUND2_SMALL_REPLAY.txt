@@ -1,0 +1,4 @@
+direction profiles 811 max column rate 0.035257893149749836 (2, 1) 1900 exact constants PASS
+1000 weighted top-slope / square-root certificate fails even after dropping self factor: 0.04696296296296296
+small block and allocator rational/integer constants PASS
+small-block integer area checks 57101 fixed-variable mirror equations 1080 PASS

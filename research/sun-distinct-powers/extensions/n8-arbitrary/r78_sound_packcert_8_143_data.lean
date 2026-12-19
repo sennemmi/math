@@ -1,0 +1,16 @@
+import r78_sound_sparsecert_8_143_base
+import r78_sound_pack
+namespace SunDistinctPowers.EightLocal.R78
+set_option maxRecDepth 24000
+set_option maxHeartbeats 5000000
+def s8_143Packed : R78PackedTable := ⟨739686719608072776467293218420024964912350749702799630312965334861335990425226021887219890836451908678582479262114090574801163401353841730919994962983381481203817665519112861989502914058947245591498070129792440870731706593043932284808196956677017756302444761219955831933010287363042513340462992101182973512487356335810106082596771488257667171970968774569065401536341917621038409477784064,7351859264357767415744811518588663136837064454769284023996992575878767662752⟩
+theorem s8_143Packed0 : r78_packTabCheck s8_143Tab s8_143Packed 0 80 = true := by decide +kernel
+theorem s8_143Packed80 : r78_packTabCheck s8_143Tab s8_143Packed 80 63 = true := by decide +kernel
+theorem s8_143PackedSpec (x : Nat) (hx : x < s8_143Tab.d) :
+    r78_unpack s8_143Packed.inv 9 x = at0 s8_143Tab.iv x ∧
+    r78_unpack s8_143Packed.sc 2 x = min 2 (at0 s8_143Tab.sc x) := by
+  change x < 143 at hx
+  by_cases hb0 : x < 80
+  · exact r78_packTabCheck_spec s8_143Tab s8_143Packed s8_143Packed0 ⟨by omega,by omega⟩
+  exact r78_packTabCheck_spec s8_143Tab s8_143Packed s8_143Packed80 ⟨by omega,by omega⟩
+end SunDistinctPowers.EightLocal.R78

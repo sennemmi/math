@@ -1,0 +1,28 @@
+index=11:   35 exact quotient orbit witnesses;   325 transpose-normalized mixed pairs
+index=13:   55 exact quotient orbit witnesses;   595 transpose-normalized mixed pairs
+index=17:  104 exact quotient orbit witnesses;  1596 transpose-normalized mixed pairs
+index=19:  141 exact quotient orbit witnesses;  2415 transpose-normalized mixed pairs
+index=23:  230 exact quotient orbit witnesses;  4950 transpose-normalized mixed pairs
+index=29:  433 exact quotient orbit witnesses; 11935 transpose-normalized mixed pairs
+index=31:  524 exact quotient orbit witnesses; 15400 transpose-normalized mixed pairs
+index= 5 (C4-safe):    7 exact quotient orbit witnesses;    21 transpose-normalized mixed pairs
+index= 7 (C4-safe):   14 exact quotient orbit witnesses;    66 transpose-normalized mixed pairs
+index=11 (C4-safe):   35 exact quotient orbit witnesses;   325 transpose-normalized mixed pairs
+index=13 (C4-safe):   55 exact quotient orbit witnesses;   595 transpose-normalized mixed pairs
+index=17 (C4-safe):  104 exact quotient orbit witnesses;  1596 transpose-normalized mixed pairs
+index=19 (C4-safe):  141 exact quotient orbit witnesses;  2415 transpose-normalized mixed pairs
+index=23 (C4-safe):  230 exact quotient orbit witnesses;  4950 transpose-normalized mixed pairs
+index=29 (C4-safe):  433 exact quotient orbit witnesses; 11935 transpose-normalized mixed pairs
+index=31 (C4-safe):  524 exact quotient orbit witnesses; 15400 transpose-normalized mixed pairs
+base C 4, 2 holes:   2 orbit witnesses, 1 impossible
+base C 4, 3 holes:   1 orbit witnesses, 0 impossible
+base C 6, 2 holes:   6 orbit witnesses, 0 impossible
+base C 6, 3 holes:   7 orbit witnesses, 0 impossible
+base C 8, 2 holes:   7 orbit witnesses, 0 impossible
+base C 8, 3 holes:  13 orbit witnesses, 0 impossible
+base C12, 2 holes:  16 orbit witnesses, 0 impossible
+base C12, 3 holes:  67 orbit witnesses, 0 impossible
+base C16, 2 holes:  14 orbit witnesses, 0 impossible
+base C16, 3 holes: 104 orbit witnesses, 0 impossible
+actual independently validated group matchings: 4566
+actual independently validated group matchings: 1543

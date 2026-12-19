@@ -1,0 +1,17 @@
+[1] 2^431: a>=0.00868258369; residual<0.0432235984; thinning coefficient<26.2428989
+[1] 2^397: a>=0.00947954995; residual<0.00238292223; thinning coefficient<6.15549645
+[1] 2^371: a>=0.0100583905; residual<0.000416050142; thinning coefficient<6.36747715
+[1] 2^363: a>=0.010262542; residual<0.000423941111; thinning coefficient<3.76786614
+[1] 2^358: a>=0.0103905065; residual<0.000430484893; thinning coefficient<3.23351423
+[2] intermediate rank derivatives; exact frontier 4 endpoints; four-block 5 endpoints; stable 2^6000000; 45263 finite partition diagrams
+[3b] C6 gap pair (1, 1) rows=(2, 3, 4, 5) columns=(2, 4, 5, 3)
+[3b] C6 gap pair (1, 2) rows=(2, 3, 4, 5) columns=(1, 3, 4, 5)
+[3b] C6 gap pair (1, 3) rows=(2, 3, 4, 5) columns=(1, 2, 4, 5)
+[3b] C6 gap pair (2, 2) rows=(1, 3, 4, 5) columns=(3, 4, 5, 1)
+[3b] C6 gap pair (2, 3) rows=(1, 3, 4, 5) columns=(1, 4, 2, 5)
+[3b] C6 gap pair (3, 3) rows=(1, 2, 4, 5) columns=(1, 4, 5, 2)
+[3] 25 exact harmonic counts, 1536 parity cases, 16 independent truncated permanents, 6 C6 endpoint types
+[4] geometric stress checks 36536; 3 linear endpoints; 811 square-width direction cases; schedule margin 1.1992204982<1.2; finite path counts {4: 23, 5: 3213, 6: 61039}
+[5] 1190 exact Bareiss norms, 89 local small residue families, 7120 Boolean sets, 2780 integral Newton quotients, 1876 local character minors, 50 quotient witnesses
+[6b] n=12/13 prime-power escape lists (arithmetic only): [30, 37]
+[6] 45 layouts, 89 distinct blocks, 711 prime-permanent tests, n=11 independent orbit census [58786, 482885, 1193010, 5864750, 42975796, 77060048]; see C++ follow-up replay

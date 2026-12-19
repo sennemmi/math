@@ -1,0 +1,218 @@
+\section{Thin boards: degree tracking and repairs}
+A multiplication board is represented by a three-partite hypergraph whose vertices are rows, columns, and colors. A cell gives an edge. The hypergraph is linear: any two vertices determine at most one edge. In the regularisation used for the thin regime, take three copies indexed by \(i\in\mathbb Z/3\mathbb Z\), with \(2D+1\) auxiliary labels per copy. A vertex in original part \(j\) is assigned to part \(j+i\). An old edge stays within one copy and artificial edges use the three copies of one original vertex. The auxiliary labels of an artificial edge form a progression in the odd cyclic group of order \(2D+1\). Two labels determine the third (including the middle label since \(2\) is invertible), establishing linearity. No artificial edges use protected vertices already at full degree.
+
+\subsection{One step of equalisation}
+In a good round the degree scale is \(h=d_i\), every degree lies in \([(1-e_i)h,(1+e_i)h]\), and \(\tau=k^{-1/2}\). Mark each edge independently with probability \(\rho=1-\exp[-\tau/((1+e_i)h)]\). Delete \emph{all} endpoints of marked edges, but retain only isolated marks for the matching. Independently assign a coin of success probability \(e^{-\tau}/(1-\rho)^{\deg(u)}\) to each vertex \(u\), deleting the vertices whose coins fail. This is a valid probability by the upper degree bound. It makes the probability that any vertex survives exactly \(e^{-\tau}\).
+
+Force a protected vertex \(v\) to survive by fixing the marks on its incident edges and its own coin. The other trials remain independent. For an edge \(\{v,u,w\}\), linearity implies that the remaining sets of marks at \(u,w\) are disjoint and lose exactly one trial each. Therefore the conditional survival probability of this edge is \(e^{-2\tau}/(1-\rho)^2\). Take \(d_{i+1}=h e^{-2\tau}/(1-\rho)^2\), the actual conditional scale, not an approximation.
+
+To control concentration, write \(\ell(f)\) for the number of link neighbours of \(v\) affected by flipping an external mark \(f\). Three-partiteness gives \(\ell(f)\le2\), and linearity and the degree bound give
+\[
+ \sum_f\ell(f)^2\le2\sum_f\ell(f)\le4(1+e_i)^2h^2.
+\]
+A coin at one of these neighbours affects at most one surviving edge and fails with probability at most \(2e_i\tau\). Revealing the Bernoulli variables in order, the difference of the two conditional means at each reveal is bounded by its flip bound. Summing Bernoulli variances times squared flip bounds gives the proxy
+\[
+ [4(1+e_i)^2+4e_i(1+e_i)]\tau h.
+\]
+Inside the exponential-moment estimate the bound \(e^x\le1+x+x^2\) applies at the bounded step sizes. Dividing by \(d_{i+1}^2\ge (1-2\tau)^2 h^2\), with \(e_i\le.07\) and \(\tau\le10^{-6}\), gives proxy \(4.88\tau/h\) and step size at most \(4/h\). For \(s_i=e^{-i\tau}\), use
+\[
+ \sum_{j<i}\tau/s_j^2\le (s_i^{-2}-1)/2 .
+\]
+This gives the cumulative proxy \(2.44/(Ds_i^2)\) and quadratic-tail
+denominator \(9.76\).
+
+\subsection{Omissions and the repair budget}
+Put \(L_q=\log q\), \(s_*=78\sqrt{L_q/D}\), and \(e_i=5.44\sqrt{L_q/(Ds_i^2)}\). Stop at the last round with \(s_i\ge s_*\), so \(s_*\le s_T<e^\tau s_*\). The forced-survival degree ratio \(Y_i=\deg_i(v)/d_i\), stopped at its first bad value, is a martingale of mean one. On a good prefix the change from forced to ordinary probability is exactly \(s_i\), since each conditional survival probability was set to \(e^{-\tau}\). This change of measure does not condition on future rounds. On a prefix already stopped, the frozen value is at most \((1+e_i)e^{2\tau}\), as deletions cannot increase degree. Consequently, writing \(G_i\) for a good prefix and \(\mathbb E_*\) for forced-survival expectation,
+\[
+ s_i\tau\mathbb E_*[1_{G_i}(1-Y_i/(1+e_i))]
+ \le s_i\tau(e_i+3\tau).
+\]
+For a protected vertex the probability of a non-isolated hit is at most
+\[\deg(v)\,(3\max\deg)\,\rho^2\le3\tau^2.\]
+ The clone count is less than \(19k^2\) specifically for the thin multiplication board with \(q/k<256/255\); it is not a bound for a general board with \(k^2\) colors. With the union bound and the above survivals the coefficient in the protected omission budget is bounded by
+\[
+ 1.043(79/L_q+5.44/2)+16/L_q<3.234\qquad (L_q\ge248.13).
+\]
+The comparison with the repair supply is \((255/256)47900/14715>3.234\).
+
+The two-handle reserve starts from a one-hole M\"obius matching. On the \(q-2t\) retained edges, the row-to-column map and the color map are injective. A specified compatibility \(Af(u)=uB\) excludes at most two indices because it is a nonzero quadratic; excluding tests against an edge's current color costs at most two more. If old-edge sampling has probability \(\eta\), raw new-color sampling probability \(\beta\), and old owners are removed with probability \(\alpha\), the two-test expectation is at least \((q-2t-4)\eta\beta^2(1-\alpha)^2\). One must include the owner's survival in this probability: the trimmed color sets are not independent. For fixed intermediate color the second index is a partial injective function of the first, and the upper envelope for its expectation is \(k\eta^2\beta^2\). Each test uses at most five raw variables, each reused at most three times in a fixed sum; greedy coloring hence gives 32 independent groups. The audited two-sided tail uses \(16q^3\exp[-t^2/(2^{40}q)]<.01\), not the old one-tail logarithmic budget. The two repairs may share only their two old-edge resources and their three new-color resources. The integer cut and the repair selection are justified below.
+
+\subsection{The selection step once repair counts are supplied}
+For each omitted anchor choose a handle uniformly from its admissible repairs, independently across anchors. A handle has five resources: two old edges and three new colors. Because the old edges belong to one rainbow matching, disjoint old-edge resources also protect their rows and columns. The anchors are separate from those old edges. The three color roles use disjoint pools, all avoiding old colors, so inter-handle conflict is detected by shared resources. Suppose the resource-load estimates bound the chance of conflict of any prescribed anchor pair by \(P\). The bad event for that pair is independent of events on pairs disjoint from it; for \(\nu\) anchors there are at most \(2\nu\) neighbours. Set \(x=2.7P\). If \(x<1/256\) and \(2\nu x/(1-x)<\log 2.7\), then \((1-x)^{2\nu}\ge\exp[-2\nu x/(1-x)]>1/2.7\), so \(x(1-x)^{2\nu}>P\). The symmetric local lemma gives simultaneous choices. This last step requires the actual per-resource load estimates and the promised lower bound on the number of available handles; it cannot establish those estimates.
+
+For the integer thinning factor, the relevant integral-flow test can be written without fractional reservoir degrees. Given a bipartite graph with two sides of size \(k\), connect the source to each first-side vertex and each second-side vertex to the sink by capacity-\(D\) arcs, and place a unit arc along each middle edge. A cut determined by first-side source set \(U\) and second-side sink set \(V\) has capacity \(D(2k-|U|-|V|)+e(U,V)\). Thus the exact condition for a spanning \(D\)-factor is
+\[
+ e(U,V)\ge D(|U|+|V|-k)
+\]
+for every \(U,V\), and integrality gives an actual selection of edges. This test alone does not substitute for verifying the cut inequalities for the thinned board.
+
+\subsection{Numerical comparison for the protected board}
+In a fixed row the missing column owners cost at most \(t\), the missing
+color owners at most \(2t\), and coincident owners at most one: the latter
+would have to own a cell in the fixed row. For a fixed color, each of the
+two line owners is absent at most \(t\) times, and coincident owners
+can occur only when their old color equals the fixed color, hence at
+most once. Their probabilities must be accounted for by role, not as
+an independent mean. The audited bounds on concentration loss and
+heavy-color deletion are each \(t/1000\). The resulting actual degree
+allowance is \(D\ge d_*-.1251t>.92k\), and the surviving color degree is
+at most \((1-\alpha)^2(k-t/2)+.0811t\). Deleting an additional collection
+of colors loses at most one edge per such color in a given line.
+
+For the two-handle local-lemma step the target lower bound per anchor
+is \(.9075^2\eta^2\beta^3 k^2\). The required upper bound on the sum
+of the five conditional resource loads of another anchor is
+\[
+ (4+\eta)1.01/(.9075^2\eta\beta k)<4.94/(\eta\beta k).
+\]
+Thus the relevant probability estimate depends inversely on
+\(\eta\beta k\), rather than on the raw size of the board. The first
+endpoint uses the thin-branch overlap inequality
+\(\delta u-\tfrac32\log u>\log47900\) at \(u=\log q\ge248.13\);
+the derivative \(\delta-3/(2u)>0\) propagates the comparison from
+the endpoint. The individual load counts and the actual integral cut verification follow.
+\subsection{Verification of the integral-factor cuts}
+Take integer line-degree bounds \(\delta_*,\Delta_*\) in the
+remaining balanced board, of side size \(N_*\). Put
+\(D=2\delta_*-\Delta_*\); the bound above yields
+\(D>.92k\ge2N_*/3\). In the cut condition interchange the two
+sides if needed so \(u=|U|\le |V|=N_*-a\).
+Only \(u>a\) matters. If \(u\le D\), each vertex of \(U\)
+has at least \(\delta_*-a\) neighbours inside \(V\), and
+\[
+ u(\delta_*-a)-D(u-a)=u(\delta_*-D)+a(D-u)\ge0.
+\]
+If \(u>D\), the exterior of \(V\) removes at most
+\(\Delta_*a\) incident edges, and \(a\le N_*-u<u/2\).
+Consequently
+\[
+ \delta_*u-\Delta_*a-D(u-a)
+       =(\Delta_*-\delta_*)(u-2a)\ge0 .
+\]
+All cuts are paid with actual integer bounds. The colour
+degree ceiling is also at most \(D\): the needed comparisons
+reduce to
+\[
+ (24/25)^2(1/2-30/109)>.1251+.0811,\qquad
+ (24/25)^2(1-30/(109\cdot256))-.1251/255>.92 .
+\]
+Thus the selected factor has full degree on rows and columns,
+and the subsequent clone completion adds edges only at colours
+with a degree deficit, never at a protected row. This proves
+the cut claim separately from the random handle selection.
+\subsection{Handle counts and the single-edge reserve}
+For uncovered anchors \(a,b\), a thin-board handle uses old
+edges \((u,v)\in M_1,(s,y)\in M_2\); require
+\(av\in B_1,uy\in B_2,sb\in B_3\). Replacing the two edges
+by \((a,v),(u,y),(s,b)\) augments by one. The three pools are
+disjoint. For each \(a\), the one-test quota is at least
+\(.9075\eta\beta k\); for every \(u,b\) the second-edge
+two-test quota is between \(.9075\eta\beta^2k\) and
+\(1.01\eta\beta^2k\), and the first-edge test for fixed \(a,y\)
+has the same bounds. Multiplying the two lower quotas proves
+the stated handle count. A fixed first edge has at most
+\(1.01\eta\beta^2k\) continuations, and its first colour \(av\)
+fixes that edge uniquely. A fixed last edge or last colour
+gives the same bound in reverse. A fixed middle colour \(uy\)
+determines \(y\) from \(u\) and conversely. The joint-test
+upper envelope in that case is \(1.01\eta^2\beta^2k\).
+These are the four unit contributions and one \(\eta\)
+contribution in the conflict bound. Two selected indices
+or end-colours that coincide contribute zero (distinct
+labels were required).
+
+For the tightened concentration, for a count \(S\), partition
+its dependence graph into 32 independent classes. H\"older's
+inequality gives
+\(\mathbb E e^{\lambda S}\le
+ \exp((e^{32\lambda}-1)\mathbb E S/32)\), for either sign.
+For each one- or two-test count, relative to its target
+scale \(E\), the mean is between \(.9179 E\) and \(E\);
+use \((254/255-4/k)(24/25)^2>.9179\) for the lower bound.
+For the joint upper test only the upper endpoint matters.
+With \(32|\lambda|=.005\) and \(e^x\le1+x+x^2\), the
+exponents for the two tails are at least
+\[
+ \frac{.005(.9179-.9075)-.005^2}{32}E,\
+ \frac{.005(1.01-1)-.005^2}{32}E.
+\]
+Both exceed \(2^{-21}E\). The smallest target is
+\(\eta^2\beta^2k\), and the parameter comparison gives the
+stated overall union bound. This accounts for the trim
+before the degree calculation; it does not assume the trimmed
+pool indicators themselves are independent.
+
+For comparison, a general proper array uses a one-edge switch.
+Let \(g=k^{-1/1000}\) in the bulk reserve construction and
+sample colours independently with probability \(\beta=g^2\).
+With positive probability every line has at most \(2\beta k\)
+reserved entries, and each anchor pair has at least
+\(\beta^2 k^2/2\) eligible cells whose two crossed colours are
+different and reserved, and own colour unreserved.
+Indeed, endpoint and equal-colour exclusions cost at most
+\(3k\) cells. The expectation is at least
+\((k^2-3k)\beta^2(1-\beta)\ge 3\beta^2 k^2/4\).
+A colour flip affects at most \(3k\) tests, and the sum of
+the flip bounds is at most \(3k^2\); so the variance proxy
+is at most \(9k^3\). The two-sided bounded-flip estimate gives
+failure below \(2e^{-\beta^4k/600}\) per anchor, and the line
+test is binomial. At the bulk range their union bound is
+less than one.
+
+Draw \(h=\lfloor g^5 k\rfloor\) independent uniform cells with
+replacement. The binomial lower tail gives at least
+\(\beta^2h/4\) eligible draws for each anchor except with
+total probability \(\le k^2e^{-\beta^2h/16}\).
+Remove all colliding draws, counting any shared row, column
+or colour. The expected number removed is at most
+\(3h^2/k\), so the chance of losing more than
+\(\beta^2h/8\) is at most \(24g\). Delete reserved own
+colours as well, without affecting any eligible draw.
+This leaves a rainbow reserve of size at most \(g^5k\) with
+at least \(g^9k/16\) options per anchor in that range.
+Once the main board has been matched up to \(\nu\) pairs,
+match omitted rows and columns arbitrarily and repair each
+in turn using a compatible reserve edge. An earlier repair
+can block at most five candidates of a fixed future anchor:
+reserve resources and previous added colours cost at most
+this many by line injectivity. Thus \(5\nu<g^9k/16\)
+is sufficient. This is the bulk single-edge construction.
+It is not the endpoint calibration for the full interval
+\(q/256\le t,\ \log k>243\), which uses different numerical
+parameters and must be checked separately.
+\subsection{The middle-board calibration at the first endpoint}
+For the middle interval use fixed \(g=1/256\), not \(k^{-1/1000}\).
+If \(p\le64k\), and \(q-k\ge qg\), a donor or unmodified
+interval has nontrivial character sums at most \(2\sqrt p\log q\).
+Colours with degree above \((1-g/2)k\) exceed their mean by
+at least \(gk/2\). Thus their number is at most
+\[
+ 16p(\log q)^2/(g^2k)\le1024(L_k+6)^2/g^2\le g^2k
+ \qquad (L_k=\log k\ge243).
+\]
+The last holds at 243, as is seen by taking logarithms; the
+derivative of \(L_k-2\log(L_k+6)\) is positive.
+In the single-edge sampling proof the exponents
+\(g^2k/3,g^8k/600,g^4\lfloor g^5k\rfloor/16\)
+are each \(>10L_k\) at 243 and thereafter, and \(24g<.1\).
+The same line losses give \(D\ge (1-g/2)k\), since
+\(g^5+10g^2<g/2\). Therefore the regular factor argument
+continues to apply.
+
+For the general-array equalisation use at most \(27k^3\)
+cloned vertices, \(s_*=301\sqrt{L_k/D}\), and
+\(e_i=6\sqrt{L_k/(Ds_i^2)}\le6/301<.02\).
+Here the two-branch error exponent is at least
+\((72/17)L_k\); the square branch uses the variance sum
+in the general-array version, and the linear branch has
+coefficient at least \(6\cdot301/8\), which is larger.
+The total bad-history probability is at most
+\(27L_k e^{-(72/17-4)L_k}/\sqrt k<1/\sqrt k\).
+With stopping bound \(s_T<302\sqrt{L_k/D}\), the protected
+defect is at most \(32\sqrt k L_k^{3/2}\), because
+\(1.02(302/L_k+6)+9/L_k<32\).
+Finally \(5\cdot32\sqrt k L_k^{3/2}<g^9k/16\),
+already at \(L_k=243\) and monotonically thereafter.
+The general-array variance constant in this substitution
+is distinct from the improved thin-board constant \(9.76\).
+

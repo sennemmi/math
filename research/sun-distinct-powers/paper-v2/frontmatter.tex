@@ -1,0 +1,31 @@
+\section{Introduction and statements}
+For a group \(G\) and a set \(A\subseteq G\) of size \(n\), a distinct-powers ordering is an enumeration \(a_1,\ldots,a_n\) such that \(a_i^i\) are pairwise distinct. Sun's conjecture~\cite{Sun} asks for such an ordering provided \(G\) has no elements of orders \(2,\ldots,n+1\). We use additive notation when discussing transversals in an abelian group. A rainbow matching of \(A,B\) is a bijection \(f:A\to B\) for which the values \(a+f(a)\) are distinct.
+
+\begin{theorem}[Effective distinct powers]\label{v2:main}
+Suppose \(G\) has no elements of orders \(2,\dots,n+1\). Every \(n\)-element subset admits a distinct-powers ordering if \(1\le n\le11\) or \(n\ge 2^{358}\). If every nonidentity element of the set has infinite order, the conclusion holds for every \(n\ge1\).
+\end{theorem}
+
+\begin{theorem}[Effective near-full transversals]\label{v2:near}
+Let \(G\) be a finite abelian group of order \(N\), and take \(A,B\) of common size \(N-t\). Assume \(1\le t\le N^{1/2+\delta}\) in either of the following ranges:
+\[
+(N\ge2^{358},\ \delta=0.0767659),
+\qquad (N\ge2^{6000000},\ \delta=6/59+1/500000).
+\]
+There is a rainbow matching if and only if there exists a \(t\)-element set \(Z\subseteq G\) with \(\sum Z=\sum G-\sum A-\sum B\). The condition is automatic except when \(G\) is elementary abelian of exponent two, \(t=2\), and the required sum is zero; in that case it fails.
+\end{theorem}
+
+\begin{theorem}[Twice-prime cyclic groups]\label{v2:twice}
+Let \(\ell\) be an odd prime. For \(A,B\subseteq C_{2\ell}\) with \(1\le |A|=|B|=k\), the only failures are \(k=2\ell\), or \(k=2\) when both sets are antipodal pairs. In particular, if \(p=2\ell+1\) is prime, every unit multiplication board with \(k\) distinct rows and \(k\) distinct columns has a rainbow matching for \(3\le k\le p-2\).
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+The asymptotic theorem of Müyesser and Pokrovskiy~\cite[Theorem 1.4]{MP} already gives the qualitative classification for sufficiently large \(N\) and \(N/2<k<N\). A coset of a proper subgroup has at most \(N/2\) elements, so it cannot support either side in that range; the whole-group coset at width \(N\) is outside it. The elementary two-group, two-hole obstruction remains. The contribution claimed here is an explicit and directly evaluable sufficient range, not priority for the qualitative classification. The Fourier framework has antecedents in work of Eberhard, Manners and Mrazović and in Eberhard's work on arbitrary finite abelian groups~\cite{EMM,Eberhard}. Ma~\cite{Ma} gives the earlier small-size results for finite groups (sizes four through six) and handles arbitrary sizes when no generator class has more than three elements, within that finite-group setting. We use a path-switching idea in the tradition of Woolbright~\cite{Woolbright}, with the actual switches proved for the multiplication boards at hand.
+
+\paragraph{Verification boundaries.}
+The effective large-set and near-full assertions are written arguments. The small-size assertion through eleven also uses exhaustive finite positive certificates. These are not interchangeable with a kernel-checked proof. The archived arbitrary-group \(n=8\) run rebuilt 628 modules with no failures; it does not certify \(n=9,10,11\). The original non-effective Lean theorem explicitly assumes the Müyesser--Pokrovskiy matching input. The effective argument does not use that input.
+
+\subsection{Reduction to generator classes}
+The group need not be abelian. If \(g\) has finite order \(d>1\), every prime divisor of \(d\) exceeds \(n+1\): otherwise a suitable power of \(g\) has a prohibited prime order. Consequently \(1\le i\le n\) is coprime to \(d\), and \(\langle g^i\rangle=\langle g\rangle\). Powers of elements from different finite cyclic generator classes cannot collide. After choosing a generator of a finite class, its elements become distinct units modulo \(d\); the problem within that class is a multiplication board using the exponents assigned to it. The identity can receive any one exponent.
+
+For infinite-order elements, join \(a,b\) whenever some nonzero integer powers agree. This is an equivalence relation: from \(a^r=b^s\) and \(b^u=c^v\) one obtains \(a^{ru}=c^{vs}\). In a class choose \(x\) of infinite order and define \(\lambda(a)=s/r\) from \(a^r=x^s\). Cross-powering shows that the quotient is independent of the choice. If \(a^i=b^j\), then \(i\lambda(a)=j\lambda(b)\), since the corresponding powers of \(x\) agree. Order the elements by nondecreasing \(|\lambda(a)|\) and assign any prescribed positive distinct indices in increasing order. The absolute values of the resulting products \(i|\lambda(a)|\) are strictly increasing, so no collision occurs. Infinite-order classes cannot collide with finite-order classes. This proves the all-infinite-order clause of Theorem~\ref{v2:main}, including the torsion-free case.
+

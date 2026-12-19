@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1.05in}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\title{Effective rainbow transversals for Sun's distinct-powers conjecture}
+\author{Derong Li\\[-0.1em]\small Hohai University\\[-0.15em]\small \href{https://orcid.org/0009-0003-6283-1264}{ORCID: 0009-0003-6283-1264}}
+\date{December 19, 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study effective rainbow matching criteria motivated by Sun's distinct-powers conjecture (Kourovka Notebook Problem~20.100). We prove the conjecture for all groups whenever \(1\le n\le 11\) or \(n\ge 2^{358}\) (and for all \(n\ge 1\) when every nonidentity element has infinite order) without invoking external Hall--Paige, regularity, or absorption black boxes. Alongside this we establish effective near-full transversal theorems for arbitrary finite abelian groups, a complete classification for cyclic groups \(C_{2\ell}\) of twice odd-prime order, an unconditional three-hole theorem for all primes \(p\ge 5\), and explicit linear and saturation criteria for composite moduli. This preprint distinguishes written mathematical proofs, exhaustive finite positive certificates, and machine-checked Lean~4 verification; it does not claim to resolve the conjecture at all intermediate set sizes.
+\end{abstract}
+\input{frontmatter}
+\section{Necessary obstructions and an alternating identity}
+If a rainbow matching uses \(N-t\) distinct colors, let \(Z\) consist of the unused colors. Summing the used colors gives \(\sum A+\sum B\), so necessarily \(\sum Z=\sum G-\sum A-\sum B\). In an elementary abelian two-group, distinct elements cannot sum to zero; hence the indicated two-hole exception is real. For a full board on \(C_{2\ell}\), one would have \(\sum G=2\sum G\), impossible because \(\sum G\) is the unique involution. On a two-by-two board, the two possible matchings both fail precisely when \(a_1-a_2=b_1-b_2=b_2-b_1\). For distinct entries these differences must equal the involution, yielding exactly the two antipodal pairs.
+
+Here is the alternating identity underlying the sufficient directions for cyclic boards. Let \(x_a,y_b\) denote complex roots of unity representing the two sets, each of size \(k\), and let \(J=(j_1,\dots,j_k)\) be a list of character exponents. Put \(X_{ai}=x_a^{j_i}\) and \(Y_{bi}=y_b^{j_i}\). Then
+\[
+\sum_{\sigma\in S_k}\operatorname{sgn}(\sigma)
+   \det\!\left[(x_a y_{\sigma(a)})^{j_i}\right]_{a,i}
+   =\operatorname{per}(X)\det(Y).
+\]
+Indeed, expand the determinant on the left with indexing permutation \(\tau\) and change the outer variable to \(\pi=\sigma\circ\tau^{-1}\). The signs of \(\tau\) cancel and the \(X\)-terms sum without signs. If the right-hand side is nonzero, at least one determinant on the left is nonzero. Its rows would agree if two proposed colors agreed, so this produces a rainbow matching. The identity is sufficient, not necessary; simultaneous vanishing of all such certificates does not prove nonexistence.
+\input{fourier}
+\section{Effective parameter record}
+For the first endpoint put \(L_0=248.13\) and \(\delta=0.0767659\). In the thin regime the stopping scale is \(78\sqrt{L_q/D}\) and the relative tolerance at survival fraction \(s_i\) is \(5.44\sqrt{L_q/(Ds_i^2)}<0.07\). The normalised conditional variance coefficient is bounded by
+\[
+\frac{4(1.07)^2+4(1.07)(0.07)}{(0.999998)^2}<4.88.
+\]
+It matters that the normalisation is by the actual next-step degree. In the intermediate Fourier range the loss is \(b_m=-\log(1-\eta_m)\), where \(\eta_m=4\log(k/m)/(9L)\); for the separate entropy bound the parameter remains \(\eta_m\), not \(b_m\).
+The present endpoint calculation is not a replacement for the equalisation, concentration, and Fourier estimates in the longer proof records.
+\input{thin}
+\input{finite}
+\input{assembly}
+\section{Proof status and companion materials}
+This preprint and its 5-page companion proof supplement (\texttt{supplement.pdf}, containing the mirror-pool permutation and endpoint coefficient derivations) together with the archived reproducibility package present the audited v2 results at their stated scope. The large-set effective threshold (\(n\ge 2^{358}\)), the effective near-full abelian bounds, the \(C_{2\ell}\) classification, and the all-prime three-hole theorem are written mathematical proofs accompanied by independent arithmetic and boundary replays; the small-width arbitrary-group closure through \(n=11\) uses exhaustive finite positive certificates; and the arbitrary-group \(n=8\) theorem (\(628/628\) modules), the all-prime interval two-hole theorem (\(90/90\) modules), and the \(d>64k\) linear modulus envelope (\(27/27\) modules) are independently kernel-checked in Lean~4.33.1 using only the three standard axioms. The full conjecture at intermediate set sizes \(12\le n<2^{358}\) remains open.
+\input{references}
+\end{document}
+
+
+
+

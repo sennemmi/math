@@ -1,0 +1,314 @@
+\section{Fourier expansion for near-full transversals}
+Write \(k=N-t\) and \(E_1=A,E_2=B,E_3=G\setminus Z\), with \(Z\) chosen so that the sums balance. For independent uniform bijections \(\pi_i:[k]\to E_i\), set
+\[
+F_E(\boldsymbol{\chi})=\mathbb E_\pi\prod_{j=1}^k\chi_j(\pi(j)),
+\qquad
+S=N^{-1}\sum_{\boldsymbol{\chi}}F_{E_1}F_{E_2}\overline{F_{E_3}}.
+\]
+Character orthogonality gives \(\mathbb P(\pi_1+\pi_2=\pi_3)=N^{1-k}S\). Multiplying all coordinates by the same character preserves the summand by the balance of the three sums. Thus whenever \(m=k-\max_\chi|\{j:\chi_j=\chi\}|<k/2\), removal of the unique majority character exactly cancels the normalising \(N^{-1}\); the remaining sum is over supported vectors of size \(m\).
+
+\paragraph{Low-bias choice of the missing set.}
+If \(t=1\), the prescribed singleton suffices. For nontrivial \(2G\) and \(t\ge2\), first select \(t-2\) points uniformly without replacement. For exponent two and \(t\ge3\), select \(t-3\) instead. If \(\ell\) points are selected, the conditional expected sum of a real or imaginary component of a nontrivial character changes at the \(i\)-th reveal by a centred bounded variable with absolute value at most two: the new draw has coefficient \((N-\ell)/(N-i)\le1\). For \(|\lambda|\le1/2\), the conditional exponential moment is at most \(e^{4\lambda^2}\) by \(e^u\le1+u+u^2\) for \(|u|\le1\). For \(\ell\ge4\log N\), taking \(\lambda=\sqrt{\log N/\ell}\) makes the two-sided probability of a deviation greater than \(8\sqrt{\ell\log N}\) at most \(2N^{-4}\); for smaller \(\ell\) the same deviation bound follows from boundedness. A union bound over characters and components gives a sample \(Q\) satisfying all these bounds.
+
+Let \(d\) be the desired sum minus \(\sum Q\). With \(2G\ne0\), choose \(x\) so that \(x,d-x\) are distinct and outside \(Q\); the excluded set has size at most \(2|Q|+|\ker2|\le2t+N/2<N\). In exponent two choose \(x\notin Q\cup\{d\}\), and then choose \(y\) outside \(Q\cup\{x,d\}\) and outside the set for which \(d-x-y\in Q\). The three points are distinct: equality of the third with \(x\) forces \(y=d\), and equality with \(y\) forces \(x=d\). For \(t=2\) in exponent two, the necessary and sufficient sum-set condition is \(d\ne0\), with witness \(\{0,d\}\). In particular, at the proposed endpoints the resulting \(Z\) satisfies
+\[
+ \max_{\chi\ne1}\left|\sum_{z\in Z}\chi(z)\right|
+ \le 16\sqrt{t\log N}.
+\]
+The construction chooses \(Z\); it does not ensure low bias for a given \(Z\).
+
+\paragraph{Entropy bound.}
+For a vector using \(s\) distinct characters of multiplicities \(a_i\), write \(Q_0=k!/\prod_i a_i!\), \(H=\sum_i a_i\log(k/a_i)\). The coefficient of \(\prod z_i^{a_i}\) in \(\prod_{x\in E}\sum_i\chi_i(x)z_i\) is \(Q_0F_E\). Extract it on the torus of radii \(\sqrt{a_i/k}\). Orthogonality bounds the sum over \(E\) of squared absolute values of the linear factors by \(N\), hence their product is at most \((N/k)^{k/2}\) by AM--GM. Dividing by the radii and \(Q_0\) yields
+\[
+ |F_E|\le Q_0^{-1}(N/k)^{k/2}e^{H/2}
+ \le Q_0^{-1/2}\exp\!\bigl[t/2+s(1+\log(k/s))/2\bigr].
+\]
+For the last step use \(k\log(N/k)\le t\) and compare \(\log(a!)\) with the integral of \(\log x\) from \(1\) to \(a\), whose discrepancy lies between zero and \(\log a\).
+
+\paragraph{Exact sparse identities.}
+For \(m\) fixed nontrivial positions, Parseval and inclusion--exclusion give the squared-frequency sum
+\[
+ \sum_{j=0}^m(-1)^{m-j}{m\choose j}\frac{N^j}{(k)_j}
+ =\frac1{k!}\int_0^\infty e^{-y}y^{k-m}(N-y)^m\,dy.
+\]
+Indeed two independent bijections agree on prescribed \(j\) positions with probability \(1/(k)_j\); the integral then follows by the binomial theorem. For the pointwise bound, exposing the last sample gives an exact deletion--merge recurrence: the main term is \(\sum_{x\in E}\chi_m(x)\) times the length-\((m-1)\) coefficient, and each of the \(m-1\) subtractions merges the last character into the character at the forbidden sample location. These terms are divided by \(k-m+1\). A merge to the trivial character removes both nontrivial entries; this is why a nearly constant order-two frequency needs a separate estimate.
+
+At low defect the exact partition expansion is
+\[
+ F_E=(k)_m^{-1}\sum_{\mathcal P}(-1)^{m-|\mathcal P|}
+ \prod_{B\in\mathcal P}(|B|-1)!\sum_{x\in E}\prod_{j\in B}\chi_j(x).
+\]
+To see this, expand over arbitrary sample tuples, weighting each permutation by its sign and imposing equality on each cycle. A repeated value allows multiplication by a transposition inside its equality class, pairing opposite signs. Only the identity contributes for distinct tuples. In the product of three expansions, a pair block common to all three good partitions has signed weight \(-N^3\) and \(N-1\) frequency choices, independent of the remaining coordinates. The remaining diagrams require the two-partition rank argument; characteristic-zero rank alone cannot justify counting their solutions in a general finite abelian dual group.
+
+\subsection{Separating the three ranges at the first endpoint}
+Let \(L=\log k\), \(J=\lfloor k/L^4\rfloor\), and \(M=\lfloor k^\gamma\rfloor\), where \(\gamma=0.1762564\). In the high range \(m>J\), \(\log Q_0\ge m\log2\) by deleting nonlargest multiplicity blocks one at a time: each selected size \(a\) is at most half of the number of remaining positions and contributes a binomial coefficient of at least \(2^a\). Also \(\log Q_0\ge(s-1)(L-1)\), since concentrating all but singleton multiplicities into one block maximises \(\prod_i a_i!\). The counting cost from the character choices and positive multiplicity compositions is two entropy units; the three coefficient estimates add \(3/2\) units. This distinction is needed in the numerical bounds.
+
+In the intermediate range \(M<m\le J\), put \(x=\log(k/m)\), \(\eta_m=4x/(9L)\), \(b_m=-\log(1-\eta_m)\). When no order-two character occupies more than \((1-\eta_m)m\) positions, the pointwise loss on one factor is \(e^{-b_m m/2}\); the other two are bounded in squared mean by the sparse Parseval estimate. When such a character does occupy more, the number of vectors is bounded by \(\binom{k}{m}2^mN^{\eta_m m+1}\), by choosing its character, the support and the exceptional positions. Here the exponent uses \(\eta_m\), not \(b_m\). The smaller logarithmic term uses \(B_0=1+2t/\sqrt{k}\le3.02k^\delta\), hence \(\log B_0<L/8\) and \(\log N<L+.01\); the overhead \(\log N+3\log B_0+30\log m\) is less than \(33L\). The ratio \(e^{x/2}/b_m\) increases on the relevant interval, since its logarithmic derivative is at least \(1/2-1/((1-\eta_m)x)>0\). Only at the upper endpoint use \(b_m\ge\log(45/29)\). With the audited sparse bounds (whose sharpened recurrences are derived in the supplement), the resulting bounds on the sums are \(2k e^{-L^5/160}\) and \(k e^{-L^6/12}\).
+
+In the low range, first extract the common good pairs. Their normalisation after removing the global shift is \((-1)^jW_{2j}/(2^jj!)\), where \(W_m=(1-1/N)^j(N^m/(k)_m)^2\) for \(m=2j\). Under the endpoint inequalities the common-pair sum is at least \(.498\). The one-coordinate remainder can be bounded using Parseval on the first two missing sets and the bias bound on the third, yielding \(Nt\tau_Z\) before normalisation, where \(\tau_Z=\max_{\chi\ne1}|\sum_Z\chi|\). The other remainders require the two unimodular partition minors and separate short and long estimates. The audited first-endpoint residual upper bound is \(.000431\). This number is not derived by the displayed common-pair calculation alone; it depends on the diagram rank and factorial bounds proved below and in the supplement. The second endpoint also needs the separate paired-diagram stability argument, not substitution of a larger \(\delta\) into the first proof.
+
+\subsection{Two partition systems: exact fibres over the dual group}
+Fix a marked diagram on \(r\) slots after removing common good pairs. In factor \(i\), let \(g_i,b_i\) count the good and bad blocks, and let \(b_{31}\) count the bad singletons in factor three. Put \(D_i=r/2-g_i\), \(\sigma_i=r-2g_i-b_i\). Then \(b_{31}\ge2D_3-2\sigma_3\), since every nonsingleton bad block uses at least one slot beyond its allotment of one.
+
+For \(i=1,2\), let \(\rho_i\) be the rank over \(\mathbb Q\) of the good block rows from partitions \(i,3\), and add \(d_i\) independent rows from the bad blocks in \(i\), maximal modulo the good rows. Negate the rows from partition three. Every column then has at most one \(+1\) and one \(-1\). Every nonzero square minor is \(\pm1\): expand recursively in a column with at most one nonzero entry, or, if each column has two opposite entries, note that the sum of the rows is zero. For \(u\) independent rows, fix the \(r-u\) variables outside a unit minor. The integer inverse determines the remaining variables uniquely in \emph{any} abelian group. Thus the equations cost exactly one factor \(N\) per independent row, with no prime-order hypothesis.
+
+Bound the bad singletons of the third factor by \(\tau_Z\), and its other bad factors by \(t\). Cauchy--Schwarz separates the first two bad products. In the \(i\)-th square sum retain only the good constraints from \(i,3\), remove the nontriviality restriction on characters, and fix the sums on \(d_i\) selected bad rows. Parseval contributes \(Nt\) for each selected row. The remaining squared bad blocks cost at most \(t^2\) each, and the fibre contributes \(N^{r-\rho_i-d_i}\). Including the good weights, the bound before the \((k)_m\) factors is therefore
+\[
+ N^{g_1+g_2+g_3+r-(\rho_1+\rho_2)/2}
+ t^{b_1+b_2+b_3-(d_1+d_2)/2-b_{31}}\tau_Z^{b_{31}} .
+\]
+Subtracting \(2r\) in the exponent gives the normalised residual bound before counting diagrams. In particular, with \(h_i=r/2-\rho_i\) and \(\tau_Z\le N^{1/4+\delta}\), its exponent is at most
+\[
+ \tfrac12(h_1+h_2)-\tfrac12\sum_i\sigma_i
+ -\tfrac14(d_1+d_2+b_{31})+\delta\textstyle\sum_i b_i.
+\]
+The last inequality uses \(d_i\le b_i\) and \(b_{31}\le b_3\). Individual families of diagrams are not interchangeable here: the long-tail argument needs the improved rank including closed components, while the very short tails retain the exact factorial count.
+
+\subsection{Paired-diagram stability: the endpoint perturbation}
+The stability calculation uses \(r\) residual slots and a nonnegative defect \(D_b\) measuring deviation from the paired class. At the algebraic endpoint \(\delta_0=6/59,\ \gamma_0=12/59\), the two required linear estimates for the positive counting branch are
+\[
+ \mathcal E_0\le -D_b/360,\qquad
+ \mathcal E_0\le -r/21+6D_b .
+\]
+The second estimate comes from splitting long blocks into bad singletons, preserving common-pair exclusion, and bounding the exponent difference by \(6/5\) times the number of affected slots. The split comparison is between raw linear expressions: the split diagram may be in the negative branch and one must not reapply a positive-branch count to it. Taking weight \(1/2200\) on the second bound makes the net \(D_b\) coefficient negative, hence \(\mathcal E_0\le-r/46200\). Under the perturbation \((\delta,\gamma,\xi)=(\delta_0+\varepsilon,\gamma_0+3\varepsilon,\varepsilon)\), the respective coefficients are bounded by \(3r,2r,r\). The loss regained is at most \(10\varepsilon r\). Thus for \(\varepsilon=1/500000\) the exponent remains less than \(-3r/2000000\). The paired estimate is proved below, and the unsplit estimate is derived in the supplement. The geometric tail uses the separate numerical comparison for this endpoint.
+
+\subsection{Counting marked residual diagrams without losing the factorial}
+For \(r=1\), Cauchy--Schwarz and Parseval on the first two missing sets
+give \(Nt\tau_Z\) before the residual normalisation \(N^{2r}\).
+For a short residual the two choices of block marking give total cycle
+weight \((r+1)!\) per partition. Indeed, insert the \(i\)-th label
+in one of the \(i-1\) existing positions, or start a singleton with
+either marking. With three partitions and the \(r!\) position
+denominator this gives \((r+1)^3(r!)^2\).
+With \(s=-\mathcal E_0\) and \(y=D_3\) the short-branch rank estimate is
+\(s\ge r/16+y/8\). A third-side bad singleton cannot be inside a good
+block, so \(y\ge S_3/2\). Hence the raw exponent
+\(-(1-6\delta)s+\xi S_3\) is at most \(-a_-r\), where
+\(a_-=(1-6\delta)/16\), provided \(\xi\le(1-6\delta)/16\).
+This also bounds the branch whose counting power is negative, without
+reversing an inequality by substituting into a negative exponent.
+
+For longer residuals fix the counts of designated bad singletons,
+good and bad pairs, and good and bad triples before summing over any
+of these choices. The corresponding factorial-array weights for a
+single partition carry slot parameters \(r/2,\ r/8,\ r/8,\ r/24,\ r/24\).
+If the designated blocks use \(W\) slots, then \(W\le r\);
+multiply each feasible term by \((22/25)^{W-r}\ge1\) before extending
+the nonnegative sums to infinity. With \(v=11/25\) the new
+single-partition factor is \([v^{-1}\exp(v+v^2+2v^3/3)]^r\).
+This follows by summing each factorial array as an exponential, and
+the factor \(v^{-r}\) absorbs the former \(2^r\) and the slot tilt.
+The \(r!\) from each partition should not be replaced by \(r^r\).
+Concavity shows that the integral of \(\log x\) between consecutive
+integers exceeds the endpoint average. Summing gives
+\[
+ \log(r!)\le r\log r-r+1+\tfrac12\log r,\qquad
+ (r!)^2/r^{2r}\le e^2r e^{-2r}.
+\]
+Consequently any established uniform per-slot exponent bound \(-a\)
+in a residual segment gives the tail
+\[
+ e^2\sum_r r
+ \left(\exp[3(\log(1/v)+v+v^2+2v^3/3)-2-aL]\right)^r.
+\]
+The only use of the tilt is to sum established diagram bounds: the
+\(W\le r\) hypothesis is not used after extending the arrays. At the
+first endpoint one may use a separate exponent in the residual segment
+\(r\le N^{.15}\); this does not alter the Fourier frequency cutoff.
+The inputs are the closed-slot rank and the two verified first-endpoint exponents, supplied below and in the proof supplement.
+\subsection{Counting the nearly paired diagrams at the second endpoint}
+Write \(p_3\) for the number of third good pairs, and \(W=r-2p_3\).
+A paired diagram has only good pairs and bad singletons on the
+first two sides; the third may also have bad pairs.
+The good graphs are alternating paths or even cycles, including
+a pair of parallel edges as a two-cycle. Write \(C,C_2\)
+for the total numbers of cycles and two-cycles in the two graphs.
+Let \(U\) count front bad singletons, and let \(N_{FF}\) count
+nonempty paths with both endpoints missing a front good pair.
+The good equations leave one parameter on each component;
+the first front bad singleton removes it, and a second removes
+none. Thus \(d=U-N_{FF}\).
+The closure excess is \(F=2p_3-C-N_{FF}\):
+a component with \(l\) third pairs contributes \(l-1\) if it is
+a cycle or a front-front path and \(l\) otherwise. In particular
+\(C-C_2\le F\) and \(C_2\le p_3\), since no pair is common to
+all three sides.
+
+For a third pair defining a two-cycle in one graph, charge its
+opposite occurrence as follows. If it is a singleton-edge
+front-front path, charge its two distinct front bad singletons
+to \(U\). Otherwise each such third edge can be charged at least
+one half to \(F\): in the cases contributing \(l-1\) the component
+then has \(l\ge2\), and all other components contribute \(l\).
+Hence \(U\ge2C_2-4F\ge2C-6F\).
+At the formal endpoint \(\delta_0=6/59,\gamma_0=2\delta_0\),
+the paired diagram has \(4s=r-C+F\),
+\(b=U+(W+S_3)/2\), and residual combinatorial power
+\(P=p_3+W/2-U/2-S_3/2\). Substitution into
+\(-s+\delta_0[b-(d+S_3)/2]+\gamma_0P\) gives
+\[
+ -p_3/2-W/4+(1/4-\delta_0/2)C-(1/4+\delta_0/2)F
+       +\delta_0(-U/2+W/2+3p_3).
+\]
+Apply the bound on \(U\), then \(C\le p_3+F\) with coefficient
+\(1/4-3\delta_0/2>0\), to get
+\(-(1/4-3\delta_0/2)(p_3+W)+\delta_0F
+\le-r/21+\delta_0F\). The calculation does not assume \(P\ge0\).
+
+For the split comparison, replace every other block by bad
+singletons, keeping all pairs allowed in a paired diagram.
+No common good pair is created. Counting a replaced slot once
+for its own partition gives \(q_b\le3(w+R_3)\):
+a block of size \(m\ge3\) has \(m\le3(m-2)\), and a non-singleton
+front bad block has \(m\le2(m-1)\). The split cannot increase
+good rank, the total \(\sum_i\sigma_i\) cannot increase, and
+\(b\) cannot decrease. The increments in \(S_3\) and the drop in
+\(P\) are at most \(q_b\). For a changed front block the total
+row rank changes by at most its size, while good rank changes
+by at most one; removing a third good row changes the two rank
+differences by at most one each. Thus \(|d-\bar d|\le2q_b\).
+Since \(F=d-H-x+w\) and the changes in \(H,x,w\) are bounded
+by \(2q_b,q_b,q_b\), respectively, \(\bar F\le F+6q_b\).
+The raw linear exponent is
+\[
+ H/2-\tfrac12\sum_i\sigma_i+\delta_0 b
+ -(1/4+\delta_0/2)(d+S_3)+\gamma_0P.
+\]
+The monotone terms have the correct sign; the remaining changes
+cost at most \(\{3(1/4+\delta_0/2)+\gamma_0\}q_b<(6/5)q_b\).
+The paired estimate therefore gives
+\(-r/21+6(w+R_3+F)\). This proves the split-diagram bound
+used in the stability interpolation. The other input, the
+unsplit closed-slot penalty, uses the supplement's full four-block
+coefficient table.
+\subsection{Closed slots, charged blocks and endpoint constants}
+In each of the two graphs the two sets of block rows form an
+incidence matrix with one side negated. Closed components have
+one row dependence; open components have none. On adding the
+front bad rows, each new closed component containing \(j\) of
+them increases the rank by \(j-1\); previous closed components
+cannot be touched. If \(k\) of these rows are singletons, then
+\(j-1\ge k/2\) except when \(j=k=1\). In that exceptional case
+one of the good blocks is odd, since the two sides have equal slot
+totals. The good front odd blocks available to pay this exception
+occupy at least three open front good slots apiece. The corresponding
+third-side odd good blocks number at most \(2\ell-T\), excluding
+the \(T\) already closed common triples. Thus with \(A\) open
+front good slots and \(S_{12}\) front bad singletons,
+\[
+  d\ge (S_{12}-A/3-2\ell+T)/2.
+\]
+This does not use a rank assertion for a three-partition matrix.
+
+Let \(C_j\) count closed components of slot size \(j\) across the
+two graphs. Write \(P_g\) for the front good size excess over two
+per block, \(P_3\) for the number of third good pairs,
+\(x,y\) for the front and third good-block deficits, and \(w\)
+for the diagram defect outside the paired regime. The two
+slot totals \(2r-2x+P_g=A+\sum jC_j\) and
+\(2P_3=r-2y-2\ell\) give the exact budget
+\[
+ V=w-P_g+A+2(P_3-C_2)+\sum_{j\ge5}(j-4)C_j .
+\]
+Here \(C_2\le P_3\) because common good pairs were removed.
+An unshared front good triple is either open, paying three
+\(A\) slots, or closed in size at least five, paying one from
+\(j-4\) (at most \(\lfloor j/3\rfloor\) such triples).
+Consequently \(J\le V-2A/3\), and also \(J\le q_*=P_g-T\).
+These inequalities cannot support independent worst-case
+choices of \(A,J\).
+
+To retain the alternative rank estimate, call a slot free if
+neither good side covers it. Every front bad block that meets
+a free slot is open. Write \(f\) for the number of these
+blocks and \(f_1\) for their singletons, and \(O\) for exceptional
+new closed components not paid for in the singleton rank count.
+The free slots give
+\[
+ Q=4y-2P_{g,3}-A
+   \le2f-f_1+w-P_g-(U-S_{12}),\qquad
+ 2d\ge 2f+S_{12}-f_1-O.
+\]
+The first inequality counts a singleton only once, and the
+second counts independent open rows and the closed-component
+singleton contributions. Each exceptional component consumes
+at least two open front good slots, so \(O\le A/2\). Combining
+yields \(d\ge2y-P_{g,3}-3A/4-2R+V/2+q_*/2+U/2\).
+Interpolate this estimate with the original rank budget before
+applying the marked-block savings. Discarding the nonpositive
+difference involving the third excess does not allow discarding
+the correlated \(A,V,J\) terms.
+
+For the third bad non-singletons, let \(B_j\) count blocks of
+size \(j\), and \(S_3\) the bad singletons. Direct size counting
+gives the two tables
+\[
+ 2B_2+B_3\ge2y-2R_3-S_3+P_{g,3},\qquad
+ 3B_2+2B_3+B_4\ge3y-\tfrac52R_3-\tfrac32S_3+P_{g,3}.
+\]
+For instance the second compares \(4-(j-1)\) for \(j\ge2\)
+to \(3,2,1,0,\ldots\), then uses
+\(\sigma_3=y+(R_3-S_3)/2\), \(b_3=y-(R_3-S_3)/2\).
+Each marked triple contributes a circular-order factor \(1/3\)
+and three locked slots contribute \(2^{-3}\), giving the
+factorial array with parameter \(r/24\). A marked fourth block
+uses \((3!/4!)2^{-4}=1/64\), with parameter \(r/64\).
+Pay the shared good triples and the third good triples first,
+then the unshared front \(J\); a triangle must not be paid twice.
+
+Write \(p_3=(1-\theta)\delta\),
+\(\lambda=\gamma-1/8\), \(\lambda'=\lambda+\theta\delta/4\).
+The positive-power substitution uses \(0<\xi<\theta\delta/2\),
+\(p_3<\gamma\), \(\delta/2\le2\lambda\le\gamma\), and
+\[
+ z\le\lambda+(2-5\theta)\delta/12+\omega\lambda'/2,\quad
+ 3z/2\le1/8+(1-2\theta)\delta/4+\omega\lambda',\quad
+ z/4\le(1+\omega)\lambda'/2 .
+\]
+The third count uses \(p_3/2\) times the three-block table,
+or \(p_3/3\) times the four-block table, to pay \(p_3 y\).
+The retained four coefficients, in order \(R,R_3,F,U\), are
+\[
+ 1-6\gamma-p_3+4z-4\omega\lambda',\
+ 1/2-2\gamma-\delta/2-p_3/a,\
+ 1/2-2\gamma,\
+ 1/4-\gamma-(3+\theta)\delta/4+\omega\lambda',
+\]
+where \(a=2,3\) for the respective tables. With slot capacity
+\(r\le6R+6R_3+4F+3U\), use the minimum of these coefficients
+divided respectively by \(6,6,4,3\), and of the short-branch
+\((1-6\delta)/16\). The terms with \(q_*,J\) are retained
+at the formal second endpoint, not spent again on this minimum.
+
+For \(L_0=248.13\) use the three-block table with
+\[
+ (\delta,\gamma,\xi,\theta,\omega,z)
+ =(.0767659,.1762564,.0126641,.329945,.3704678,.0641644).
+\]
+
+For \(8\le r\le N^{.15}\)
+use \((\gamma,\omega,z)=(.15,.6809208,.037908)\) only
+for the combinatorial power. In the displayed residual-factor
+formula the ratios are then \(<.96\) and \(<.11\), respectively.
+These are certified, for example, by reducing each logarithm
+to an argument in \([1,2]\) and bounding the positive tail of the partial sum
+\[
+2\sum_{j=0}^{29}\frac{[(x-1)/(x+1)]^{2j+1}}{2j+1}
+\]
+by a
+geometric series. At \(r=2,\ldots,7\), the raw exponent gives
+decay \(4200^{-r}\), and for \(r>N^{.15}\) one may start the
+long sum at 1024. Including the common-pair multiplier, the
+bound can be evaluated as
+\[
+ .0004+4\!\sum_{r=2}^7\frac{(r+1)^3(r!)^2}{4200^r}
+ +30\frac{.11^8(8-7\cdot.11)}{(1-.11)^2}
+ +30\frac{.96^{1024}(1024-1023\cdot.96)}{(1-.96)^2}
+ <.001 .
+\]
+The numeric replay lives in \texttt{ROUND7\_THRESHOLD\_358\_CHECKS.py};
+this sum is not the estimate for the much larger second endpoint.
+
+
+
+

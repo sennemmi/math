@@ -1,0 +1,33 @@
+# C++ 有限正证书实际复验 / g++ -O3 -std=c++17, 无 -DNDEBUG
+# 上游固定源：
+e9ca0e9d78aa742c02636a7bdfbb0381ae5df71a960ee978a249b182beb861b2  ../explore-all-n/multiset_check.cpp
+6c7d595718289ca346bc3db52db999c8bf5067fd7fa272cd4b3d4a171d63423d  ../explore-all-n/round2_multiset.cpp
+# 小宽度：锚定一个实际 1，排序多重集。
+p=11 rows=1..6 all 2002 anchored multisets verified; 25785 DFS nodes
+p=13 rows=1..6 all 4368 anchored multisets verified; 50800 DFS nodes
+p=11 rows=1..7 all 5005 anchored multisets verified; 159565 DFS nodes
+p=13 rows=1..7 all 12376 anchored multisets verified; 239484 DFS nodes
+p=17 rows=1..7 all 54264 anchored multisets verified; 625978 DFS nodes
+p=11 rows=1..8 all 11440 anchored multisets verified; 1529246 DFS nodes
+p=13 rows=1..8 all 31824 anchored multisets verified; 1641404 DFS nodes
+p=17 rows=1..8 all 170544 anchored multisets verified; 3466912 DFS nodes
+p=19 rows=1..8 all 346104 anchored multisets verified; 5591809 DFS nodes
+p=11 rows=1..9 all 24310 anchored multisets verified; 27728115 DFS nodes
+p=13 rows=1..9 all 75582 anchored multisets verified; 13940299 DFS nodes
+p=17 rows=1..9 all 490314 anchored multisets verified; 19598084 DFS nodes
+p=19 rows=1..9 all 1081575 anchored multisets verified; 34276144 DFS nodes
+p=23 rows=1..9 all 4292145 anchored multisets verified; 76464828 DFS nodes
+p=13 rows=1..10 all 167960 anchored multisets verified; 183561317 DFS nodes
+p=17 rows=1..10 all 1307504 anchored multisets verified; 169033336 DFS nodes
+p=19 rows=1..10 all 3124550 anchored multisets verified; 219797259 DFS nodes
+p=23 rows=1..10 all 14307150 anchored multisets verified; 424200561 DFS nodes
+p=29 rows=1..10 all 94143280 anchored multisets verified; 1605753688 DFS nodes
+p=31 rows=1..10 all 163011640 anchored multisets verified; 2736536183 DFS nodes
+# 十一槽：全部循环间隙代表，重配并对已得正匹配从头复验。
+p=13 k=11 canonical multiset orbits 58786; DFS nodes 107086127; pruned prefixes 35266 PASS
+p=17 k=11 canonical multiset orbits 482885; DFS nodes 16527787; pruned prefixes 230260 PASS
+p=19 k=11 canonical multiset orbits 1193010; DFS nodes 28059599; pruned prefixes 518744 PASS
+p=23 k=11 canonical multiset orbits 5864750; DFS nodes 116940973; pruned prefixes 2176978 PASS
+p=29 k=11 canonical multiset orbits 42975796; DFS nodes 612194461; pruned prefixes 13121475 PASS
+p=31 k=11 canonical multiset orbits 77060048; DFS nodes 1108722247; pruned prefixes 22217893 PASS
+# n=6..11 全部 26 项实际进程退出 0；未执行 n=12/13 混合模数检查。

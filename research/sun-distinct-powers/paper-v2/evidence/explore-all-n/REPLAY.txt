@@ -1,0 +1,87 @@
+width 9 P1=35123514116515156931718809604096; scaled witnesses [(21067, 5, 8897), (310959731, 3, 97210333), (19731597367, 5, 5362920097)]; p=13 all four fail
+width 10 P1=107372634058167343575121983395332766269440; scaled witnesses [(1663, 5, 164), (1820223851, 3, 1245816436), (6992566462755073, 5, 182977016306947)]; p=13 all four fail
+prefix prime check 3 exceptions (prime,escape or None): []
+prefix prime check 4 exceptions (prime,escape or None): [(7, None), (11, 3)]
+prefix prime check 5 exceptions (prime,escape or None): [(7, None), (17, 3)]
+prefix prime check 6 exceptions (prime,escape or None): [(41, 3), (43, 5)]
+prefix prime check 7 exceptions (prime,escape or None): []
+prefix prime check 8 exceptions (prime,escape or None): [(11, 3), (17, 3), (61, 7)]
+prefix prime check 9 exceptions (prime,escape or None): [(13, None)]
+prefix prime check 10 exceptions (prime,escape or None): [(13, None)]
+layout 4 (2, 2) ((1, 3), (2, 4))
+layout 5 (3, 2) ((1, 2, 3), (4, 5))
+layout 6 (2, 2, 2) ((1, 2), (3, 5), (4, 6))
+layout 6 (4, 2) ((1, 2, 3, 5), (4, 6))
+layout 6 (3, 3) ((1, 2, 3), (4, 5, 6))
+layout 7 (3, 2, 2) ((1, 2, 3), (4, 6), (5, 7))
+layout 7 (5, 2) ((1, 2, 3, 5, 7), (4, 6))
+layout 7 (4, 3) ((1, 2, 3, 4), (5, 6, 7))
+layout 8 (2, 2, 2, 2) ((1, 2), (3, 4), (5, 7), (6, 8))
+layout 8 (4, 2, 2) ((1, 2, 3, 4), (5, 7), (6, 8))
+layout 8 (3, 3, 2) ((1, 2, 3), (4, 5, 6), (7, 8))
+layout 8 (6, 2) ((1, 2, 3, 4, 5, 7), (6, 8))
+layout 8 (5, 3) ((1, 2, 3, 4, 5), (6, 7, 8))
+layout 8 (4, 4) ((1, 2, 3, 4), (5, 6, 7, 8))
+layout 9 (3, 2, 2, 2) ((1, 2, 3), (4, 5), (6, 8), (7, 9))
+layout 9 (5, 2, 2) ((1, 2, 3, 4, 5), (6, 8), (7, 9))
+layout 9 (4, 3, 2) ((1, 2, 3, 4), (5, 6, 8), (7, 9))
+layout 9 (7, 2) ((1, 2, 3, 4, 5, 7, 9), (6, 8))
+layout 9 (3, 3, 3) ((1, 2, 3), (4, 5, 6), (7, 8, 9))
+layout 9 (6, 3) ((1, 2, 3, 4, 5, 7), (6, 8, 9))
+layout 9 (5, 4) ((1, 2, 3, 5, 6), (4, 7, 8, 9))
+layout 10 (2, 2, 2, 2, 2) ((1, 2), (3, 4), (5, 6), (7, 9), (8, 10))
+layout 10 (4, 2, 2, 2) ((1, 2, 3, 4), (5, 6), (7, 9), (8, 10))
+layout 10 (3, 3, 2, 2) ((1, 2, 3), (4, 5, 6), (7, 9), (8, 10))
+layout 10 (6, 2, 2) ((1, 2, 3, 4, 5, 7), (6, 9), (8, 10))
+layout 10 (5, 3, 2) ((1, 2, 3, 4, 5), (6, 7, 9), (8, 10))
+layout 10 (4, 4, 2) ((1, 2, 3, 4), (5, 6, 7, 9), (8, 10))
+layout 10 (8, 2) ((1, 2, 3, 5, 7, 8, 9, 10), (4, 6))
+layout 10 (4, 3, 3) ((1, 2, 3, 4), (5, 6, 7), (8, 9, 10))
+layout 10 (7, 3) ((1, 2, 3, 4, 5, 7, 9), (6, 8, 10))
+layout 10 (6, 4) ((1, 2, 3, 5, 7, 9), (4, 6, 8, 10))
+layout 10 (5, 5) ((1, 2, 3, 4, 5), (6, 7, 8, 9, 10))
+necessary S 9 1350/17 ceil= 80
+necessary S 10 98 ceil= 98
+prefix short-cycle cap 6 25
+prefix short-cycle cap 7 35
+prefix short-cycle cap 8 54
+triangle forcing 9 edges 29 S<= 78 required 1350/17
+triple arithmetic 9 integer products 100 prime / pure / mixed counts [94, 5, 29] pure [121, 169, 289, 361, 529] mixed [143, 187, 209, 221, 247, 253, 299, 319, 323, 341, 377, 391, 403, 407, 437, 451, 473, 481, 517, 527, 533, 551, 559, 589, 629, 649, 689, 697, 713]
+triangle forcing 10 edges 34 S<= 96 required 98
+triple arithmetic 10 integer products 120 prime / pure / mixed counts [110, 4, 26] pure [169, 289, 361, 529] mixed [221, 247, 299, 323, 377, 391, 403, 437, 481, 493, 527, 533, 551, 559, 589, 611, 629, 689, 697, 713, 779, 793, 799, 851, 893, 899]
+4096 clique certificate: slope correction= 1116823307530888760821/16294579238595022365 <69; four-class bound passed
+sampled shifted adversarial matches: 680
+exhaustive normalized unit sets 3 7 max S 5 witness (1, 2, 3) girth {2: 9, 3: 1}
+exhaustive normalized unit sets 4 11 max S 11 witness (1, 2, 3, 6) girth {2: 74, 3: 4, None: 4, 4: 2}
+exhaustive normalized unit sets 4 49 max S 8 witness (1, 2, 3, 4) girth {None: 10644, 4: 16}
+exhaustive normalized unit sets 5 13 max S 20 witness (1, 2, 3, 4, 5) girth {2: 330}
+exhaustive normalized unit sets 5 49 max S 13 witness (1, 2, 4, 5, 10) girth {None: 76235, 3: 16795, 4: 7365, 5: 875}
+stress k,d,S,ell,X: 9 1009 64 None (1, 2, 3, 4, 5, 6, 7, 8, 9)
+stress k,d,S,ell,X: 9 1009 52 None (1, 2, 4, 8, 16, 32, 64, 128, 256)
+stress k,d,S,ell,X: 9 1009 78 None (1, 2, 3, 4, 6, 8, 9, 12, 18)
+stress k,d,S,ell,X: 10 1009 89 None (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+stress k,d,S,ell,X: 10 1009 68 None (1, 2, 4, 8, 16, 32, 64, 128, 256, 512)
+stress k,d,S,ell,X: 10 1009 99 None (1, 2, 3, 4, 6, 8, 9, 12, 18, 24)
+false multiset field strengthening: W=1..4, X=(1,1,2,2) mod 7; distinct lifts mod 49 match
+normalized repeated slopes 7023 (signed cases 5089), row/column load checks 1908, insertion checks 3656, high-shift profiles 9863, independent distinct-field boards 307: PASS
+p=11 rows=1..6 all 2002 anchored multisets verified; 25785 DFS nodes
+p=13 rows=1..6 all 4368 anchored multisets verified; 50800 DFS nodes
+p=11 rows=1..7 all 5005 anchored multisets verified; 159565 DFS nodes
+p=13 rows=1..7 all 12376 anchored multisets verified; 239484 DFS nodes
+p=17 rows=1..7 all 54264 anchored multisets verified; 625978 DFS nodes
+p=11 rows=1..8 all 11440 anchored multisets verified; 1529246 DFS nodes
+p=13 rows=1..8 all 31824 anchored multisets verified; 1641404 DFS nodes
+p=17 rows=1..8 all 170544 anchored multisets verified; 3466912 DFS nodes
+p=19 rows=1..8 all 346104 anchored multisets verified; 5591809 DFS nodes
+p=11 rows=1..9 all 24310 anchored multisets verified; 27728115 DFS nodes
+p=13 rows=1..9 all 75582 anchored multisets verified; 13940299 DFS nodes
+p=17 rows=1..9 all 490314 anchored multisets verified; 19598084 DFS nodes
+p=19 rows=1..9 all 1081575 anchored multisets verified; 34276144 DFS nodes
+p=23 rows=1..9 all 4292145 anchored multisets verified; 76464828 DFS nodes
+p=13 rows=1..10 all 167960 anchored multisets verified; 183561317 DFS nodes
+p=17 rows=1..10 all 1307504 anchored multisets verified; 169033336 DFS nodes
+p=19 rows=1..10 all 3124550 anchored multisets verified; 219797259 DFS nodes
+p=23 rows=1..10 all 14307150 anchored multisets verified; 424200561 DFS nodes
+p=29 rows=1..10 all 94143280 anchored multisets verified; 1605753688 DFS nodes
+p=31 rows=1..10 all 163011640 anchored multisets verified; 2736536183 DFS nodes
+ALL PROOF CHECKS PASSED

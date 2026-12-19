@@ -1,0 +1,155 @@
+\subsection{All small widths: graph, arithmetic, and layout interfaces}
+Write \(W=[1,k]\) for a single class and \(X\) for its distinct unit columns.
+Let \(S\) count same-color pairs of cells. If a color occupies \(h\) cells
+then those cells have disjoint rows and columns. For a uniform permutation,
+its hit count \(T\) satisfies \(\mathbb E\binom Tj=\binom hj/(k)_j\).
+For \(k\ge5\),
+\[
+ 1_{\{T\ge2\}}\le \binom T2-2\binom T3+3\binom T4.
+\]
+This is equality through \(T=4\); thereafter the right side is increasing.
+For a color with \(h\ge3\), multiplying its expectation by \(k(k-1)\) gives
+a subtraction from \(\binom h2\) of at least
+\(2(2\binom h2-h)/(3(k-2))\). On dividing the explicit binomial terms, the
+needed inequality becomes
+\((h-1)(1-3(h-3)/(8(k-3)))\ge2\).
+It is equality at \(h=3\), holds directly at \(h=4\), and for \(h\ge5\)
+the bracket is at least \(5/8\). The bound for \(h=0,1,2\) is immediate.
+Since \(\sum h=k^2\), a total failure requires
+\[
+ S\ge k(k-1)+\frac{2k(k-2)}{3k-10}.
+\]
+The simpler bound \(S\ge k(k-1)\) holds by counting all cell-pair events.
+
+For \(d>k^2\) every directed collision has a unique rational row ratio:
+each cross product is between \(1\) and \(k^2\), so congruent products
+are equal. Applying the same argument to the inverse excludes a second
+forward orientation with ratio greater than one. A balanced component has
+positive rational potentials given by path products; path independence
+follows by breaking closed walks into simple cycles. Assign the increasing
+rows in nondecreasing order of potential. The products strictly increase
+within a component, and no collision can cross components.
+
+If every triangle is balanced, a vertex's closed neighbourhood has
+consistent potentials, by using the ratios along its incident edges.
+If this neighbourhood omits one column, insert that column \(y\) into
+each possible position. An old column of rank \(h\) can prevent at most
+one insertion: before or at \(h\) the required ratio \(y/x=w_{h+1}/w_i\)
+is greater than one, and after \(h\) the ratio \(w_h/w_i\) is less than
+one. The unique rational ratio cannot satisfy both, and within one side
+the possible weights are distinct. There are \(k\) insertion positions
+and only \(k-1\) old columns. Thus failure implies degree at most \(k-3\)
+when all triangles are balanced.
+
+A shortest nonbalanced cycle of length \(c\ge4\) is chordless, since a
+chord splits its gain into two shorter balanced cycles. An outside
+vertex has at most three neighbours on the cycle: otherwise all arcs
+between successive neighbours have length at most \(c-3\), so adjoining
+the two spokes gives shorter balanced cycles whose gains multiply to the
+original nonunit gain. Hence \(E\le\binom{k-c}2+3(k-c)+c\), decreasing
+with \(c\). For \(k=10,c=4\) the complement has at least eleven edges:
+the cycle vertices have total complement degree at least ten (four
+from the two diagonals and six from the missed spokes), and the other
+six each miss at least two edges. For \(k=10,c\ge5\) the preceding
+fan bound already suffices.
+
+For a reduced fraction \(u/v>1\) the row multiplicity is \(\lfloor
+k/u\rfloor\). Set \(a=D(2)\) and \(B=\lfloor k/3\rfloor\).
+All multiplicities other than that of \(2\) are at most \(B\). Those at
+\(2^j\) are \(\lfloor k/2^j\rfloor\), and
+\(D(2^j)\ge[ja-(j-1)k]_+\) by the same intersection inequality as
+above. Thus at widths \(6,7,8\), assuming no bad triangle, subtract
+\(\sum_{j=2}^{\lfloor\log_2 k\rfloor}
+(B-\lfloor k/2^j\rfloor)[ja-(j-1)k]_+\) from
+\(BE+(\lfloor k/2\rfloor-B)a\).
+For widths six, seven and eight, using the degree bound
+\(E\le k(k-3)/2\), the one-variable expressions for
+integer \(0\le a\le k\) are bounded respectively by \(25,31,50\), all strictly below
+the necessary scores. To check: the only deficit at six and seven is
+\([2a-k]_+\), with slope \(1\) before the breakpoint and slope \(-1\)
+after it. At eight the only deficit is \([3a-16]_+\), with slope \(2\)
+before its breakpoint and slope \(-1\) after it.
+At widths nine and ten use baseline two. The only surplus ratios
+are \(2,3,3/2\), with counts \(a,b,c'\). Subtract the deficits of the
+three distinct low-multiplicity ratios \(8,9,9/4\), giving
+\[
+ S\le2E+(\lfloor k/2\rfloor-2)a+b+c'
+      -[3a-2k]_+-[2b-k]_+-[2c'-k]_+.
+\]
+For width nine the fan bound gives \(E\le29\), and the three net terms
+are at most \(12,4,4\), hence \(S\le78<80\).
+At width ten they are at most \(20,5,5\), and equality of the three
+requires \(a\ge7,\ b=c'=5\). But then \(D(6)\ge2\) and its multiplicity is
+one, allowing another deduction. Thus \(E\le34\) gives \(S\le97<98\).
+The preceding width-eleven calculation gives \(118<119\).
+Consequently at \(6\le k\le11\) every failure with \(d>k^2\) has a
+bad triangle, whose three labels yield \(d\mid P-Q\ne0\) for two triple
+products. The complete cutoff is \(d<k^3\). At widths \(3,4,5\), for
+\(d>k^2\) each unordered column pair contributes at most two events.
+In fact \(S=k(k-1)\) cannot give failure at any width \(k\ge3\).
+If it did, every permutation would contain exactly one collision pair
+by the expectation formula. A color with at least three cells yields
+a permutation containing those three cells and hence three collision
+pairs. If there is no such color, then \(S\le k^2/2<k(k-1)\), a
+contradiction. This proves the strict criterion both for small prefixes
+and for the larger allocated blocks used below.
+\paragraph{Arithmetic interface and certified domains.}
+For prime \(d=p\), put \(P_t=\operatorname{per}(w_i^{t(j-1)})\).
+If \((t,p-1)=1\) and \(P_t\ne0\) in \(\mathbb F_p\), the alternating
+identity proves matching on \emph{distinct} nonzero projected columns:
+the map \(x\mapsto x^t\) is injective on units by B\'ezout applied to
+\(t,p-1\). For each width check primes \(k+1<p\le k^2\) for \(3\le k\le5\),
+or \(k+1<p<k^3\) for \(6\le k\le11\). The complete exceptions for \(P_1\)
+and the indicated replacement \(t\) are recorded below. An asterisk
+denotes a positive matching check instead of a permanent certificate.
+\[
+\begin{array}{c|l|l}
+k&P_1\text{ exceptions }p(t)&
+  \text{least-prime projections checked on multisets}\\\hline
+3&\text{none}&\text{none}\\
+4&7^*,\,11(3)&\text{none}\\
+5&7^*,\,17(3)&\text{none}\\
+6&41(3),\,43(5)&11,13\\
+7&\text{none}&11,13,17\\
+8&11(3),\,17(3),\,61(7)&11,13,17,19\\
+9&13^*&11,13,17,19,23\\
+10&13^*&13,17,19,23,29,31\\
+11&13^*&13,17,19,23,29,31
+\end{array}
+\]
+These projection domains follow from \(p>k+1\) and \(p\le\sqrt d\);
+there is no squarefree assumption. The proof never applies the
+permanent argument to repeated projections. For widths six through ten
+normalise a single actual column to \(1\) and sort the rest, retaining
+all repeats including extra copies of \(1\). This yields exactly
+\(\binom{p+k-3}{k-1}\) candidate multisets. For width eleven use the
+cyclic gap quotient above. In either enumeration, assigning every unused
+row to the next column and rejecting repeated colors is a complete
+recursion; its accepted leaves are rechecked from the start. The 26
+exact executable cases and the independent Ryser checks on 711 prime
+endpoints have archived exit receipts. Direct \(p=7\) checks use distinct
+unit subsets only. The larger modulus factors in diagnostic factorizations
+are not proof premises.
+
+\paragraph{Assembly over groups.}
+Induct on \(n\) if some elements are of infinite order or some finite
+generator class is a singleton: use the initial prefix for the smaller
+finite input and use the remaining exponents on the removed classes.
+An infinite class accepts any positive increasing index list by the
+rational-slope argument. For a single finite class use the prefix proof
+above; \(n=1\) is automatic and at \(n=2\) a double collision would force
+the order to divide \(2^2-1\). For every other case the integer partition
+of \(n\) has at least two parts and no singleton. The layout data specify
+disjoint blocks of weights covering \([1,n]\) with exactly those sizes.
+A pair \(i<j\) is covered because double failure forces the order to divide
+\((j-i)(i+j)\), and neither factor has a prime divisor exceeding \(n+1\)
+for the chosen pairs. In a block of size at least three with order
+\(d>n^2\), the certificate requires rational ratio multiplicity at most two
+and uses the small-block strict union bound. For \(d\le n^2\), the order
+must be prime because all its prime divisors exceed \(n+1\). Use the
+actual verified \(P_t\) for that block and that prime, not the prefix
+permanent to which the first table refers. The layout replay verifies
+45 partitions through eleven (including thirteen of eleven) and 89
+distinct width-and-weight block labels. No cyclic class can collide
+with another after taking these powers. This is the bridge from the
+board certificates to arbitrary, possibly nonabelian groups.

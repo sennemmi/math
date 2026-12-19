@@ -1,0 +1,154 @@
+\section{Independent finite and cyclic cases}
+\subsection{A nonsaturated sign layer}
+By nonsaturated we mean that each of the two sign counts on the chosen
+row side is strictly less than \(\ell\). Let \(b\) be its negative count
+and \(o\) the number of odd character exponents used. Reducing the permanent
+at \(1-\omega\) gives \(o!(k-o)!K_o(b;k)\), where
+\(K_o(b;k)=[z^o](1-z)^b(1+z)^{k-b}\). Count pairs consisting of a
+negative subset and an odd subset with sign \((-1)^{|\mathrm{intersection}|}\);
+interchanging which subset is chosen first proves
+\(\binom{k}{b}K_o(b;k)=\binom{k}{o}K_b(o;k)\).
+For the exponent sets below, both parity counts on both sides are less than
+\(\ell\), so the two binomial prefactors have the same \(\ell\)-valuation
+(\(0\) or \(1\)); cancel that power in the integers before reducing.
+
+For odd \(k=2m+1\), take exponents \(0,\ldots,k-1\), so \(o=m\) and
+\(K_b(m;k)=[z^b](1+z)(1-z^2)^m\) is a signed binomial unit.
+For even \(k=2m\), the same exponents suffice for even \(b\) by
+\((1-z^2)^m\). For odd \(b\), use \(0,\ldots,k-2,k\), so \(o=m-1\)
+and the coefficient of the odd power \(b\) in
+\((1+z)^2(1-z^2)^{m-1}\) is twice a signed binomial unit. The column
+determinant is its usual Vandermonde for the consecutive exponents.
+For the modified exponents its quotient by the Vandermonde is
+the sum of the columns, by degrees, symmetry, and the leading coefficient.
+An even set of roots has sum zero exactly if it is a union of
+antipodal pairs: express the sum on the \(\ell\) bottom roots with
+coefficients in \(\{-1,0,1\}\). Vanishing forces the coefficients to be
+constant by the cyclotomic minimal polynomial. A constant of \(\pm1\)
+would require the odd size \(\ell\); zero means paired roots.
+If the columns are paired but the rows are not, interchange the sides:
+the paired side is nonsaturated, and the new column sum is nonzero.
+If both sides are paired, either \(m\) is even (already handled) or
+the fixed-edge calculation below applies.
+\subsection{Full-width cyclic classification: the high-density cases}
+Identify \(C_{2\ell}\) with the \(2\ell\)-th roots of unity and then use the alternating identity above. Suppose both sets contain a complete sign layer and scale them so the complete layer is positive. Let \(k=\ell+s\). When \(s=0\), match equal bottom coordinates; the bottom colors are their doubles and hence distinct.
+When \(s=1\), let \(u,v\) be the respective extra negative-layer
+coordinates. Match the negative row \(u\) to the positive column \(u\),
+giving bottom color \(2u\) with negative sign. Choose any \(z\ne2u\) in
+the bottom group and match the positive row \(z-v\) to the negative
+column \(v\), giving the negative color \(z\). For the remaining
+\(\ell-1\) entries on each positive layer use the alternating identity
+with consecutive exponents. The row permanent reduces at \(1-\omega\)
+to \((\ell-1)!\ne0\bmod\ell\), and the column determinant is a nonzero
+Vandermonde. These colors have positive sign and cannot collide with
+either of the two negative colors. For \(2\le s\le\ell-3\), rotating the assignments on the full positive layer partitions its permanent expansion into free orbits of length \(\ell\). Rotation multiplies each monomial by the root with exponent equal to the sum of the assigned exponents. Therefore the permanent for that layer is zero unless this sum vanishes modulo \(\ell\). In the zero-sum case divide in the integral cyclotomic ring by \(\ell\) orbit by orbit. Reducing afterward modulo \(1-\omega\), where \(\omega\) is a primitive \(\ell\)-th root, yields the unit factor \((\ell-1)!\). The remaining negative layer contributes \(s!\) and the parity sign of its assigned exponents.
+
+Choose \(T\subset\mathbb F_\ell\) of size \(t=\ell-s\), and write \(R=\mathbb F_\ell\setminus T\). For each residue in \(R\) take both exponent lifts, and for each \(a\in T\) take one lift of independently chosen parity sign \(\epsilon_a\). The resulting permanent criterion modulo \(\ell\), after removal of the factorial units, is
+\[
+ [z^sY^{\sum R}]
+ \prod_{r\in R}(1-z^2Y^{2r})
+ \prod_{a\in T}(1+\epsilon_a zY^a),\qquad Y^\ell=1.
+\]
+It is multilinear in the signs; if one coefficient is nonzero, averaging against its sign monomial shows that some sign assignment works. On the determinant side, the omitted exponent residues are distinct and the omitted rows have one sign and distinct residues. Jacobi's complementary minor identity reduces invertibility to the complementary submatrix of the inverse Fourier matrix. For that minor the alternant divided by the Vandermonde has reduction modulo \(1-\omega\) equal to
+\[
+ \prod_{i<j}\frac{a_j-a_i}{j-i},
+\]
+where the \(a_i\) are its exponent residues represented by distinct integers in \([0,\ell-1]\). Indeed, evaluate the alternant at \(X_i=z^{i-1}\), divide the two product formulas and let \(z\to1\). This quotient is a unit modulo \(\ell\), so the determinant is nonzero for any obtained character set. The sign coefficient and the separate double-antipodal branch are handled below.
+
+For \(\ell=3\), the two-hole case has an independent full check. Translate the respective holes to \(\{0,a\}\) and \(\{0,b\}\), with \(a,b\in\{1,2,3\}\), and swap sides so that \(a\le b\). The columns below are assigned in increasing row order; direct addition modulo six gives four distinct colors in each row.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+(a,b)&\text{columns}&(a,b)&\text{columns}\\\hline
+(1,1)&2,4,5,3&(1,2)&1,3,4,5\\
+(1,3)&1,2,4,5&(2,2)&3,4,5,1\\
+(2,3)&1,4,2,5&(3,3)&1,4,5,2
+\end{array}
+\]
+This checks all row sets, not just one selected interval.
+
+\input{cyclic_coefficients}
+\subsection{One and two holes in \(C_{2\ell}\)}
+For one hole, translate
+the row hole to \(2\ell-1\) and column hole to \(\ell-1\). Assign \(i\mapsto i\)
+for \(0\le i\le\ell-2\), and \(i\mapsto i+1\) for
+\(\ell-1\le i\le2\ell-2\). The columns are exactly all but \(\ell-1\), and
+the two color lists are respectively distinct even and distinct odd residues.
+
+For two holes project to \(C_\ell\). A projected row, column, or color resource
+has two lifts, distinguished by a bit. For each projected triple \((x,y,z)\)
+prescribe that its bits sum to the fixed carry. A repeated resource prescribes
+opposite bits, a singleton row or column has its prescribed available bit,
+and a singleton color has a free bit. Collapse each repeated resource to an
+edge between its two triples. In each connected component containing a
+singleton color, assign the non-tree edges arbitrarily and propagate the
+equations towards a chosen root carrying a singleton color. Each nonroot
+triple has exactly one remaining tree edge to assign, and the root can absorb
+its equation with the free color bit. This proves lifting for the projected
+constructions that follow.
+
+When a side has antipodal holes, translate the two actual hole pairs to
+\(\{0,\ell\}\) and \(\{0,C\}\), respectively, and put \(d=C\bmod\ell\).
+Use the first-layer triples \((u,u,2u)\) for \(u\ne0\). If \(d\ne0\),
+take the entire directed cycle of step \(d\) and delete \(0\to d\); its
+remaining arrows \(u\to v\) supply triples \((u,v,u+v)\). The two layers miss
+colors \(0\) and \(d\), respectively; shared rows and columns connect all
+triples in a path. If \(d=0\), use the cyclic successor on
+\(1,\dots,\ell-1\) for the second layer. This time shared rows and columns
+connect all triples in a cycle; the second-layer color set replaces the
+values \(1,\ell-1\) in the full affine list \(2u+1\) by the single value \(0\).
+These missing-color differences supply a free bit.
+
+When neither side has antipodal holes, translate each side so one hole has
+bottom coordinate zero. Switch the order of the two holes on either side
+if needed so the other bottom coordinates \(a,d\) satisfy \(a+d\ne0\).
+For \(\ell\ge5\) take \(s=1\) if \(a\ne d\), otherwise take \(s=-2\).
+Then \(s,1+s\) are nonzero and \(a\ne d/s\). The first layer is
+\((u,su,(1+s)u)\) for all \(u\ne0\). The second layer follows the
+nonzero step \(d/s-a\) from \(d/s\) to \(a\) along a path using all
+\(\ell\) vertices, and uses triples \((u,sv,u+sv)\) on its arrows.
+Its colors are affine in \(u\), and its omitted color is \(a+d\).
+Shared row and column resources split this path at \(0\) into two components,
+each with equal numbers of triples from the two layers. The differences
+between the sums of the second- and first-layer colors in these components
+are \(-d\) and \(-a\), respectively, by telescoping \(s(v-u)\) along
+the corresponding segments (the first-layer zero term can be included with
+no effect). If no repeated color links the two components, a component
+without a singleton color would have the same two color multisets, contrary
+to its nonzero difference. If a color links them, the two distinct omitted
+colors guarantee a singleton color in the joined component.
+The \(\ell=3\) case was checked by the six-type table above.
+
+\paragraph{Completion of Theorem~\ref{v2:twice}.}
+Width one is automatic. For width two the obstruction proved above is
+necessary and sufficient. For \(3\le k\le2\ell-3\) the nonsaturated
+argument, double-saturated cases, and fixed-edge argument cover all
+possibilities. In the fixed-edge branch \(m\) is odd and \(2m\le2\ell-3\)
+ensures \(m<\ell-1\). The two remaining nonfull widths are the one- and
+two-hole cases just proved. The cyclic group of units of a safe prime
+field transfers the classification to multiplication. Full width is
+excluded by the sum obstruction.
+
+\subsection{Small sizes: completeness of the finite projection check}
+The small-size argument combines structural reductions with a positive certificate for every element of a finite search domain. At width eleven, the large-modulus reduction uses rational gains on the column collision graph. For \(d>121\) two pairs of row weights giving the same modular ratio have equal rational ratios, by cross-multiplication; a numerator and a denominator of a ratio are at most eleven. A failure requires collision score \(S\ge119\) by the color-wise union bound with its Bonferroni correction. In the absence of a nonbalanced triangle the degree bound gives \(E\le44\). Writing \(D(u)=|X\cap uX|\), the triangle product inequality
+\(D(uv)\ge D(u)+D(v)-11\) follows by intersecting two subsets of \(X\).
+The baseline-two score pays increments for ratios \(2,3,3/2\) and deducts for the distinct low-multiplicity ratios \(8,9,9/4,6\). With \(a=D(2),b=D(3),c=D(3/2)\), the net increment is bounded by
+\[
+ 3a+b+c-[3a-22]_+-[2b-11]_+-[2c-11]_+-[a+b-11]_+\le30 .
+\]
+Indeed \(z-[2z-11]_+\le5\). If \(a\le6\), the bound follows directly. If \(a=7\), exceeding thirty before the last subtraction would require both corrected terms to be five, hence \(b,c\ge5\) and the subtraction is at least one. For \(a\ge8\), the first corrected term is at most twenty-two; split into \(b\le3\), \(b=4\), and \(b\ge5\), when the final subtraction is respectively unnecessary, at least one, and at least two. This leaves \(S\le118\). A nonbalanced triangle forces \(d\) to divide a nonzero difference of two products of three weights, so the residual modulus is below \(1331\).
+
+For composite \(d<1331\), the least prime factor is one of \(13,17,19,23,29,31\). Modulo this factor, the columns may coincide. Distinct projected products are nevertheless sufficient for distinct products modulo \(d\). To certify all projected input multisets, fix a generator of \(\mathbb F_p^\times\) and encode each multiset by its clockwise gaps, allowing zero gaps. The length-\(k\) nonnegative gap word has sum \(q=p-1\). Multiplying all columns by a common nonzero field element translates the exponents, and changing the chosen starting point rotates the gap word. Conversely any such word reconstructs the multiset up to those operations. The lexicographically least rotation is therefore a valid exhaustive normal form. An assigned row is used exactly once; each certificate is a positive assignment whose products are recomputed and tested for pairwise inequality.
+
+The independent expected number of representatives is
+\[
+ \frac1k\sum_{j\mid \gcd(k,q)}\varphi(j)
+             \binom{q/j+k/j-1}{k/j-1}.
+\]
+Indeed, a rotation of order \(j\) fixes precisely the words with \(j\) identical blocks, and a block is a weak composition of \(q/j\). Counting word--stabilizer pairs gives \(k\) per orbit. The six archived width-eleven counts in increasing prime order are
+\[
+ 58786,\quad 482885,\quad 1193010,\quad5864750,\quad42975796,\quad77060048.
+\]
+For prime \(d<1331\), the finite permanent check has sole zero at \(13\), covered by the same multiset certificate. These statements concern finite positive verification, not Lean acceptance of the global width-eleven theorem.
+
+The remaining assembly data are the all-width collision thresholds and the layout table. At width eleven with multiple nonsingleton classes there are thirteen integer partitions. The layout check verifies coverage and disjointness of assigned weights, the complementary-pair arithmetic, and ratio multiplicities and small-prime permanent conditions for larger blocks. The archived reproduction entry is \texttt{audit-v2/replay\_cpp.sh}, with positive run transcripts \texttt{audit-v2/REPLAY\_CPP.txt}; it has not been rerun as part of this draft edit. Reproduction alone does not supply the mathematical reduction from all group inputs to these certified boards.
+\input{small_widths}

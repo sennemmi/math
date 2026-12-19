@@ -1,0 +1,2 @@
+# Preserve exact reviewed artifact bytes across Windows/POSIX checkouts.
+* -text

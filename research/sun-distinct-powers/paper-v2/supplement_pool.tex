@@ -1,0 +1,90 @@
+\section{Mirror-pool allocation and permutation dependence}
+Let \([1,T]\) be assigned to prescribed blocks of width at most
+\(B\), including singletons, and assume \(T\ge4096B^4+1\).
+Each nontrivial order \(d\) has least prime factor \(>n+1\), where
+\(T\le n\). Set \(m=\lfloor T/2\rfloor\), \(S=T+1\).
+Treat \([1,T]\) as \(m\) mirror pairs \(x,S-x\), \(1\le x\le m\),
+and possibly a fixed midpoint. Reserve an entire formal mirror
+pair for each two-element block, and label all remaining formal
+slots by their assigned blocks arbitrarily. Randomise by a
+uniform permutation of the parameters \(1,\ldots,m\) among formal
+mirror positions \(Y_1,\ldots,Y_m\), keeping the midpoint fixed.
+A two-element block cannot fail in both orientations: by dividing
+the two hypothetical collisions one would have \(d\mid
+(w-w')(w+w')\), with \(0<|w-w'|<p\) and \(w+w'=S<p\) for each
+\(p\mid d\).
+
+In each wider block choose one prime \(p\mid d\). Require all
+ordered ratios \(w_i/w_j\), \(i\ne j\), to be distinct modulo
+\(p\). A nontrivial comparison after cross multiplication has
+disjoint position sets on its two sides (equal positions with
+the same numerator or denominator would force an already
+impossible equality of distinct weights; the indices of each
+ratio are distinct). Each side is a product of two factors
+among \(Y_\ell,S-Y_\ell,S/2\), with a square allowed.
+Even after fixing actual values for any proper subset of the
+variables, the difference is a nonzero polynomial: an unfixed
+variable's linear factor on one side has a root absent from
+the other; the mirror factor has a different root since \(S\ne0\)
+in the field, and actual fixed factors are nonzero. This argument
+is in a polynomial ring over the other unfixed variables, not
+an assertion about independence under permutations.
+
+A nonzero polynomial of total degree at most two in \(r\)
+variables has at most \(2m^{r-1}\) roots on a product of \(m\)-sets.
+For the induction use degree \(a\) in the last variable:
+its leading coefficient has degree at most \(2-a\), and for
+each prefix where it is nonzero the last coordinate has at
+most \(a\) roots. Apply this to \(1,\ldots,m\) in \(\mathbb F_p\),
+whose entries are distinct. Expand each bad equation with
+\(r\le4\) variables into canonical events, each specifying \(r\)
+distinct exact parameter values. Such an event has probability
+\(1/(m)_r\) and is given weight \(x_e=2/(m)_r\le4/m^r\).
+Join events when they share a variable slot or one of the
+prescribed values. The following bounds are on weighted
+neighbourhoods, not on raw counts:
+\begin{itemize}
+\item Each slot can occupy at most two positions and four roles
+in each comparison, at most \(8B^3\) equations. Its total
+incident weight is at most \(64B^3/m\).
+\item To bound the weight incident at a value, pick one of at
+most four slots to fix to that value. If \(r\ge2\), the
+polynomial remains nonzero and has at most \(2m^{r-2}\)
+roots. There are at most \(TB^3\le3mB^3\) equations.
+The total contribution is at most \(96B^3/m\).
+\item A one-variable equation with no midpoint could only
+equate the squares of the two members of a mirror pair,
+impossible because their sum is \(S\), their difference is
+nonzero and both are units. Equations containing the midpoint
+occur in a single block; the contribution at a fixed value
+is at most \(4B^4/m\).
+\end{itemize}
+With at most four slots and values specified by an event, the
+sum of its neighbour weights is at most \(656B^4/m\le1/2\).
+
+Here the dependence estimate is proved directly. To force a
+canonical event \(e\), successively swap its required value
+into each designated slot of a uniform permutation. After
+each step the output is uniform subject to the assignments
+already fixed: any output has exactly as many preimages as
+there were as-yet unassigned slots before that step. A true
+event nonadjacent to \(e\) stays true, since neither its slots
+nor its values are forced and no swap can touch a slot that
+contains one of those values. Thus if \(F\) means avoiding
+a family of nonneighbours, \(\Pr(F\mid e)\le\Pr(F)\).
+Bayes gives \(\Pr(e\mid F)\le\Pr(e)\), whenever the conditioning
+has positive probability. For a general conditioning family
+split off the neighbours and induct on the size of that family.
+By induction the probability of also avoiding those neighbours
+given \(F\) is at least \(\prod_{f\sim e}(1-x_f)\), which is
+at least \(1-\sum_{f\sim e}x_f\ge1/2\). Thus the conditional
+probability of \(e\) is at most \(2\Pr(e)=x_e\).
+The induction also proves positivity of all avoidance
+probabilities by exposing forbidden events one at a time.
+There exists a permutation avoiding every row-ratio collision.
+Each column pair therefore induces at most one collision
+event in a wider block, since a true ratio collision modulo
+\(d\) would project to \(p\). Uniform assignment within this
+block has expected collision count at most
+\(\binom{k}{2}/[k(k-1)]=1/2\), so some assignment succeeds.
+This proves the mirror-pool allocation.

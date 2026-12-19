@@ -1,0 +1,130 @@
+\subsection{Harmonic averaging of the sign coefficients}
+In the double-saturated case \(2\le s\le\ell-3\), choose
+\(\lceil s/2\rceil\le b\le\min(s,(\ell-1)/2)\), and put \(j=s-b,\ u=2b-s\).
+For \(L\subset T\) of size \(u\), the sign coefficient indexed by \(L\) equals
+\((-1)^j N(T,L)\), where \(N(T,L)\) counts \(j\)-subsets \(Q\subset R\) with
+\(2\sum Q+\sum L=\sum R\). Map these objects to the disjoint equal-sum
+\(b\)-sets \(P=Q\cup L\) and \(B_0=R\setminus Q\). Conversely choose any
+\(j\)-subset \(Q\) of \(P\) and recover \(R=Q\cup B_0,\ L=P\setminus Q\).
+Translation acts freely and fixes the equal-sum relation; each orbit admits
+exactly one translation with \(\sum T=0\), because \(0<|T|<\ell\).
+Writing \(F_b\) for the number of ordered disjoint equal-sum pairs of
+\(b\)-sets, this gives the integer identity
+\[
+ \sum_{T:\,\sum T=0}\sum_{|L|=u}N(T,L)=\binom bj F_b/\ell.
+\]
+
+Orthogonality gives \(\ell F_b=\binom\ell b\binom{\ell-b}b+(\ell-1)E_b\),
+where \(E_b=[x^by^b]\det(I+xS+yS^{-1})\) and \(S\) is the cyclic shift of
+length \(\ell\); diagonalising \(S\) yields the exact product of the
+nontrivial-character factors. Since \(2b<\ell\), the only possible nonfixed
+cycles in a contributing determinant term are adjacent transpositions.
+Each contributes \(-xy\). The number of choices of \(b\) disjoint edges
+of the cycle is \(\binom{\ell-b}b+\binom{\ell-b-1}{b-1}\), by splitting
+according to whether the closing edge was chosen and counting nonconsecutive
+edge indices on the resulting path. Hence
+\[
+ F_b/\ell=
+ \frac{\binom{\ell-b}b}{\ell-b}
+ \frac{\binom{\ell-1}b+(\ell-1)(-1)^b}{\ell}.
+\]
+Expanding \(\binom{\ell-1}b=(-1)^b\prod_{i=1}^b(1-\ell/i)\) modulo
+\(\ell^2\) shows that \(F_b/\ell\) modulo \(\ell\) is a unit times
+\(1-\sum_{i=1}^b1/i\). The allowed interval contains two consecutive
+values of \(b\): if \(s\le(\ell-1)/2\), use \(s\ge2\); otherwise use
+\(\lceil s/2\rceil\le(\ell-3)/2\). The harmonic numbers at consecutive values
+have nonzero difference. Consequently one sum of \(N(T,L)\) is nonzero mod
+\(\ell\), as is at least one of its terms. Averaging against the corresponding
+sign monomial yields a choice with nonzero permanent, and the complementary
+minor argument above applies to that choice.
+
+\subsection{Fixing an edge in the double-antipodal case}
+Let the two sides be \(\{\pm\omega^u:u\in U\}\) and
+\(\{\pm\omega^v:v\in V\}\), with \(m=|U|=|V|\) odd,
+\(3\le m<\ell-1\). Choosing anchors \(a,b\) and scaling the two sides
+independently, fix the edge \(1\leftrightarrow1\). Delete it and put
+\(U_a=(U\setminus\{a\})-a,\ V_b=(V\setminus\{b\})-b,\ r=m-1=2n\).
+For the remaining rows let \(P_j\) be the permanent using every exponent
+\(0,\ldots,2m-1\) except \(j\). Put
+\(Q(X)=\prod_{v\in V_b}(X-\omega^{2v})=\sum_h Q_hX^h\).
+For each remaining permutation append the fixed color \(1\) and take the
+Vandermonde determinant of all colors. The signed sum divided by the
+remaining-column Vandermonde is
+\[
+ G(\omega)=\sum_h Q_h(P_{2h}+P_{2h+1}).
+\]
+Indeed replace the last color by a variable \(X\), expand in that row,
+and use the alternating identity on each minor. The signed coefficients
+divided by the remaining-column Vandermonde are exactly those of
+\((X+1)Q(X^2)\); the two consecutive coefficients are equal, not opposite.
+A nonzero \(G(\omega)\) certifies a matching including the fixed color.
+
+Replace \(\omega\) by a variable \(Y\); use nonnegative representatives
+for bottom exponents. Let \(Z_u=Y^{2u}\), \(Z_S=\prod_{u\in S}Z_u\).
+For a size-\(n\) subset \(S\) of \(U_a\), let \(E_h(S)\) sum the weights
+\(\prod_{u\in S}Z_u^{i_u+j_u}\) over partitions of
+\(\{0,\ldots,m-1\}\setminus\{h\}\) into unordered pairs assigned to the
+labelled elements of \(S\); let \(E(S)=\sum_h E_h(S)\).
+Each antipodal row pair contributes the parity factor
+\((-1)^e+(-1)^f\) when given \(e,f\); odd pairs contribute one extra \(Z_u\)
+and a minus sign, while mixed-parity pairs vanish. The leftover row \(-1\)
+must take an odd exponent after an even deletion, and vice versa. Exchanging
+\(S\) and \(S^c\) in the second sum gives
+\[
+ P_{2h}+P_{2h+1}=(-1)^n2^r
+ \sum_{|S|=n}(Z_S-Z_{S^c})E_h(S)E(S^c).
+\]
+
+Duplicate the entries of \(S\) into labels \(u_1,\ldots,u_r\). The quantity
+\(2^nE_h(S)\) is the sum over injections of the labels into the available
+indices. For a block \(D\) put \(z_D=\prod_{i\in D}Y^{2u_i}\) and
+\(M_D=\sum_{j=0}^{m-1}z_D^j\). The injection sum equals
+\(\sum_{\pi}\mu(\pi)\prod_{D\in\pi}(M_D-z_D^h)\), with
+\(\mu(\pi)=\prod_{D\in\pi}(-1)^{|D|-1}(|D|-1)!\).
+This follows by grouping maps by equal fibres; the sum of the signed cycle
+weights on an equal fibre of size \(c\) is \((1)_c\), since the cycle count
+identity \(\sum_\pi\mu(\pi)x^{|\pi|}=(x)_c\) follows by inserting the next
+label either as a singleton or in a cycle.
+
+Now sum with the coefficients \(Q_h\). Selecting the negative terms on
+blocks whose union is \(I\) gives a factor \(Q(Y^{2L_I})\), with
+\(L_I=\sum_{i\in I}u_i\). At \(Y=1+\tau\) this has leading term
+\((2\tau)^r\prod_{v\in V_b}(L_I-v)\); the other factors have constant term
+\(m\). The separate partition sums on \(I\) and its complement give
+\((-1)_{|I|}(m)_{r-|I|}=m!(-1)^{|I|}/(|I|+1)\). Since
+\(E(S^c)(1)=m!/2^n\) and \(Z_S-Z_{S^c}=2\tau D_S+O(\tau^2)\), for
+\(D_S=\sum S-\sum S^c\), the first possible term has degree \(m\).
+Its coefficient is \((-1)^n2^m(m!)^2\) times
+\[
+ \mathcal P_a(b)=\sum_{|S|=n}D_S\sum_{I\subseteq[r]}
+   \frac{(-1)^{|I|}}{|I|+1}\prod_{v\in V_b}(L_I-v).
+\]
+All computations in the following paragraph are modulo \(\ell\).
+
+For \(b\in V\), the final product is the value at \(B=b,L=L_I\) of
+\([R_V(B+L)-R_V(B)]/L\), where \(R_V(T)=\prod_{v\in V}(T-v)\).
+The coefficients at \(B^{m-1}\) and \(B^{m-2}\) are \(m\) and
+\(\binom m2 L\) plus a constant, respectively. The constant-in-\(L\)
+terms cancel by \(\sum_S D_S=0\). Summing the weights over \(I\)
+containing a given label gives
+\(-\int_0^1 z(1-z)^{r-1}\,dz=-1/[r(r+1)]\).
+It follows that the \(B^{m-2}\) coefficient is \(-\sum_SD_S\sum S\).
+Counting single-label and double-label occurrences in size-\(n\) subsets
+gives
+\[
+ \sum_SD_S\sum S=\frac1n\binom{r-2}{n-1}
+ \left(r\sum_{u\in U_a}u^2-\left(\sum_{u\in U_a}u\right)^2\right).
+\]
+For example the two membership counts are \(\binom{r-1}{n-1}\)
+and \(\binom{r-2}{n-2}\), the second zero when \(n=1\); expanding
+\(D_S=2\sum S-\sum U_a\) gives the formula. The bracket is translation
+invariant and equals \(rT_2-T_1^2+2aT_1-ma^2\) with
+\(T_j=\sum_{u\in U}u^j\). Its degree-two coefficient is nonzero,
+so some anchor \(a\in U\) gives a nonzero bracket. Then
+\(\mathcal P_a(B)\) has degree \(m-2<|V|\) and some \(b\in V\) gives
+a nonzero value. Finally, a polynomial vanishing at \(\omega\)
+would be divisible by \(1+Y+\cdots+Y^{\ell-1}\); substituting \(1+\tau\)
+reduces that factor to \(\tau^{\ell-1}\) mod \(\ell\). Eisenstein after
+translation proves the required minimal polynomial assertion.
+The nonzero coefficient in degree \(m<\ell-1\) therefore proves the
+fixed-edge certificate.

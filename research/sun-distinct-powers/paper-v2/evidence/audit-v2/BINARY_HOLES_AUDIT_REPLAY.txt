@@ -1,0 +1,5 @@
+exact table replicated: 7+63 formula boards, no physical-board enumeration
+anchor projected difference triples 2396160 {'special': 43516, 'normal': 2352640}
+one-side marked projection graphs 12568 (regular/opposed)
+pair-shell exact 18-bit systems 2718
+independently positive C6/C12 base orbits (only separate translations/swap): 229

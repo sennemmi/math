@@ -1,0 +1,6 @@
+forced two-field augmentation path lengths: [1, 3]
+exact full row comparisons / local character subsets / translated bases / nontrivial augmentations / max path: 28 686 84 0 1
+true modulus, row fiber profile, W, B, true products: 779 [2, 2, 2] (4, 6, 8, 11, 13, 15) (1, 96, 132, 191, 208, 284) (4, 13, 749, 730, 576, 661)
+true modulus, row fiber profile, W, B, true products: 1387 [2, 2, 1, 1] (4, 6, 8, 11, 13, 15) (1, 229, 246, 265, 343, 512) (4, 1374, 581, 141, 298, 745)
+true modulus, row fiber profile, W, B, true products: 3233 [2, 2, 2] (13, 18, 32, 40, 43, 47) (1, 182, 560, 743, 794, 977) (13, 43, 1755, 2663, 3215, 2591)
+true modulus, row fiber profile, W, B, true products: 4171 [2, 2, 2, 2, 2] (2, 3, 4, 5, 7, 36, 38, 39, 40, 41) (1, 42, 85, 130, 214, 216, 257, 343, 515, 560) (2, 126, 340, 650, 1498, 3605, 2886, 985, 1938, 1550)
