@@ -1,0 +1,200 @@
+[PASS 1/82] Basic (1.3s)
+  | 'Sun34.recoverSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 2/82] CGenComponents (1.5s)
+  | 'Sun34.PaperC.Components.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Components.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Components.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Components.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 3/82] CGenLocalTable (3.0s)
+  | 'Sun34.PaperC.Tables.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 4/82] F2Coordinates (3.3s)
+  | 'Sun34.Geometry.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Geometry.quotient_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Geometry.normal_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 5/82] CGenCrossModel (3.5s)
+  | 'Sun34.PaperC.Transfer.model_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.model_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.reflect_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 6/82] CGenT6X0 (2.6s)
+  | 'Sun34.PaperC.Tables.T6X0.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 7/82] CGenUniformFibres (3.0s)
+  | 'Sun34.PaperC.Fibres.lift_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Fibres.lift_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 8/82] CGenT6X01 (2.7s)
+  | 'Sun34.PaperC.Tables.T6X01.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 9/82] CGenCrossTransfer (3.4s)
+  | 'Sun34.PaperC.Transfer.cross_doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.cross_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 10/82] CGenT6X012 (2.8s)
+  | 'Sun34.PaperC.Tables.T6X012.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 11/82] CGenCyclicCover (3.0s)
+  | 'Sun34.PaperC.Transfer.even_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.cyclicCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.productCover' depends on axioms: [propext, Quot.sound]
+[PASS 12/82] CGenT6X0123 (3.4s)
+  | 'Sun34.PaperC.Tables.T6X0123.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 13/82] CGenT6X0124 (3.3s)
+  | 'Sun34.PaperC.Tables.T6X0124.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 14/82] CGenT6X013 (2.6s)
+  | 'Sun34.PaperC.Tables.T6X013.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 15/82] CGenCrossAlign (3.6s)
+  | 'Sun34.PaperC.Transfer.align4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.align6' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.align8' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.align_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.cross_elementary_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 16/82] CGenT6X01234 (4.4s)
+  | 'Sun34.PaperC.Tables.T6X01234.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 17/82] CGenT6X014 (2.7s)
+  | 'Sun34.PaperC.Tables.T6X014.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 18/82] CGenT6X02 (2.6s)
+  | 'Sun34.PaperC.Tables.T6X02.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 19/82] CGenT6X0134 (3.3s)
+  | 'Sun34.PaperC.Tables.T6X0134.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 20/82] CGenT6X024 (2.7s)
+  | 'Sun34.PaperC.Tables.T6X024.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 21/82] CGenT6X03 (2.6s)
+  | 'Sun34.PaperC.Tables.T6X03.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 22/82] CGenT8X0 (2.5s)
+  | 'Sun34.PaperC.Tables.T8X0.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 23/82] CGenT8X01 (2.7s)
+  | 'Sun34.PaperC.Tables.T8X01.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 24/82] CGenT8X012 (3.0s)
+  | 'Sun34.PaperC.Tables.T8X012.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 25/82] CGenLocal6 (2.7s)
+[PASS 26/82] CGenT8X0123 (4.3s)
+  | 'Sun34.PaperC.Tables.T8X0123.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 27/82] CGenT8X01234 (7.8s)
+  | 'Sun34.PaperC.Tables.T8X01234.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 28/82] CGenT8X01235 (6.9s)
+  | 'Sun34.PaperC.Tables.T8X01235.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 29/82] CGenT8X012345 (15.4s)
+  | 'Sun34.PaperC.Tables.T8X012345.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 30/82] CGenT8X012346 (18.8s)
+  | 'Sun34.PaperC.Tables.T8X012346.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 31/82] CGenT8X01236 (6.9s)
+  | 'Sun34.PaperC.Tables.T8X01236.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 32/82] CGenT8X0124 (4.2s)
+  | 'Sun34.PaperC.Tables.T8X0124.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 33/82] CGenT8X01245 (7.3s)
+  | 'Sun34.PaperC.Tables.T8X01245.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 34/82] CGenT8X012356 (15.5s)
+  | 'Sun34.PaperC.Tables.T8X012356.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 35/82] CGenT8X0125 (3.9s)
+  | 'Sun34.PaperC.Tables.T8X0125.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 36/82] CGenT8X0123456 (36.4s)
+  | 'Sun34.PaperC.Tables.T8X0123456.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 37/82] CGenT8X01246 (8.9s)
+  | 'Sun34.PaperC.Tables.T8X01246.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 38/82] CGenT8X01256 (7.3s)
+  | 'Sun34.PaperC.Tables.T8X01256.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 39/82] CGenT8X013 (2.9s)
+  | 'Sun34.PaperC.Tables.T8X013.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 40/82] CGenT8X0126 (3.9s)
+  | 'Sun34.PaperC.Tables.T8X0126.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 41/82] CGenT8X0134 (3.9s)
+  | 'Sun34.PaperC.Tables.T8X0134.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 42/82] CGenT8X0135 (3.9s)
+  | 'Sun34.PaperC.Tables.T8X0135.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 43/82] CGenT8X01346 (7.3s)
+  | 'Sun34.PaperC.Tables.T8X01346.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 44/82] CGenT8X012456 (22.3s)
+  | 'Sun34.PaperC.Tables.T8X012456.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 45/82] CGenT8X014 (2.9s)
+  | 'Sun34.PaperC.Tables.T8X014.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 46/82] CGenT8X0136 (4.0s)
+  | 'Sun34.PaperC.Tables.T8X0136.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 47/82] CGenT8X015 (3.0s)
+  | 'Sun34.PaperC.Tables.T8X015.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 48/82] CGenT8X016 (3.0s)
+  | 'Sun34.PaperC.Tables.T8X016.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 49/82] CGenT8X0146 (4.1s)
+  | 'Sun34.PaperC.Tables.T8X0146.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 50/82] CGenT8X0145 (4.4s)
+  | 'Sun34.PaperC.Tables.T8X0145.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 51/82] CGenT8X02 (2.7s)
+  | 'Sun34.PaperC.Tables.T8X02.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 52/82] CGenT8X024 (3.0s)
+  | 'Sun34.PaperC.Tables.T8X024.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 53/82] CGenT8X025 (3.0s)
+  | 'Sun34.PaperC.Tables.T8X025.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 54/82] CGenT8X03 (2.6s)
+  | 'Sun34.PaperC.Tables.T8X03.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 55/82] CGenT8X0246 (4.5s)
+  | 'Sun34.PaperC.Tables.T8X0246.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 56/82] CGenT8X04 (2.8s)
+  | 'Sun34.PaperC.Tables.T8X04.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 57/82] TwoShifts (1.6s)
+  | 'Sun34.Binary.two_shifts_of_no_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 58/82] PairAllocation (1.6s)
+  | 'Sun34.Pairs.pair_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Pairs.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 59/82] OrbitCapacity (1.9s)
+  | 'Sun34.Binary.quotas' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 60/82] CGenLocal8 (2.4s)
+[PASS 61/82] FourSlots (1.3s)
+  | 'Sun34.FourSlots.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.FourSlots.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 62/82] BinaryArithmetic (3.0s)
+  | 'Sun34.Binary.reject_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Binary.reject_four_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Binary.classify_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 63/82] BinaryMatching (1.9s)
+  | 'Sun34.Binary.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 64/82] ElementaryPairs (1.7s)
+  | 'Sun34.Elementary.two_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 65/82] PairedGlobal (1.9s)
+  | 'Sun34.Paired.global_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 66/82] FullBlocks (1.7s)
+  | 'Sun34.Full.full_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 67/82] ElementaryFour (1.7s)
+  | 'Sun34.Elementary.upToFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.globalFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 68/82] BlockGlue (1.9s)
+  | 'Sun34.Glue.fromLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 69/82] AffineFits (2.0s)
+  | 'Sun34.Elementary.Fits.toMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.Fits.delete' depends on axioms: [propext]
+  | 'Sun34.Elementary.Fits.double' depends on axioms: [propext, Quot.sound]
+[PASS 70/82] C4Blocks (2.3s)
+  | 'Sun34.C4Blocks.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.C4Blocks.same_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 71/82] PrimePartial (2.3s)
+  | 'Sun34.Full.global_of_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 72/82] PlaneFibers (2.0s)
+  | 'Sun34.Elementary.affinePlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 73/82] PlaneQuartet (2.6s)
+  | 'Sun34.Elementary.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 74/82] SmallResidues (2.6s)
+  | 'Sun34.Small.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 75/82] PlaneTriple (1.4s)
+  | 'Sun34.Elementary.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 76/82] CubeEven (1.8s)
+  | 'Sun34.Elementary.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 77/82] FourLocal (3.2s)
+  | 'Sun34.FourLocal.flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.FourLocal.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 78/82] CubeStructural (1.5s)
+  | 'Sun34.Elementary.rankThreeLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.rankThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 79/82] C4LocalGlue (2.0s)
+  | 'Sun34.C4Blocks.flexBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.C4Blocks.fullBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 80/82] C4Engine (2.0s)
+  | 'Sun34.C4Blocks.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 81/82] CGenCrossCases (2.8s)
+  | 'Sun34.PaperC.Transfer.common4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.commonCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.cross_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.cross_cyclic_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.cross_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 82/82] CGenCrossOrders (2.6s)
+  | 'Sun34.PaperC.Transfer.multInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.embed_order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.cross_lcm_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.cross_lcm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SUMMARY: 82/82 passed, 82 rebuilt, 0 failed, wall=103.7s ===
+EXIT_CODE=0

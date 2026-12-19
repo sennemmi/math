@@ -1,0 +1,92 @@
+\section{Small blocks and ways to extend a matching}\label{sec:lifts}
+
+\begin{lemma}\label{lem:local}
+A list of two shifts fails on a pair exactly when the two differences
+are the same nonzero involution, up to sign. A list of three fails on
+three rows exactly when it is $s,s,s+t$ and the rows form a coset of
+$\langle t\rangle$ of order three. One orientation always succeeds
+for $n\le3$.
+\end{lemma}
+\begin{proof}
+The two possible assignments fail precisely when the row difference
+equals both signs of the shift difference. The row doubles are then
+equal, so the opposite orientation works. For three distinct shifts
+each colour occurs at most once per row and per column. A repeated
+colour spoils at most one permutation, since two occurrences determine
+it and three occurrences themselves form it. At most four colours
+repeat in nine cells. Of the six permutations at least two survive.
+For $s,s,s+t$ with $t\ne0$, translate away $s$. We can shift any row
+leaving the set, so failure is exactly invariance under $t$, as claimed.
+In this case the three row doubles are distinct, and the opposite
+orientation works. Constant shifts and sets of size at most one are
+immediate.
+\end{proof}
+
+\begin{proposition}[Two quotient lifts]\label{prop:lifts}
+Let $\pi:G\to G/G[2]$ be the quotient map.
+\begin{enumerate}
+\item Suppose there is a single integer $m\ge1$ such that
+\[
+ |A\cap\pi^{-1}(x)|=m\quad(x\in\pi A),\qquad
+ |B\cap\pi^{-1}(y)|=m\quad(y\in\pi B).
+\]
+Then $|\pi A|=|\pi B|=n/m$, and any solution for $\pi A,\pi B$
+lifts in its original direction. In particular, under this common
+fibre-size hypothesis a solution exists whenever $n/m\le6$.
+\item If $A$ and $B$ are both unions of cosets of the same finite
+subgroup $P$, any solution for their images modulo $P$ lifts in
+its original direction.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (1), counting points gives $m|\pi A|=m|\pi B|=n$.
+For each matched pair of quotient points choose a bijection between
+the corresponding $m$-element fibres. Within the pair all shifts
+are equal, so distinct receiving rows have distinct outputs.
+Different pairs have distinct quotient outputs in the chosen
+direction. When $n/m\le6$, Lemma~\ref{lem:local} and
+Theorem~\ref{thm:small-n} supply the quotient solution.
+In (2), on each matched coset pair use $a+x\mapsto b-x$ for
+$x\in P$. The two local colours vary as $-x$ and $x$, respectively.
+Distinct pairs are separated in the quotient as before.
+\end{proof}
+
+\begin{remark}
+The bound on the number of occupied fibres alone does not ensure
+a quotient bijection. For example, in $G=C_2^2\oplus C_9$,
+the quotient by $G[2]$ projects onto $C_9$. Take eight points
+on each side with occupied fibre sizes $(4,4)$ and $(4,3,1)$.
+The two quotient sets have sizes two and three. This prevents a
+bijection of the quotient sets, while the original pair is covered
+by Theorem~\ref{thm:split} below.
+
+For nonuniform fibres a separate sufficient condition is a
+nonnegative integer matrix indexed by $\pi A\times\pi B$ with
+the respective fibre sizes as row and column sums, such that its
+positive cells have distinct quotient colours in one direction.
+Split the fibres according to the matrix and pair the two equally
+sized pieces in each positive cell. The same constant-shift and
+quotient-separation arguments prove the claim.
+\end{remark}
+
+\begin{proposition}[Whole components]\label{prop:glue}
+Join distinct rows of $A$ when their difference belongs to $2B-2B$,
+and similarly on the other side. Let $A_0,B_0$ be equally large
+unions of whole components admitting a solution. If each remaining
+component on both sides accepts every list of shifts of its size,
+the solution extends. In particular the central pair can have any
+size up to six, including zero.
+\end{proposition}
+\begin{proof}
+Fix the successful orientation and distribute the unused labels
+arbitrarily in the sizes of the remaining receiving components.
+A collision between components would join them. Only the receiving
+side needs to accept arbitrary lists once the direction is known.
+Lemma~\ref{lem:local} classifies such sets through size three.
+Another example is any $X$ with $\langle X-X\rangle=D$ torsion-free.
+Group shifts by their $D$-cosets and assign each class its number of
+rows. Different classes have disjoint output cosets. Within a class
+translate into $D$ and sort both lists in a translation-invariant
+order on the finitely generated free abelian group $D$. The rows
+increase strictly and the shifts weakly, giving distinct sums.
+\end{proof}

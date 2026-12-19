@@ -1,0 +1,49 @@
+\subsection{One two-valued image with separated shift classes}
+
+\begin{proposition}\label{prop:packet}
+After translating, suppose $2A=\{0,t\}$. Choose $y\in G$ with
+$2y=t$, and put $E=G[2]$, $K=\langle2t\rangle$, $U=E+K$.
+For each occupied coset $q+K$ of the multiset of $B$ doubles
+form the subset $\{q+U,q+y+U\}$ of $G/U$. If these subsets are
+pairwise disjoint for different occupied cosets, one orientation
+succeeds.
+\end{proposition}
+\begin{proof}
+If reverse fails, Lemma~\ref{lem:orbit} applied on $B$ implies
+that $t$ has finite order $\ell$, at least one full orbit occurs,
+and at most $\ell-2$ points lie off the full orbits. Indeed,
+$\ell-1$ such points would fill all gaps between consecutive quota
+intervals. Each full orbit supplies a whole $K$-coset with
+multiplicity $\gcd(2,\ell)$ per shift.
+
+Work forward, calling the labels in one occupied coset a packet.
+Since $A\subset E\cup(y+E)$, the separation hypothesis guarantees
+that outputs of different packets cannot coincide. For odd $\ell$
+take $y$ in $K$ by changing it by an element of $E$ if necessary.
+In $E+K=E\oplus K$ each $E$-coordinate occurs at most twice among
+the rows. Assign arbitrary row sets of the required sizes to the
+packets and use Lemma~\ref{lem:local} on these pairs in $K$.
+
+For even $\ell$ we have $y\notin U$, since otherwise
+$t\in\langle4t\rangle$. Hence the two layers of rows cannot collide
+within a packet. Within a layer distinct rows can collide only on
+pairs differing by the involution $s$ of $K$, if it exists, since
+$E\cap K=K[2]$. For a fixed allocation of rows we must give such
+pairs shifts that do not differ by $s$. The pairing rule of
+Section~\ref{sec:cyclic} applies verbatim. The only obstruction is
+a packet with two opposite values of odd multiplicities assigned
+entirely to complete $s$-pairs.
+
+If any packet lacks this obstructing histogram, keep it available
+for exchanges. For each obstructed packet exchange one row with
+any row of the available packet. The former partner becomes a
+singleton, and the available packet still accepts any row set of
+its size. For $\ell\ge6$ even, a full orbit provides a packet with
+at least three colours. For $\ell=2$ the group $K$ is trivial.
+For $\ell=4$ full orbits contribute even counts and there are at
+most two other labels. Thus at most one packet has the obstructing
+histogram. If it is the only packet, both extra labels occur, so the
+quota of $t$ on $B$ is $3$ modulo four by reverse failure. Both
+layers of $A$ then have odd size, preventing a partition entirely
+into $s$-pairs.
+\end{proof}

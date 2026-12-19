@@ -1,0 +1,110 @@
+\section{Switching between ordered blocks}\label{sec:switch}
+Call real heights $h_A,h_B$ on the two inputs \emph{compatible}
+if for any two cells in distinct rows and columns an equality of
+forward colours implies equality of $h_A(a)+2h_B(b)$, and likewise
+in reverse with coefficients interchanged. Additive maps give
+examples. Sort both lists by height and pair equal ranks. Take
+maximal consecutive blocks on which the height pair $(u_i,v_i)$
+is constant. Both sequences of projected colours are strictly
+increasing in the block index. Call a boundary \emph{strict} if
+both coordinates increase there.
+
+\begin{lemma}[Switching]\label{lem:switch}
+Fix one orientation, naming the side with coefficient one the rows.
+Suppose a block of size at least two has an internal matching in this
+orientation. In every block failing internally, suppose that all incident
+boundaries are strict and that for some fixed column there are at least
+two choices of a row whose deletion with that column leaves a matching.
+Then this orientation succeeds globally. The deletion condition holds
+for every fixed column of any block of size two, three or four.
+\end{lemma}
+\begin{proof}
+For the deletion assertion apply Lemma~\ref{lem:local}. After a column
+is removed, among three rows at most one surviving pair has the one
+forbidden involution difference. Among four rows at most one surviving
+triple can be an orbit of a specified order-three translation.
+The two-row case is immediate.
+
+Choose the specified successful block as the anchor. Each failing
+block selects the adjacent boundary towards the anchor, calling its
+neighbour there its parent. Start with internal matchings on all
+successful blocks. Process failures in increasing distance from the
+anchor. For a child $i$ take an unused internal edge $(a_j,b_j)$ out
+of its parent $j$. The anchor can donate twice and any other parent at
+most once. A previously processed failure still has at least one
+internal edge since it had at least two rows.
+
+Choose the fixed column $b_i$ and one of the available omitted rows
+$a_i$ in the child. Keep the matching on the remainder and insert
+$(a_i,b_j),(a_j,b_i)$. Both projected colours lie strictly in the
+open gap between the two base colours. Changing $a_i$ changes the
+first actual colour and leaves the second fixed. One choice therefore
+separates them, even when the projections coincide. Distinct selected
+boundaries have disjoint open gaps, all disjoint from the internal
+base colours. Every insertion preserves the matching on the covered
+vertices, as required.
+\end{proof}
+
+\begin{theorem}[One-sided height condition]\label{thm:thin}
+Suppose compatible heights exist such that every fibre on the $A$
+side has at most three elements or has constant doubled value.
+There is no size or multiplicity restriction on the $B$ fibres.
+Then at least one orientation succeeds.
+\end{theorem}
+\begin{proof}
+Work first in reverse. Within a single $B$ height redistribute
+its points among the blocks with this height, keeping the $A$ slots
+fixed. A constant shift accepts every allocation. By
+Lemma~\ref{lem:local} each remaining constraint is on a demand of
+size two or three and forbids a disjoint family of pairs or triples,
+respectively. The forbidden family can depend on the demand.
+
+If any unrestricted slot exists, fill the restricted demands first.
+With at least $k+1$ points available for a demand of size $k$,
+two overlapping $k$-subsets cannot both be forbidden. If every
+demand is restricted and there are at least two, do this until two
+of sizes $p,q$ remain. Of the $\binom{p+q}p\ge6$ allocations at most
+$\lfloor(p+q)/p\rfloor+\lfloor(p+q)/q\rfloor\le5$ are forbidden.
+Thus a remaining failure occupies its entire $B$ fibre.
+
+A failing triple also fills its $A$ fibre, since its shifts vary.
+A failing pair occupying only part of its $A$ fibre has one other
+$A$ point in a singleton block. Among the three labelled shifts
+one can choose two avoiding the forbidden difference. Indeed, use
+equal shifts if available, and otherwise the third shift cannot be
+the prescribed involution translate of either of the original two.
+Exchange the $A$ slots accordingly. These repairs are disjoint and
+the singleton still works. They change no heights.
+
+Each residual failure now fills both fibres, so its incident
+boundaries are strict. If a reverse matching exists on any block of
+size at least two, apply Lemma~\ref{lem:switch}. Otherwise every
+nonsingleton block is a failing pair or triple and admits a forward
+matching by Lemma~\ref{lem:local}. Combine these in the forward
+direction using the strict increase of the base colours.
+\end{proof}
+
+\begin{corollary}\label{cor:height}
+If all nonsingleton blocks fill both fibres and have size at most
+four, with the possible exception of one larger block having its own
+successful direction, the pair has a solution. Moreover, in any
+failure the rational vector space on the input symbols modulo all
+true disjoint-cell collision equations has, on \emph{each} side,
+a class of at least four coincident symbols with at least two
+different actual doubles.
+\end{corollary}
+\begin{proof}
+Choose the larger block as anchor if present, otherwise any
+nonsingleton. Use Theorem~\ref{thm:small-n} and Lemmas~\ref{lem:local}
+and~\ref{lem:switch}. With only singletons either direction works.
+For the second assertion a rational functional avoiding the finitely
+many hyperplanes corresponding to nonzero same-side differences
+separates all distinct same-side vectors. Its values are compatible.
+Apply Theorem~\ref{thm:thin} and its symmetric form.
+\end{proof}
+
+For example, projections into $C_q$ lifting to intervals of diameters
+$L_A,L_B$ give compatible heights when
+$\max\{L_A+2L_B,2L_A+L_B\}<q$. Equality modulo $q$ then gives
+equality of the lifted output heights. This applies even to finite
+groups with no nonzero homomorphism into $\mathbb R$.

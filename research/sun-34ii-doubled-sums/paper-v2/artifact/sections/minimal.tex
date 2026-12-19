@@ -1,0 +1,67 @@
+\section{Constraints on a smallest failure}\label{sec:minimal}
+Assume a pair fails in both directions and has minimum possible
+size among all such pairs. In particular each deletion of one
+row and one column has a solution. For a cell $(a,b)$, in every
+successful direction on the deletion, every solution there uses
+the colour of $(a,b)$ exactly once. Otherwise adjoining that cell
+solves the original problem. We call the disjoint cell with the
+same colour a blocker. Merely having a blocker for every cell is
+insufficient. On $A=B=C_4$ adding $2$ to the row and $1$ to the
+column preserves the forward colour, yet the identity works in both
+directions.
+
+\begin{proposition}\label{prop:cycles}
+For every $a\in A$ there are nonnegative integers $m_{ax}$ with
+\[
+ d_a a=\sum_{x\in A\setminus\{a\}}m_{ax}x,\qquad
+ 2\le d_a=\sum_{x\ne a}m_{ax}\le4n.
+\]
+The identities hold already in the group on formal input symbols
+modulo all true disjoint-cell collisions. The same holds for $B$.
+In the rational quotient of Corollary~\ref{cor:height}, each
+vertex of either input's convex hull has multiplicity at least two.
+\end{proposition}
+\begin{proof}
+Fix $a$. For each $b$ choose one blocker $(x,b')$ and draw an arc
+$b\to b'$ on $B$. In either direction we have
+$2(b-b')=w(x-a)$, with $w=1$ in the forward and $w=4$ in the
+reverse direction. A directed cycle exists, of length between two
+and $n$. Sum around it and group the positive weights by $x$.
+The relations are integer combinations of collision equations.
+A vertex of the finite rational hull uniquely maximizes some linear
+functional among the distinct vectors. The positive weighted average
+forces another input symbol at that vertex.
+\end{proof}
+
+\begin{proposition}\label{prop:exposed}
+For any compatible heights, if a highest fibre has exactly two
+points, the opposite highest fibre has exactly two as well. The
+differences of the two pairs have orders two and four, the former
+being twice the latter. In particular if the ambient group has no
+element of order four, every vertex of the two rational hulls has
+multiplicity at least three.
+\end{proposition}
+\begin{proof}
+A singleton highest fibre on either side gives a top cell without
+a blocker, since both coordinates would have to stay at their
+maxima. Suppose the highest $A$ fibre is a pair of difference $d$.
+For an opposite pair of difference $e$ either direction can fail
+only in the cases $2e=d$ with $2d=0$, or $e=2d$ with $2e=0$,
+by Lemma~\ref{lem:local}. For fixed $d$ only one case is possible.
+In the first case the forbidden pairs are triangle-free, since
+two neighbours of the same point have equal doubles. In the second
+they form disjoint pairs. Thus among any three opposite top points
+one pair admits both orientations, possibly by different bijections.
+Remove both pairs and solve the smaller instance. The chosen pairs
+can be restored in its direction because all their projected colours
+are maximal and the remaining $A$ heights are strictly lower. This
+contradicts minimality. The same deletion rules out two top pairs
+unless one of the stated obstructions holds. Apply an exposing
+functional to obtain the last assertion.
+\end{proof}
+
+At seven points these constraints apply to any failure by
+Theorem~\ref{thm:small-n}. Further, any such failure must generate
+a group containing an element of order four, since otherwise
+its finitely generated subgroup has elementary two-primary torsion
+and Theorem~\ref{thm:split} applies.

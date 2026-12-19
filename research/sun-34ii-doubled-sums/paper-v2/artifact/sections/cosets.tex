@@ -1,0 +1,83 @@
+\section{Full and punctured cosets}\label{sec:cosets}
+
+The next proof uses the proper-arc theorem of Hou, Hu and
+Wang~\cite[Theorem~1.1]{hhw}, also proved by Di and
+Peng~\cite[Theorem~1]{dp}. Given $k<m$ consecutive residues in
+$C_m$, an arbitrary list of $k$ shifts fits them. By commutativity
+this also lets us use that arc as shifts on any $k$ distinct rows.
+We use the theorem only for proper arcs.
+
+\begin{theorem}\label{thm:full}
+If $A$ is a coset of a finite cyclic subgroup $H$, possibly with
+one point removed, then a reverse matching exists for every $B$
+of the required size.
+\end{theorem}
+\begin{proof}
+Translate $A$ into $H$ and start with the full coset. Set $K=2H$
+and $m=\card K$. For the receiving $B$ blocks in $K$-cosets we
+have $d=\card{H[2]}$ copies of every $K$ shift. Thus $d=1$ with
+$m$ odd, or $d=2$. We prove that these copies serve any collection
+of row subsets of $C_m$ of total size $dm$, requiring distinct
+outputs within each subset.
+
+For any $m$, if there are no full subsets, concatenate the
+$d$ copies of $0,1,\ldots,m-1$ and cut this list into segments
+of the requested sizes. Each nonempty segment is a proper cyclic
+arc, even when it crosses a cycle boundary. Apply the proper-arc
+theorem separately to each subset.
+
+For odd $m$ give each full subset one complete copy, assigning
+shift $x$ to row $x$. The outputs $2x$ are distinct. Any remaining
+copies serve the proper subsets by the preceding argument. This
+also covers $m=1$.
+
+For even $m$ we have two copies and argue by induction on $m$.
+Only one or two full subsets remain to consider. With two, assign
+shifts $-2x$ and $1-2x$ on the respective rows $x$. These use the
+required multiplicities and give two local injections. With one,
+assign $-2x$ to row $x$ of that subset, leaving two copies of
+every odd shift. Split each other subset into its two native parity
+classes. Their outputs have opposite parities. Write the rows as
+$e+2y$ and the shifts as $1+2z$. Within a class it suffices to make
+$y+z$ distinct modulo $m/2$. Across all these classes there are
+two copies of every $z$ and the induction hypothesis applies,
+even if some classes are now full.
+
+For a missing point complete $A$ and add a new row to $B$, possible
+since $\card G\ge\card H$. Translate all assigned shifts by the
+element of $K$ taking the added row's shift to the omitted point's
+double. The full multiset and injectivity are unchanged. Give that
+occurrence the omitted label and discard the added pair.
+\end{proof}
+
+\begin{proposition}\label{prop:holes}
+For any finite subgroup $H$ the following hold.
+\begin{enumerate}
+\item If $A,B$ are each a coset of $H$ with two points omitted,
+one orientation succeeds.
+\item If $\card{2H}$ is odd and $A$ is obtained from a coset of
+$H$ by omitting at most one point per doubling fibre, reverse
+succeeds for arbitrary $B$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first assertion translate both sets into $H$. When its
+order is odd apply Arsovski. Otherwise $K=2H$ is proper. Cancel
+pairs of full $K$-cosets by reflection as before. If one side has
+its holes in different cosets, it now has no full coset left.
+Each of its two remaining blocks lacks one row, with empty blocks
+allowed. Any $\card K-1$ shifts in $K$ fit such a block. Add one
+label to make the sum zero, use Hall's prescribed-displacement
+theorem~\cite{hall} on $K$, then translate all row positions to
+put the added label at the missing row and discard it. Thus one
+may allocate the available labels between these two blocks arbitrarily.
+If both sides have concentrated holes, only the two punctured
+cosets survive. Translate into $K$ and induct on subgroup order.
+
+For the second assertion put $d=\card{H[2]}$. After translation
+each shift in $K$ occurs $d-1$ or $d$ times. Assign distinct shifts
+within each $B$ block by the flow of Theorem~\ref{thm:dominance}.
+For $j\le d-1$ blocks the available capacity is $j\card K$,
+and for $j\ge d$ it equals the entire supply. These are all cuts.
+Apply Arsovski inside each block.
+\end{proof}

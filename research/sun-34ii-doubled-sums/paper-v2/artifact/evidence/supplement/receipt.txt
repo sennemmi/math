@@ -1,0 +1,25 @@
+[PASS 1/6] Basic (1.2s)
+  | 'Sun34.recoverSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 2/6] CGenSupport (1.4s)
+  | 'Sun34.PaperC.Support.collision_iff' depends on axioms: [propext]
+  | 'Sun34.PaperC.Support.collision_mem_core' depends on axioms: [propext]
+[PASS 3/6] CGenComponents (1.4s)
+  | 'Sun34.PaperC.Components.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Components.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Components.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Components.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 4/6] CGenCrossModel (3.2s)
+  | 'Sun34.PaperC.Transfer.model_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.model_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Transfer.reflect_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 5/6] CGenRank (3.1s)
+  | 'Sun34.PaperC.Support.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Support.cyclic_two_values' depends on axioms: [propext, Quot.sound]
+  | 'Sun34.PaperC.Support.two_quotient_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Support.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Support.bounded_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 6/6] CGenFiniteSupport (3.1s)
+  | 'Sun34.PaperC.Support.reps_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Support.finiteSetCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SUMMARY: 6/6 passed, 6 rebuilt, 0 failed, wall=7.6s ===
+EXIT_CODE=0

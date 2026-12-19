@@ -1,0 +1,188 @@
+[PASS 1/100] ListQuota (1.7s)
+  | 'Sun34.ListQuota.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 2/100] Basic (2.1s)
+  | 'Sun34.recoverSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 3/100] DominanceMove (2.5s)
+  | 'Sun34.Dominance.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Dominance.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Dominance.decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 4/100] F2Coordinates (4.5s)
+  | 'Sun34.Geometry.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Geometry.quotient_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Geometry.normal_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 5/100] QuotaMoves (2.3s)
+  | 'Sun34.Dominance.donate' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Dominance.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 6/100] IntegerDAG (2.8s)
+  | 'Sun34.DAG.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 7/100] C34PermutationCoupling (5.0s)
+  | 'MPBypass.PermutationCoupling.preserve_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'MPBypass.PermutationCoupling.disjoint_two_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 8/100] C34FiniteLopsided (6.5s)
+  | 'MPBypass.Lopsided.condition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'MPBypass.Lopsided.avoid_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'MPBypass.Lopsided.finite_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 9/100] Rectangle (2.1s)
+  | 'Sun34.Rectangle.extendEither' depends on axioms: [propext, Quot.sound]
+[PASS 10/100] CubeCore (5.8s)
+  | 'Sun34.Cube.of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Cube.row_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 11/100] TwoShifts (2.7s)
+  | 'Sun34.Binary.two_shifts_of_no_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 12/100] FourModel (4.2s)
+  | 'Sun34.Four.fromRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 13/100] TorsionTwo (4.3s)
+  | 'Sun34.sorted_by_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.torsion_killed_by_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 14/100] CubeBlock00 (2.5s)
+[PASS 15/100] CubeBlock02 (3.6s)
+[PASS 16/100] CubeBlock01 (3.8s)
+[PASS 17/100] C34RainbowMatching (5.3s)
+  | 'MPBypass.Rainbow.card_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'MPBypass.Rainbow.count_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'MPBypass.Rainbow.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 18/100] CubeBlock04 (3.6s)
+[PASS 19/100] CubeBlock08 (3.6s)
+[PASS 20/100] CubeBlock03 (7.0s)
+[PASS 21/100] CubeBlock05 (6.9s)
+[PASS 22/100] CubeBlock06 (6.9s)
+[PASS 23/100] CubeBlock09 (7.5s)
+[PASS 24/100] CubeBlock10 (7.3s)
+[PASS 25/100] CubeBlock12 (7.5s)
+[PASS 26/100] CubeSanity (2.0s)
+[PASS 27/100] FourPerms (3.8s)
+[PASS 28/100] FourL00B00 (3.2s)
+[PASS 29/100] FourL00B01 (3.0s)
+[PASS 30/100] CubeBlock07 (25.6s)
+[PASS 31/100] FourL00B02 (2.8s)
+[PASS 32/100] FourL00B03 (2.9s)
+[PASS 33/100] CubeBlock11 (25.0s)
+[PASS 34/100] FourL00B04 (3.2s)
+[PASS 35/100] FourL00B05 (3.3s)
+[PASS 36/100] CubeBlock13 (25.1s)
+[PASS 37/100] FourL00B06 (3.2s)
+[PASS 38/100] CubeBlock14 (24.5s)
+[PASS 39/100] FourL00B07 (3.0s)
+[PASS 40/100] FourL00B08 (3.2s)
+[PASS 41/100] FourL00B09 (3.3s)
+[PASS 42/100] FourL00B10 (3.0s)
+[PASS 43/100] FourL00B11 (3.2s)
+[PASS 44/100] FourL00B12 (3.3s)
+[PASS 45/100] FourL00B13 (3.0s)
+[PASS 46/100] FourL00B14 (3.1s)
+[PASS 47/100] OddSnevily (7.3s)
+  | 'Sun34.OddPart.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 48/100] OrbitCapacity (3.9s)
+  | 'Sun34.Binary.quotas' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 49/100] FourL01B03 (11.7s)
+[PASS 50/100] PairAllocation (2.8s)
+  | 'Sun34.Pairs.pair_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Pairs.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 51/100] BinaryArithmetic (5.6s)
+  | 'Sun34.Binary.reject_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Binary.reject_four_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Binary.classify_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 52/100] CubeEncoding (2.8s)
+  | 'Sun34.Cube.color_model' depends on axioms: [propext, Quot.sound]
+[PASS 53/100] BinaryMatching (3.0s)
+  | 'Sun34.Binary.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 54/100] Ferrers (2.1s)
+  | 'Sun34.Dominance.galeRyser' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 55/100] FourL01B01 (22.8s)
+[PASS 56/100] ElementaryPairs (2.5s)
+  | 'Sun34.Elementary.two_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 57/100] FourSlots (2.0s)
+  | 'Sun34.FourSlots.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.FourSlots.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 58/100] FourL01B00 (24.1s)
+[PASS 59/100] FourL01B02 (23.1s)
+[PASS 60/100] TwoRowAllocation (1.9s)
+  | 'Sun34.TwoRow.rebalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 61/100] PairedGlobal (2.9s)
+  | 'Sun34.Paired.global_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 62/100] SplitLopsided (4.3s)
+  | 'MPBypass.Rainbow.matching_by_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 63/100] ElementaryFour (3.1s)
+  | 'Sun34.Elementary.upToFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.globalFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 64/100] AffineFits (3.3s)
+  | 'Sun34.Elementary.Fits.toMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.Fits.delete' depends on axioms: [propext]
+  | 'Sun34.Elementary.Fits.double' depends on axioms: [propext, Quot.sound]
+[PASS 65/100] DifferentialLoad (5.3s)
+  | 'Sun34.Differential.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 66/100] FullBlocks (3.1s)
+  | 'Sun34.Full.full_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 67/100] PlaneFibers (3.8s)
+  | 'Sun34.Elementary.affinePlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 68/100] BlockGlue (2.7s)
+  | 'Sun34.Glue.fromLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 69/100] C4Blocks (3.1s)
+  | 'Sun34.C4Blocks.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.C4Blocks.same_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 70/100] FourL02B02 (15.0s)
+[PASS 71/100] PlaneQuartet (3.8s)
+  | 'Sun34.Elementary.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 72/100] FourL02B00 (18.6s)
+[PASS 73/100] PrimePartial (3.0s)
+  | 'Sun34.Full.global_of_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 74/100] FourL02B01 (18.5s)
+[PASS 75/100] QuotaSnevily (3.7s)
+  | 'Sun34.Quota.fromAssignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Quota.twoRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 76/100] PlaneTriple (2.3s)
+  | 'Sun34.Elementary.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 77/100] SmallResidues (3.6s)
+  | 'Sun34.Small.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 78/100] CubeEven (3.2s)
+  | 'Sun34.Elementary.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 79/100] AlonPrime (5.3s)
+  | 'Sun34.Alon.commonPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 80/100] CubeStructural (2.7s)
+  | 'Sun34.Elementary.rankThreeLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Elementary.rankThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 81/100] GaleSnevily (3.6s)
+  | 'Sun34.Quota.galeSnevily' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Quota.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 82/100] FourLocal (5.9s)
+  | 'Sun34.FourLocal.flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.FourLocal.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 83/100] FourL03B01 (8.4s)
+[PASS 84/100] C4LocalGlue (3.1s)
+  | 'Sun34.C4Blocks.flexBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.C4Blocks.fullBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 85/100] CubeBlock15 (80.4s)
+[PASS 86/100] AmbientDominance (3.7s)
+  | 'Sun34.Quota.supportedDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Quota.intrinsicComparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 87/100] TwoPrimary (3.7s)
+  | 'Sun34.Quota.twoPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 88/100] FourL03B00 (13.7s)
+[PASS 89/100] C4Engine (3.0s)
+  | 'Sun34.C4Blocks.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 90/100] FourL04B00 (9.0s)
+[PASS 91/100] CubeCertificates (11.0s)
+  | 'Sun34.Cube.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 92/100] CubeMain (1.9s)
+  | 'Sun34.Cube.encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Cube.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 93/100] FourL05B00 (6.5s)
+[PASS 94/100] FourL06B00 (4.3s)
+[PASS 95/100] FourL07B00 (3.2s)
+[PASS 96/100] FourL08B00 (2.8s)
+[PASS 97/100] SizeFour (2.1s)
+  | 'Sun34.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 98/100] SmallPrimeGlobal (48.8s)
+  | 'Sun34.Small.partial3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Small.partial5' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.Small.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 99/100] SmallDoubleRange (2.1s)
+  | 'Sun34.Small.globalDoubleRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 100/100] SetResults (3.3s)
+  | 'Sun34.smallCosetsSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.cubeCosetsSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.twoPrimarySets' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SUMMARY: 100/100 passed, 100 rebuilt, 0 failed, wall=152.2s ===

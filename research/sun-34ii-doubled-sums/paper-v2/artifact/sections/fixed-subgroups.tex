@@ -1,0 +1,117 @@
+\section{Finite counterexample kernels for common subgroups}
+\label{sec:kernel}
+
+Assume \(2A\subseteq\alpha+H\) and \(2B\subseteq\beta+H\)
+for a fixed finite abelian subgroup \(H\), with \(h=\card H>1\).
+For each nonempty \(H\)-coset block, record its histogram of
+doubled values after subtracting the offset of its own side.
+The block size and this histogram define its coarse type.
+
+\begin{lemma}[Rectangle extension]\label{lem:rectangle}
+If \(A\) contains \(\ell\) blocks of one coarse type of size \(k\)
+and \(B\) contains \(k\) blocks of one coarse type of size \(\ell\),
+delete these blocks on both sides. Any matching on the remainder
+extends to the whole instance in its own orientation.
+\end{lemma}
+\begin{proof}
+In each selected \(A\)-block, order the \(k\) elements by the
+same sequence of doubled values, using any tie ordering.
+Order the selected \(B\)-blocks of size \(\ell\) similarly
+on their side. Pair position \(i\) in selected \(A\)-block \(j\)
+with position \(j\) in selected \(B\)-block \(i\).
+Each \(A\)-block then receives a constant doubled value
+from \(B\), and each \(B\)-block a constant doubled value
+from \(A\). This is one pairing that works on the deleted
+part in both orientations. Different row cosets do not
+collide, and whole row cosets were deleted from both sides.
+Thus the matching on the complement extends in its chosen
+orientation.
+\end{proof}
+
+\begin{theorem}[A bounded core]\label{thm:kernel}
+Put \(t=\card{H[2]}\), \(s=h/t=\card{2H}\), and
+\[
+ M=(h-1)t h(t+1)^s/2,\qquad N_H=\max\{M,h^2+3\}.
+\]
+If there is any counterexample of size \(n\ge4\) under this
+common-subgroup hypothesis, there is one with
+\(4\le n\le N_H\). For comparison, this reduction from the first
+version gives \(N_{C_6}=810\) and \(N_{C_8}=4536\).
+Theorem~\ref{thm:cyclic} settles both cases directly.
+\end{theorem}
+\begin{proof}
+A coset block of size \(k\) issues a histogram supported on
+one coset of \(2H\) in \(H\), with at most \(t\) elements
+in each colour. The number \(T_k\) of possible coarse types
+is therefore at most \(t[x^k](1+x+\cdots+x^t)^s\).
+Summing \(kT_k\) and using the derivative at \(1\) bounds the
+sum by \(t h(t+1)^s/2\). If each type has at most \(h-1\)
+blocks on one side, that side has at most \(M\) elements.
+If \(n>N_H\), both sides therefore have a type occurring in
+at least \(h\) blocks. Their sizes \(k,\ell\) are at most
+\(h\), so Lemma~\ref{lem:rectangle} permits deletion of
+\(k\ell\le h^2\) points on each side. The remainder must fail
+in both directions, since success there would extend.
+Its size is still at least four. Repeating until \(n\le N_H\)
+proves the reduction. For \(C_6\) use \(t=2,s=3\), giving
+\(5\cdot2\cdot6\cdot3^3/2=810>6^2+3\). For \(C_8\) use
+\(t=2,s=4\), giving \(7\cdot2\cdot8\cdot3^4/2=4536>8^2+3\).
+\end{proof}
+
+\begin{proposition}[Exact finite quota systems]\label{prop:quota}
+For fixed \(H\), allowing the ambient group to vary, existence of a counterexample with common doubled
+cosets reduces to two finite integer feasibility tests for each
+pair of bounded type inventories.
+\end{proposition}
+\begin{proof}
+For a block \(g+S\) with \(\varnothing\ne S\subseteq H\),
+let \(q=2g-\alpha\) on the \(A\)-side, using \(\beta\) on
+the \(B\)-side. The refined type \(T=(S,q)\) issues the
+histogram \(D(T)\) of \(q+2S\), with labels counted by
+multiplicity. Let \(U(S)\) be the finite set of admissible
+shift histograms for rows \(S\). Enumerate it by all injections
+\(\varphi:S\to H\), recording the multiset
+\(\{\!\{\varphi(s)-s:s\in S\}\!\}\).
+
+Let \(a_T,b_T\) count the two sides' refined types. The forward
+orientation is possible if and only if there are nonnegative
+integers \(y_{T,u}\) such that
+\begin{equation}\label{eq:ilp}
+ \sum_{u\in U(S_T)}y_{T,u}=a_T,\qquad
+ \sum_{T,u}y_{T,u}u=\sum_T b_TD(T),
+\end{equation}
+where the second equation holds colour by colour. An existing
+matching gives these counts. Conversely, select the specified
+histograms for the \(A\)-blocks and use the second equation
+to distribute individual \(B\)-labels to their slots. Each block
+has an injection witnessing its chosen histogram. Coset separation
+gives a full forward matching. Interchanging \(a,b\) gives the
+reverse test. Existence of a counterexample is equivalent to
+infeasibility of both systems for some inventory pair with
+common total \(n\) in the bounds of Theorem~\ref{thm:kernel}.
+
+For the latter equivalence over all ambient groups, arbitrary inventories in that range
+are realizable. Write \(H=\prod_i C_{d_i}\) and embed it in
+\(H'=\prod_i C_{2d_i}\) by the coordinatewise even embedding.
+Each \(q\in H\) then has a doubling preimage \(g\) in \(H'\).
+In \(H'\times C_2^m\) choose a different tag on each
+same-side block, so that blocks inhabit distinct \(H\)-cosets.
+Tags do not affect doubles and may be reused on opposite
+sides. With \(2^m\ge n\) there are enough tags and the
+specified zero-offset types all occur. In particular the
+orders-six and -eight kernels can be realized in
+\(C_{12}\times C_2^{10}\) and \(C_{16}\times C_2^{13}\),
+respectively.
+\end{proof}
+
+\begin{example}[Local obstructions]\label{ex:local}
+The row sets \(\{0,1,2,4\}\subset C_6\) and
+\(\{0,2,4,6\}\subset C_8\) cannot receive shifts
+\(\{\!\{0,0,2,2\}\!\}\). In the first example there is a full
+three-cycle and one singleton for translation by \(2\).
+In the second there is a full four-cycle. Neither permits
+two shifted rows, by Lemma~\ref{lem:orbit}. The first row set
+has no nonzero period, so aperiodicity alone does not remove
+this obstruction. Neither example is a counterexample to the
+global two-orientation problem.
+\end{example}

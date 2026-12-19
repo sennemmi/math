@@ -1,0 +1,74 @@
+\subsection{One exceptional double per level}
+
+\begin{theorem}\label{thm:thick}
+For compatible heights suppose $A$ occupies at least two levels.
+At each level of $A$ suppose all but at most one point have the
+same doubled value. Then the reverse orientation succeeds.
+\end{theorem}
+\begin{proof}
+Use the same sorted blocks, with the $B$ points as receiving rows.
+In each $A$ level choose a common double and, if needed, mark the
+one exceptional point. A block containing the exception, of size
+$k\ge2$, requires $k-1$ copies of the common shift and one differing
+by $t\ne0$. A receiving subset $S$ of size $k$ fails precisely
+when $S+t=S$, since otherwise a row can escape. Such forbidden
+subsets are unions of whole orbits of length at least two. No two
+of them share a $(k-1)$-subset. In a pool of $M$ rows, counting
+these subsets bounds the forbidden fraction by
+$\binom M{k-1}/(k\binom Mk)=1/(M-k+1)$.
+
+Whenever a $B$ level meets more than one block, allocate its points
+to meet all demands, regardless of the exception placements. If
+any places are unrestricted, fill restricted blocks first. There
+are at least $k+1$ available rows for a demand of size $k$.
+Otherwise fill all but two demands in the same way. For the last
+two of sizes $p,q\ge2$, a uniformly random partition fails with
+probability at most $1/(q+1)+1/(p+1)<1$.
+
+Place each exception where it succeeds if possible. A failure can
+remain only in an $A$ level consisting entirely of whole $B$ levels
+of size at least two, each invariant under the relevant $t$.
+Call such a level a difficult interval. Its exception can be put at
+either end block. Omitting this column leaves constant shifts with
+any one receiving row omitted. At each outer boundary both heights
+change strictly.
+
+Regard each difficult interval as one node of the ordered list,
+and each other block as one successful node. If there is no
+difficult interval we are done. Choose a centre by the following
+rules. Outside the centre put each exception in the end block
+nearest the centre. Process these intervals outwards by the
+exchange in Lemma~\ref{lem:switch}. Their inner neighbour donates
+one internal edge from its adjacent block. A previously repaired
+interval has at least one such edge even when it has a single
+block, and any noncentral node receives at most one request.
+
+\begin{itemize}
+\item A successful block of size at least two can serve as centre,
+as can a singleton with at most one difficult neighbour. Its edges
+suffice for all requests.
+\item If two difficult intervals touch, put their exceptions in
+the facing blocks. Leave a hole in each and cross the two holes.
+Both projected colours lie in the open boundary gap. Varying one
+omitted $B$ row separates the actual colours. Both blocks retain
+an internal edge.
+\item Otherwise a singleton lies between two difficult intervals.
+Indeed, in the absence of either previous choice, all successful
+nodes are such singletons and a lone difficult interval would mean
+a single $A$ level. In the two facing blocks and the singleton use
+the three holes indexed $0,1,2$ in order. Assign the omitted
+columns to rows by $A_0\to B_1$, $A_1\to B_2$, $A_2\to B_0$.
+The first two projected colours lie in the two distinct open
+boundary gaps. The third lies strictly between the outer bases
+and can agree in projection with at most one of the first two.
+Vary $B_0$ to avoid that actual equality. No internal colour
+remains at the middle base.
+\end{itemize}
+The outer exchanges use disjoint gaps outside the central span.
+All edges therefore have distinct reverse colours.
+\end{proof}
+
+The two-level requirement matters for this prescribed direction.
+With just one exceptional double overall, a receiving set invariant
+under its difference defeats the reverse assignment. We return to
+this case after the local lemma in Section~\ref{sec:load}.

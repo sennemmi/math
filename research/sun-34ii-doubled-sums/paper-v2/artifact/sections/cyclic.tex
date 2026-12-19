@@ -1,0 +1,220 @@
+\section{Common cyclic subgroups of orders six and eight}\label{sec:cyclic}
+
+\begin{theorem}\label{thm:cyclic}
+Let $H\le G$ be cyclic of order six or eight. If
+$2A\subseteq\alpha+H$ and $2B\subseteq\beta+H$, one orientation
+succeeds for every $n$.
+\end{theorem}
+
+A block is the intersection of an input with an occupied $H$-coset.
+In its own coordinates $g+S$ it receives shifts on $S$ and supplies
+the multiset $q+2S$, where $q=2g-\alpha$ on the $A$ side and
+$q=2g-\beta$ on the $B$ side. The offset is subtracted once for
+the entire supplying side. In particular each individual block
+supplies shifts of one parity. Matching counts of equal shifts suffices,
+since their labels can subsequently be assigned bijectively.
+
+\subsection{Finite local calculation}
+Identify $H$ with $C_m$. Let $U$ denote one unrestricted place and
+$I$ a pair of places accepting all pairs except those differing by
+$m/2$. For $m=6$ let $J$ accept every mixed-parity triple and those
+single-parity triples whose residues sum to zero modulo three.
+For $m=8$ let $Q$ accept every mixed-parity quadruple. For a
+single-parity quadruple write the shifts as $z+2x$ with a common
+$z\in\{0,1\}$ and $x\in C_4$. Then $Q$ requires $\sum x=0$ in $C_4$.
+An addition of symbols means that the list can be partitioned among
+the indicated demands.
+
+\begin{lemma}\label{lem:cyclic-table}
+The following are all proper nonempty row shapes, up to translation,
+that can reject a shift list of their size. Digits denote residues.
+For six the descriptions are exact. For eight all mixed lists fit
+every proper shape, and the descriptions are exact for single-parity
+lists. Unlisted shapes are unrestricted.
+\begin{center}
+\begin{tabular}{llr@{\qquad}llr}
+\toprule
+$C_6$ & Demands & Rejected & $C_8$ & Demands & Rejected\\
+\midrule
+03 & $I$ & 3 & 04 & $I$ & 4\\
+024 & $J$ & 12 & 0145 & $2I$ & 8\\
+0124 & $J+U$ & 6 & 0246 & $Q$ & 50\\
+0134 & $2I$ & 6 & 01246 & $Q+U$ & 32\\
+ & & & 012346 & $Q+2U$ & 8\\
+ & & & 012456 & $Q+I$ & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+Here are the full enumeration rules for this finite lemma. Use the
+lexicographically least sorted translate of each subset of sizes
+$1,\ldots,m-1$. Start with the single state $(\varnothing,0)$.
+On processing a row $x$, replace each state $(D,h)$ by
+\[
+ (D\cup\{y\},h+e_{y-x})\qquad (y\in C_m\setminus D),
+\]
+where $e_i$ is the unit histogram at $i$. Induction on the rows
+shows that the terminal histograms are precisely those realized
+by injections into the outputs. Compare them with all weak
+$m$-compositions of $\card S$, adding histograms to test sums of
+demands. This gives the displayed rejection counts, including both
+parities. The two local programs in Appendix~\ref{sec:verification}
+also check feasibility starting from the proposed shifts. The numbers
+of translation classes and class--histogram pairs are $(12,923)$
+and $(34,20\,132)$, respectively.
+\end{proof}
+
+\paragraph{Pairing rule.}
+A list of even length fits pure $I$ demands unless it consists of
+two opposite values with odd multiplicities. Pair equal labels.
+If at least four distinct remainders survive, split them equally
+and pair across the split avoiding opposite pairs. The forbidden
+edges form a matching, so a cyclic shift of an indexing extending
+that matching suffices. For two opposite remainders, break up an
+equal pair of any third value and use one copy with each. If there
+is also at least one free place, fill the $I$ demands greedily,
+since among three labels some pair is allowed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic}]
+Induct on $n$, including zero. When both sides contain a full block,
+match one full block on each by reflection and delete both.
+They can be restored in either direction by coset separation.
+Hence assume $A$ has only proper blocks. We use the table to allocate
+shifts. The demands describe acceptance within physical blocks.
+Only entire physical blocks will be removed in the induction.
+
+\smallskip\noindent\textbf{Order six.}
+Write the demands on a side with proper blocks as $iI+jJ+fU$.
+Every five labels contain a triple fitting $J$. In one parity,
+among five residues modulo three there are three equal or three
+distinct. In mixed parity one can take a mixed triple. In fact $I+J$
+accepts all five. For mixed parity take two from the majority class
+for $I$, leaving a mixed triple. For one parity take the triple
+first. Hence if $i,j>0$ reserve $I+J$ and fill the other demands
+greedily, using at most three candidates for an $I$ and five for
+a $J$. The pairing rule covers $j=0$ except possibly pure $I$.
+
+For $i=0$, two or more free places allow greedy triple selection.
+With pure $J$ and mixed parity remove zero-sum triples from either
+parity class of size at least five. Both classes remain nonempty.
+The remaining total is three or six, with both counts at most four,
+so split into mixed triples. With one parity and pure $J$ the
+exact condition is zero total modulo three, by the same removal
+until the last triple. With one free place and at least one $J$,
+a mixed list can lose a singleton and stay mixed. In one parity
+it suffices to remove a label representing the total modulo three,
+possible whenever all three residues occur.
+
+If a pure $I$ side fails to receive the other supply, the latter
+has just one residue modulo three. Doubling is invertible modulo
+three, so every block of the supplying side is a singleton or an
+opposite pair. Every physical block on the pure $I$ side is a union
+of opposite pairs, issuing even counts of each label. Put equal
+pairs on all the opposite rows and use the leftovers on singletons.
+This solves the other direction.
+
+If neither side has a full block, only inventories $jJ+fU$ with
+$f\in\{0,1\}$ remain on both sides. The totals force the same $f$
+and $j$. Each physical 024 supplies one of each residue modulo
+three in a single parity, and 0124 supplies such a triple and one
+extra. Thus the issued triples fit the other demands directly.
+If $B$ has a full block, all residues occur and $f=1$ is settled.
+For pure $J$ every $A$ block is a physical 024. If there are two,
+the full block supplies two balanced triples. If there are at least
+three, select two issuing the same parity and delete them together
+with one full $B$ block. Forward use the same two triples. In
+reverse give each parity half of the full block one issued triple,
+matching equal residues modulo three. Output residues double and
+the two output parities differ. This packet extends either choice
+on the remainder.
+
+\smallskip\noindent\textbf{Order eight.}
+Write the demands as $qQ+iI+fU$. Every mixed supply fits.
+If $q=0$ use the pairing rule. Otherwise fill the free places and
+pairs from a current majority parity, retaining both parities.
+When choosing a pair at least six labels remain, so three of one
+parity are available. Among seven $C_4$ residues there is a
+zero-sum quadruple. Form three disjoint pairs of equal parity within
+each pair. Two of the three even sums coincide and together give
+zero. Use this to remove quadruples from a parity class of size
+at least seven, applying the rule to its $x$ coordinates. Both
+classes remain present. Their counts are now at most six each
+and total four, eight or twelve. For eight each count is at least
+two, and for twelve both are six. In every case partition into
+mixed quadruples. The table makes these allocations sufficient
+even if a physical block receives a mixed list.
+
+When both supplies are homogeneous the two images lie in translates
+of $2H\simeq C_4$, covered by Theorem~\ref{thm:small-H}. Thus if
+$B$ also has only proper blocks we are done. Otherwise the only
+case requiring attention is a homogeneous $B$ supply with a full
+block. This gives at least two of each $x\in C_4$. With $q=0$ the
+pairing rule suffices. Assume $q>0$. In these coordinates every
+zero-sum list of length divisible by four splits into zero-sum
+quadruples by the seven-label observation and the last four terms.
+
+\begin{itemize}
+\item If $i=0$ and $f=1$ or $2$, take a singleton or pair summing
+to the total for the free places. For $f\ge3$ fill every $Q$
+greedily.
+\item For $i=1,f=0$ remove an allowed pair of the total sum. Equal
+values give either even sum and adjacent values give either odd sum.
+\item If $i,f\ge1$, reserve $Q+I+U$ and fill other demands greedily.
+Any seven fit the reserve by first choosing a zero-sum quadruple
+and then an allowed pair among the other three.
+\item For $i\ge2,f=0$ protect three distinct values while filling
+all but $Q+2I$. At least twelve labels remain before each quadruple
+removal and at least ten before each pair removal. Of the
+$\binom{11}3=165$ four-colour histograms of size eight, the only
+ones failing $Q+2I$ are two opposite values of odd multiplicities.
+This last finite check subtracts each contained zero-sum quadruple
+and applies the pairing rule to the rest, giving eight rejections
+as verified in \path{evidence/c8_local.py}. The three protected
+values exclude all eight.
+\end{itemize}
+
+Thus only pure $Q$ remains. Every physical $A$ block is a full parity
+half 0246, issuing two copies each of opposite shifts. Two such blocks
+receive a full $B$ supply by splitting its four values into opposite
+pairs, each value taken twice. If there are exactly two blocks this
+finishes. Otherwise choose two issuing the same parity. For the
+reverse matching put their packets on different parity halves of
+the full $B$ block. Within each half assign one constant shift to
+one opposite pair of rows and the other to the other pair. The
+relative shift is the involution, preserving each pair as a set.
+The two halves give disjoint output parities. Remove this packet
+and apply induction as before.
+\end{proof}
+
+\subsection{Different subgroups on the two sides}
+\begin{proposition}\label{prop:cross}
+Suppose $2A\subseteq\alpha+K_A$ and $2B\subseteq\beta+K_B$.
+Suppose there are embeddings $\phi_A,\phi_B$ of $K_A,K_B$ into
+a finite abelian group $H$ agreeing on $K_A\cap K_B$. If the common
+$H$ assertion holds in every ambient group, this pair has a solution.
+\end{proposition}
+\begin{proof}
+Split $A$ into $K_B$-cosets. In a block $a_0+S$ with $0\in S$ put
+$q=2a_0-\alpha\in K_A$. For $x\in S$ we have
+$2x\in K_A\cap K_B$, hence
+$\phi_A(q+2x)=\phi_A(q)+2\phi_B(x)$.
+Write $H=\prod C_{d_i}$ and embed it by coordinatewise doubling in
+$\prod C_{2d_i}$. Choose $p$ with $2p=\phi_A(q)$ in this enlargement,
+identifying $H$ with its image. Replace the rows by $p+\phi_B(x)$
+and attach a distinct common tag to each block in an extra elementary
+two-group. Tags vanish on doubling. Do the symmetric construction
+for $B$. The model has doubled images in $H$ on both sides.
+An actual forward collision could only occur within a single
+$A$ block, and its difference maps under $\phi_B$ to the model
+colour difference. Reverse collisions likewise map under $\phi_A$.
+Thus a model solution transfers on the original labels.
+\end{proof}
+
+In particular cyclic $K_A,K_B$ suffice when the least common multiple
+of their orders is $4,6$ or $8$. Embed both in the cyclic group of
+that order. Adjust one embedding on its image by a unit extending
+the required unit on the intersection. Such a lift exists prime
+power by prime power by the Chinese remainder theorem. For elementary
+two-groups of rank at most three, extend a common basis of the
+intersection in the two domains and use Theorem~\ref{thm:cube}.

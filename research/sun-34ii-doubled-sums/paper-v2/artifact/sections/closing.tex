@@ -1,0 +1,52 @@
+\section{The coefficient and the remaining question}\label{sec:end}
+
+\begin{proposition}\label{prop:multiplier}
+For every integer $c\ge3$ there are arbitrarily large equal-size
+inputs with no solution in either orientation for coefficients
+$1,c$.
+\end{proposition}
+\begin{proof}
+For odd $c$ take both inputs to be all of $C_{2m}$. Their sum is
+the nonzero involution $m$, whereas either output sum is
+$(1+c)m=0$, so the outputs cannot exhaust the group.
+
+For even $c\ge4$ take $M\ge1$ and $G=C_{2c^2}\times E$, where
+$E$ is an elementary two-group of order at least $2M+2$.
+Let $t=(c,0)$ have order $2c$ and $s=ct$ have order two.
+Take $A$ to consist of $M$ full $t$-orbits through points $(0,e)$
+of distinct tags, and the two points over one further tag with
+first coordinates $0,c$. Its $c$-multiples are $0,s$, with
+$cM+1$ occurrences of $s$.
+
+The fibres of multiplication by $c$ over $0,t$ each have size
+$c\card E$ and are unions of $s$-pairs since $cs=0$. Take $B$
+to contain two such pairs from the $t$-fibre and $cM-1$ from the
+zero fibre. Both sizes are $2cM+2$. Forward, four rows must shift
+by $t$. In a complete orbit a shifted row forces its successor to
+shift too. Each orbit has length $2c>4$ and only two other rows
+exist. Reverse, the complete $s$-pairs in $B$ require an even
+number of shifts by $s$, contrary to $cM+1$.
+\end{proof}
+
+For $c=2$ the first orbit in this construction would have length
+four, so the obstruction disappears. The case of two arbitrary
+seven-point inputs remains unresolved here. A smallest failure
+would have trivial common period by Proposition~\ref{prop:lifts},
+and in the rational collision quotient it would have the large
+classes on both sides described in Corollary~\ref{cor:height}.
+For seven points, Theorem~\ref{thm:seven-height} requires the full
+collapse of each side. Appendix~\ref{sec:witness} bounds the actual
+difference subgroup, leaving a finite search.
+
+\paragraph{Provenance.}
+This revision builds on the first version~\cite{vone} and the
+subsequent collaborative research notes on integer certificates,
+block allocations and switching. The companion files provide the
+proof data and verification procedures described in
+Appendix~\ref{sec:verification}.
+
+\paragraph{AI assistance.}
+AI tools assisted mathematical exploration, code and formal proof
+development, and manuscript drafting and revision. The mathematical
+claims rely on the written arguments, the stated published inputs,
+and the independently checkable certificates described above.

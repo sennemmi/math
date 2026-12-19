@@ -1,0 +1,149 @@
+\section{Verification and finite replay}\label{sec:verification}
+
+\paragraph{Archived Lean coverage of the first version.}
+The archived Lean~4.33.1 empty project-cache log reports \(100/100\)
+modules passed, \(100\) rebuilt, zero failures, and \(152.2\) seconds.
+The preinstalled Lean and Mathlib were retained in that run.
+The source and transcript audit verified all 100 source hashes
+after restoring the documented line endings, and all 87 axiom
+receipts. Their dependencies were subsets of
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Of these,
+83 receipts listed all three, three listed \texttt{propext} and
+\texttt{Quot.sound}, and one listed \texttt{propext} alone.
+The local source scope contains no proof placeholders, native
+proof oracle, or custom axioms.
+
+Selected interfaces follow. \texttt{Finset} means a finite set,
+and a labelled interface uses injective maps from a common
+finite index type unless otherwise noted.
+\begin{itemize}
+\item \texttt{Sun34.four} (module \texttt{SizeFour}) is the finite-set
+statement of Theorem~\ref{thm:small-n} for two sets of cardinality
+four. \path{Sun34.DAG.Cert.sound} gives generic soundness for a
+certificate with an additive evaluation, injective evaluated inputs
+and vanishing root relations.
+\item \path{Sun34.torsion_killed_by_two} assumes all finite-order
+elements are doubled to zero and yields a single permutation
+succeeding in both orientations (Theorem~\ref{thm:torsion-two}).
+\path{Sun34.Binary.binary} assumes there are at most two distinct
+doubled labels on each side (Theorem~\ref{thm:two-labels}).
+\item \path{Sun34.smallCosetsSets} takes two equicardinal
+finite sets, a common finite subgroup of order at most five, and
+the two translated inclusions (Theorem~\ref{thm:small-H}).
+\path{Sun34.cubeCosetsSets} takes the same
+set and inclusion data plus an injective additive map from
+the subgroup into an elementary cube. The labelled
+\path{Sun34.Elementary.rankThree} and
+\path{Sun34.Cube.global} use, respectively, a geometric and a
+separate finite-certificate argument for the local step in
+Theorem~\ref{thm:cube}.
+\item \path{Sun34.Differential.forward} assumes \(n\ge3\), an
+injective row enumeration, a finite linearly ordered index type,
+and bounds \(R,C\) for the row and column collision triple counts
+with \(8(R+C)\le n(n-1)\). No column injectivity is needed in that
+interface. This is the engine of Theorem~\ref{thm:lll}.
+\path{Sun34.Rectangle.extendEither} takes injective labels,
+a separating quotient map, ordered equal doubled sequences
+within each selected class of blocks, constant projected
+doubles on each side, and a complement matching. It proves the
+extension in Lemma~\ref{lem:rectangle}.
+\item \path{Sun34.Dominance.galeRyser} takes antitone row quotas,
+the column-capacity bound by the number of rows, all prefix
+inequalities and equality of total counts. It produces a label
+allocation with the given row sizes and no repeated column
+coordinate within a row.
+\end{itemize}
+
+\paragraph{Kernel checks with explicit external arguments.}
+\path{Sun34.Quota.comparable} (module \texttt{GaleSnevily})
+takes \path{Sun34.OddPart.FiniteOddSnevily},
+an exponent-two factor, a factor with no nonzero element
+killed by two, two injective labels, antitone row enumerations,
+and one of the two dominance inequalities.
+\path{Sun34.twoPrimarySets} takes the same published argument,
+equicardinal finite sets, the premise \(4x=0\Rightarrow2x=0\),
+and at most one nonzero involution. These premises distinguish
+Theorem~\ref{thm:dominance} from an assertion about arbitrary
+groups having a single involution. The finite odd-order input
+quantifies over finite additive abelian groups of odd order
+and two injective lists of equal length.
+\path{Sun34.Alon.commonPrime} takes the explicit
+\path{Sun34.Alon.Theorem12} premise (the prime-field multiset
+statement for \(k<p\)), a finite common subgroup of prime
+order, injective labels, and the two coset inclusions. The Lean statements take these results as explicit arguments.
+
+\paragraph{A separate six-module run.}
+The companion supplement preserves six sources, including a copy
+of \path{Basic.lean}, and a separate transcript reporting six
+rebuilds and 17 axiom lists under Lean~4.33.1. All listed
+dependencies again lie in the same three-element set. In particular,
+\path{Sun34.PaperC.Support.finiteSetCore} supplies representatives,
+the finite two-torsion bound and the two collision implications at
+the start of Theorem~\ref{thm:support}. Other modules cover the
+combination of component permutations and collision reflection
+in a transfer model. The rectangle count for that theorem, the
+whole cyclic allocation proof, the switching and fourth-multiple theorems and the
+nine-point split-group result are written arguments. The first two
+archived runs share a module. Their counts are kept separate.
+
+\paragraph{Combined local-table run.}
+A later Lean~4.33.1 archive reports 82 modules rebuilt and 116
+axiom lists within the same three-axiom set. Its source inventory
+shares 25 modules with the first run and two further modules with
+the six-module supplement. For each of the 12 and 34 canonical
+proper shapes, respectively, a \texttt{positive} theorem in
+\path{Sun34.PaperC.Tables} proves feasibility for sorted histograms
+passing the specified test. The run covers the positive implications
+of the local rules. Python checks the rejection counts by enumerating
+output injections and testing the proposed shift multisets.
+Section~\ref{sec:cyclic} proves the global induction. The combined run also contains
+\path{Sun34.PaperC.Fibres.lift_uniform} and matching transfer
+interfaces. For cyclic least common multiple six or eight the
+interface \path{cross_lcm_model} still takes the corresponding
+model solution as input.
+
+\paragraph{Five points in arbitrary abelian groups.}
+A subsequent Lean~4.33.1 run checks the five-point case of
+Theorem~\ref{thm:small-n} in \path{CGenFiveComplete.lean}.
+The theorem \path{Sun34.PaperC.Five.five_labelled} takes two
+injective lists indexed by $\mathrm{Fin}\,5$.
+The finite-set theorem \path{Sun34.PaperC.Five.five} assumes only
+that $A$ and $B$ are five-element subsets of an additive abelian
+group. It yields a bijection with one successful global orientation.
+The Lean proof includes the root split above the 11,332 stored
+records. The archived log reports 111 modules rebuilt, zero failures
+and 102 axiom reports, including one with no axioms. Both final
+theorems list precisely the three standard axioms above.
+
+The supplement includes this run's sources, their hashes and the
+relevant log entries in \path{evidence/five/}. The module counts
+overlap across runs. The historical records do not establish the
+exact Mathlib revision. Our audit checks the archives without
+recompiling Lean. The six-point result uses the written reduction
+to a unique collision and the complete integer certificate.
+Formalized preliminary splits for six points leave branches open.
+
+\paragraph{Finite replay.}
+Run \verb|python -B verify.py --integrity| at the root of the
+supplement, before rebuilding the PDF. The scripts use unbounded
+integers and the Python standard library. The verification order
+and files in \path{evidence/} are as follows.
+\begin{itemize}
+\item \path{receipt.py} audits source hashes and archived axiom lists.
+The distributed transcripts retain the pass, dependency and summary
+records. This is an archival check only.
+\item \path{check_certificate.py} reads \path{n4_integer_proof.json}.
+The later \path{check_pure.py} reads \path{n5_pure.raw.gz} first,
+then \path{n6_pure.raw.gz}. Only contradiction, relabelling and
+complete split records are accepted. Four negative controls test
+a false leaf, a cycle, an unknown rule and an omitted root branch.
+The smaller five-point trace supersedes the 41,074-node trace of
+the first version. This replay checks both traces independently
+of the Lean sources.
+\item \path{c6_local_certificate.py} and \path{c8_local.py}
+verify Lemma~\ref{lem:cyclic-table} and the small supplementary
+allocation checks. Their finite domains are specified there.
+\item \path{bounds.py} checks the seven-point area and order calculation
+and independently checks the seven- and eight-label partitions of
+Theorem~\ref{thm:split} by integer multiplicity patterns.
+\end{itemize}

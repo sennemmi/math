@@ -1,0 +1,215 @@
+[PASS 1/111] Basic (1.2s)
+  | 'Sun34.recoverSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 2/111] IntegerDAG (1.7s)
+  | 'Sun34.DAG.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 3/111] CGenDAGRoot (2.6s)
+  | 'Sun34.PaperC.DAG.relabel' depends on axioms: [Quot.sound]
+  | 'Sun34.PaperC.DAG.position_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.DAG.unique_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.DAG.others_separate' does not depend on any axioms
+[PASS 4/111] CGenIntegerSymmetry (2.8s)
+  | 'Sun34.PaperC.DAG.terminal' depends on axioms: [propext, Quot.sound]
+  | 'Sun34.PaperC.DAG.castRows' depends on axioms: [propext, Quot.sound]
+  | 'Sun34.PaperC.DAG.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.DAG.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 5/111] CGenFiveModel (4.6s)
+  | 'Sun34.PaperC.Five.fromRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 6/111] CGenF5Perms (14.8s)
+[PASS 7/111] CGenF5D1B11 (31.4s)
+  | 'Sun34.PaperC.Five.n7996' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 8/111] CGenF5D1B10 (32.0s)
+  | 'Sun34.PaperC.Five.n7208' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 9/111] CGenF5D1B1 (33.0s)
+  | 'Sun34.PaperC.Five.n627' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 10/111] CGenF5D1B0 (33.4s)
+  | 'Sun34.PaperC.Five.n27' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 11/111] CGenF5D1B12 (32.3s)
+  | 'Sun34.PaperC.Five.n8590' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 12/111] CGenF5D1B13 (31.8s)
+  | 'Sun34.PaperC.Five.n9208' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 13/111] CGenF5D1B14 (31.4s)
+  | 'Sun34.PaperC.Five.n9938' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 14/111] CGenF5D1B15 (32.3s)
+  | 'Sun34.PaperC.Five.n10521' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 15/111] CGenF5D1B16 (6.1s)
+  | 'Sun34.PaperC.Five.n11242' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 16/111] CGenF5D1B3 (32.3s)
+  | 'Sun34.PaperC.Five.n1816' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 17/111] CGenF5D1B2 (32.9s)
+  | 'Sun34.PaperC.Five.n1158' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 18/111] CGenF5D1B4 (31.8s)
+  | 'Sun34.PaperC.Five.n2867' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 19/111] CGenF5D1B5 (32.6s)
+  | 'Sun34.PaperC.Five.n3651' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 20/111] CGenF5D1B8 (31.1s)
+  | 'Sun34.PaperC.Five.n5778' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 21/111] CGenF5D1B6 (31.9s)
+  | 'Sun34.PaperC.Five.n4232' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 22/111] CGenF5D1B7 (32.2s)
+  | 'Sun34.PaperC.Five.n4787' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 23/111] CGenF5D1B9 (30.2s)
+  | 'Sun34.PaperC.Five.n6637' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 24/111] CGenF5Level1 (2.3s)
+[PASS 25/111] CGenF5D2B3 (35.5s)
+  | 'Sun34.PaperC.Five.n3274' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 26/111] CGenF5D2B2 (35.7s)
+  | 'Sun34.PaperC.Five.n2109' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 27/111] CGenF5D2B1 (37.2s)
+  | 'Sun34.PaperC.Five.n1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 28/111] CGenF5D2B0 (38.2s)
+  | 'Sun34.PaperC.Five.n36' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 29/111] CGenF5D2B4 (36.4s)
+  | 'Sun34.PaperC.Five.n4264' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 30/111] CGenF5D2B5 (38.7s)
+  | 'Sun34.PaperC.Five.n5358' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 31/111] CGenF5D2B6 (37.5s)
+  | 'Sun34.PaperC.Five.n7067' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 32/111] CGenF5D2B7 (37.5s)
+  | 'Sun34.PaperC.Five.n8432' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 33/111] CGenF5D2B9 (14.1s)
+  | 'Sun34.PaperC.Five.n10833' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 34/111] CGenF5D2B8 (32.1s)
+  | 'Sun34.PaperC.Five.n9548' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 35/111] CGenF5Level2 (2.2s)
+[PASS 36/111] CGenF5D3B10 (15.3s)
+  | 'Sun34.PaperC.Five.n10908' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 37/111] CGenF5D3B2 (36.6s)
+  | 'Sun34.PaperC.Five.n2507' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 38/111] CGenF5D3B0 (38.2s)
+  | 'Sun34.PaperC.Five.n37' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 39/111] CGenF5D3B1 (38.5s)
+  | 'Sun34.PaperC.Five.n1286' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 40/111] CGenF5D3B3 (37.8s)
+  | 'Sun34.PaperC.Five.n3494' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 41/111] CGenF5D3B6 (34.6s)
+  | 'Sun34.PaperC.Five.n6296' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 42/111] CGenF5D3B4 (38.1s)
+  | 'Sun34.PaperC.Five.n4359' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 43/111] CGenF5D3B5 (37.3s)
+  | 'Sun34.PaperC.Five.n5262' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 44/111] CGenF5D3B7 (32.4s)
+  | 'Sun34.PaperC.Five.n7535' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 45/111] CGenF5D3B8 (31.1s)
+  | 'Sun34.PaperC.Five.n8898' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 46/111] CGenF5D3B9 (32.0s)
+  | 'Sun34.PaperC.Five.n9828' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 47/111] CGenF5Level3 (2.2s)
+[PASS 48/111] CGenF5D4B1 (35.1s)
+  | 'Sun34.PaperC.Five.n1570' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 49/111] CGenF5D4B10 (35.5s)
+  | 'Sun34.PaperC.Five.n9506' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 50/111] CGenF5D4B11 (37.0s)
+  | 'Sun34.PaperC.Five.n10449' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 51/111] CGenF5D4B0 (37.3s)
+  | 'Sun34.PaperC.Five.n38' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 52/111] CGenF5D4B12 (3.0s)
+  | 'Sun34.PaperC.Five.n11307' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 53/111] CGenF5D4B2 (36.5s)
+  | 'Sun34.PaperC.Five.n2428' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 54/111] CGenF5D4B3 (36.8s)
+  | 'Sun34.PaperC.Five.n3239' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 55/111] CGenF5D4B4 (36.5s)
+  | 'Sun34.PaperC.Five.n4273' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 56/111] CGenF5D4B5 (37.3s)
+  | 'Sun34.PaperC.Five.n5131' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 57/111] CGenF5D4B6 (37.5s)
+  | 'Sun34.PaperC.Five.n5868' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 58/111] CGenF5D4B7 (36.0s)
+  | 'Sun34.PaperC.Five.n6766' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 59/111] CGenF5D4B8 (36.3s)
+  | 'Sun34.PaperC.Five.n7676' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 60/111] CGenF5D4B9 (36.7s)
+  | 'Sun34.PaperC.Five.n8613' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 61/111] CGenF5Level4 (2.2s)
+[PASS 62/111] CGenF5D5B10 (18.8s)
+  | 'Sun34.PaperC.Five.n10827' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 63/111] CGenF5D5B1 (35.0s)
+  | 'Sun34.PaperC.Five.n1829' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 64/111] CGenF5D5B0 (35.2s)
+  | 'Sun34.PaperC.Five.n46' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 65/111] CGenF5D5B2 (35.7s)
+  | 'Sun34.PaperC.Five.n2711' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 66/111] CGenF5D5B3 (34.7s)
+  | 'Sun34.PaperC.Five.n3911' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 67/111] CGenF5D5B5 (35.9s)
+  | 'Sun34.PaperC.Five.n5916' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 68/111] CGenF5D5B4 (36.3s)
+  | 'Sun34.PaperC.Five.n5074' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 69/111] CGenF5D5B6 (35.7s)
+  | 'Sun34.PaperC.Five.n6858' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 70/111] CGenF5D5B7 (34.7s)
+  | 'Sun34.PaperC.Five.n7805' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 71/111] CGenF5D5B9 (32.4s)
+  | 'Sun34.PaperC.Five.n9819' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 72/111] CGenF5D5B8 (32.9s)
+  | 'Sun34.PaperC.Five.n8758' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 73/111] CGenF5Level5 (2.3s)
+[PASS 74/111] CGenF5D6B2 (33.8s)
+  | 'Sun34.PaperC.Five.n3480' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 75/111] CGenF5D6B1 (34.5s)
+  | 'Sun34.PaperC.Five.n2270' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 76/111] CGenF5D6B3 (35.3s)
+  | 'Sun34.PaperC.Five.n5032' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 77/111] CGenF5D6B0 (35.6s)
+  | 'Sun34.PaperC.Five.n47' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 78/111] CGenF5D6B4 (34.3s)
+  | 'Sun34.PaperC.Five.n6149' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 79/111] CGenF5D6B5 (33.9s)
+  | 'Sun34.PaperC.Five.n7163' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 80/111] CGenF5D6B7 (34.2s)
+  | 'Sun34.PaperC.Five.n9860' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 81/111] CGenF5D6B6 (35.1s)
+  | 'Sun34.PaperC.Five.n8381' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 82/111] CGenF5D6B8 (12.8s)
+  | 'Sun34.PaperC.Five.n10866' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 83/111] CGenF5Level6 (2.3s)
+[PASS 84/111] CGenF5D7B2 (33.3s)
+  | 'Sun34.PaperC.Five.n5440' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 85/111] CGenF5D7B0 (34.0s)
+  | 'Sun34.PaperC.Five.n71' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 86/111] CGenF5D7B1 (34.1s)
+  | 'Sun34.PaperC.Five.n3284' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 87/111] CGenF5D7B3 (34.5s)
+  | 'Sun34.PaperC.Five.n6752' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 88/111] CGenF5D7B5 (18.2s)
+  | 'Sun34.PaperC.Five.n10513' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 89/111] CGenF5D7B4 (30.2s)
+  | 'Sun34.PaperC.Five.n8446' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 90/111] CGenF5Level7 (2.3s)
+[PASS 91/111] CGenF5D8B3 (9.9s)
+  | 'Sun34.PaperC.Five.n10945' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 92/111] CGenF5D8B0 (28.5s)
+  | 'Sun34.PaperC.Five.n72' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 93/111] CGenF5D8B2 (30.5s)
+  | 'Sun34.PaperC.Five.n7771' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 94/111] CGenF5D8B1 (31.6s)
+  | 'Sun34.PaperC.Five.n5110' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 95/111] CGenF5Level8 (2.2s)
+[PASS 96/111] CGenF5D9B1 (20.9s)
+  | 'Sun34.PaperC.Five.n8228' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 97/111] CGenF5D9B0 (28.4s)
+  | 'Sun34.PaperC.Five.n74' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 98/111] CGenF5Level9 (2.3s)
+[PASS 99/111] CGenF5D10B0 (18.6s)
+  | 'Sun34.PaperC.Five.n799' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 100/111] CGenF5Level10 (2.2s)
+[PASS 101/111] CGenF5D11B0 (9.0s)
+  | 'Sun34.PaperC.Five.n2817' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 102/111] CGenF5Level11 (2.2s)
+[PASS 103/111] CGenF5D12B0 (4.4s)
+  | 'Sun34.PaperC.Five.n5115' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 104/111] CGenF5Level12 (2.2s)
+[PASS 105/111] CGenF5D13B0 (3.6s)
+  | 'Sun34.PaperC.Five.n5116' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 106/111] CGenF5Level13 (2.2s)
+[PASS 107/111] CGenF5D14B0 (2.6s)
+  | 'Sun34.PaperC.Five.n5117' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 108/111] CGenF5Level14 (2.3s)
+[PASS 109/111] CGenF5D15B0 (2.7s)
+  | 'Sun34.PaperC.Five.n11332' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS 110/111] CGenF5Level15 (2.2s)
+[PASS 111/111] CGenFiveComplete (2.3s)
+  | 'Sun34.PaperC.Five.five_labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+  | 'Sun34.PaperC.Five.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== SUMMARY: 111/111 passed, 111 rebuilt, 0 failed, wall=866.7s ===
+EXIT_CODE=0

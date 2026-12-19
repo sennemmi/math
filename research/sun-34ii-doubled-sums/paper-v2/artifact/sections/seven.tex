@@ -1,0 +1,116 @@
+\subsection{Seven points with constant fourth multiples}
+
+\begin{theorem}\label{thm:fourth}
+Suppose $n$ is odd, $4A$ and $4B$ each have one element, and each
+side has at most one doubling fibre of size at least four. Then one
+orientation succeeds. In particular, for $n=7$ the two conditions
+on fourth multiples suffice, in any ambient group.
+\end{theorem}
+\begin{proof}
+Take the side with smaller maximum doubling multiplicity as $A$,
+breaking ties arbitrarily, and write $m$ for that maximum. All
+shifts from $B$ lie in one coset of $E=G[2]$. Thus different
+$A$ fibres cannot collide. By Lemma~\ref{lem:local} a singleton
+or triple accepts any list, since differences of shifts cannot
+have order three. A pair forbids just its own difference.
+
+First consider any collection of pair demands. A list of their
+total size fits unless it has exactly two values, both of odd
+multiplicity, and every pair forbids their difference. To see this,
+group equal labels in pairs, leaving one of each odd value. With
+at least four distinct leftovers, assign the equal pairs and then
+choose allowed pairs from the leftovers until four remain. Of the
+six ways to allocate these four to two demands, each demand
+excludes at most two, since its forbidden pairs form a matching.
+With just two leftovers, assign them together if some demand
+allows it. If all forbid their difference, break up an equal pair
+of a third colour, if present, and use one copy with each leftover.
+The stated exceptional case necessarily creates a forbidden mixed
+pair.
+
+Give a largest $A$ fibre $m$ copies of a most frequent shift $v$,
+possible by the chosen orientation. All other fibres have size at
+most three. If any singleton or triple remains, fill the pairs
+greedily since among any three labels some two are allowed. If
+only pairs remain, the preceding rule settles everything except
+two odd counts of $x,y$ and one common forbidden difference
+$d=x-y$. Then $m$ is odd. Exchange one remaining label different
+from $v$ with a copy of $v$ in the large fibre. Its odd size
+prevents invariance under the new involution difference, so one
+row can escape. If $v$ was one of $x,y$, both residual counts
+are now even. Otherwise the residual list uses three values or
+its two values have difference other than $d$. In all cases
+the remaining pairs can be filled.
+\end{proof}
+
+\subsection{Eliminating nonconstant heights at seven points}
+
+\begin{theorem}\label{thm:seven-height}
+For any seven-point failure every pair of compatible real heights
+is constant separately on the two sides.
+\end{theorem}
+\begin{proof}
+If either side has nonconstant heights, some extreme fibre on
+that side has size at most three. Negate both heights if necessary
+and exchange sides to make the smaller top fibre $X\subseteq A$
+have size at most three. Write $Y\subseteq B$ for the other
+top fibre. This failure is minimal by Theorem~\ref{thm:small-n}.
+
+If the two top sizes agree, match the nonempty remainder by
+Lemma~\ref{lem:local} or Theorem~\ref{thm:small-n}. If the top
+block cannot use the same direction, its size is two or three.
+Remove a matched edge of maximum projected colour on the remainder
+and use the movable deletion of Lemma~\ref{lem:switch} on the
+top block. Crossing the holes puts both new projections strictly
+above that maximum and below the top base. Vary the omitted
+receiving row to avoid equality of the new colours. Thus equal top
+sizes are impossible. A singleton or an unequal pair has already
+been excluded in Proposition~\ref{prop:exposed}.
+
+We have $\card X=3$ and $\card Y\ge4$. We seek three points of
+$Y$ that can be matched to $X$ in either direction, allowing
+different bijections. Removing both triples then suffices, since
+all remaining $A$ heights are lower. If $X$ is not a full
+order-three orbit, every such choice works forward. Reverse can
+forbid at most a disjoint family of triples by Lemma~\ref{lem:local}.
+If $X$ is a coset of an order-three subgroup, its doubles are all
+distinct so every choice works in reverse. Forward, three equal
+or three distinct shifts work. The only remaining possibility is
+$\card Y=4$ with two pairs of equal doubles whose difference
+generates the order-three subgroup.
+
+In this case use the forward direction. Reserve for $X$ one
+equal-shift pair from $Y$ and a point $b$ of maximum height outside
+$Y$. The remaining four rows receive the other equal top pair and
+two lower shifts. Give the two highest rows the top pair and try
+the lower two assignments on the other rows. The high and low
+outputs are separated by height. If both assignments fail, the
+two lower row heights agree and the lower column heights agree,
+by subtracting the two projected collision equations. The forbidden
+row difference is a nonzero involution. If at least three rows tie
+for minimum choose two avoiding it, possible because the forbidden
+pairs are disjoint. Otherwise both higher rows are strictly higher.
+Remove the lower projected edge of the two successful high
+assignments, breaking a tie arbitrarily, and cross it with a hole
+of the low pair as above. The open gap excludes the other high
+edge, so this repairs the four-row matching.
+
+Finally the three possible edges from $X$ to $b$ have distinct
+actual colours. For $x\in X$ and a residual edge $(a,b')$ with
+$b'\notin Y$, we have $h_A(a)<h_A(x)$ and $h_B(b')\le h_B(b)$,
+so $h_A(a)+2h_B(b')<h_A(x)+2h_B(b)$. Only the two residual
+edges with columns in $Y$ can therefore block a choice, and each
+blocks at most one. Choose a surviving edge. The other two
+rows of $X$ take the reserved identical shifts and have distinct
+colours strictly above all remaining edges in projection. This
+contradicts failure.
+\end{proof}
+
+Constant compatible heights alone give no obstruction. For example
+take $A=B=\{0,\ldots,6\}\subset C_8$. Forward equalities between
+$(0,j+1)$ and $(2,j)$ for $0\le j\le5$ force all consecutive
+$B$ height increments to equal some $m$. The equalities of $(0,0)$
+with $(4,6)$ and $(0,2)$ with $(4,0)$ give the height difference
+between rows 4 and 0 as both $-12m$ and $4m$. Thus $m=0$ and
+symmetry gives the other constant. Yet the identity works in
+both directions, since multiplication by three is invertible.

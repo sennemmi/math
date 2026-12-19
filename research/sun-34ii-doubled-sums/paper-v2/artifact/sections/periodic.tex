@@ -1,0 +1,69 @@
+\subsection{One exceptional double and a long period}
+
+\begin{proposition}\label{prop:long}
+Suppose $n-1$ elements of $A$ have the same double and the remaining
+double differs by $t\ne0$. If $t$ has infinite order or
+$\ord(4t)\ge16$, one orientation succeeds.
+\end{proposition}
+\begin{proof}
+Translate so the ordinary points lie in $E=G[2]$ and the exceptional
+point $y$ satisfies $2y=t$. With one point the assertion is immediate.
+Unless $B+t=B$, assign the exceptional shift to an escaping row
+in reverse. Otherwise $t$ has finite order and $B$ is a union of
+full orbits. Put
+\[
+ K=\langle 2t\rangle,\quad L=K\cap E,\quad U=E+K,\quad
+ U/L=F\oplus J,\qquad F=E/L,\quad J=K/L .
+\]
+Here $q=\card J=\ord(4t)\ge16$. Group the labelled shifts $2b$
+according to their $U$-cosets. Each orbit contributes a uniform
+multiset on a $K$-coset. After subtracting a common coset representative
+within each group of labels and projecting modulo $L$, its shifts
+therefore split into batches, each with one fixed $F$-coordinate
+and all $q$ different $J$-coordinates.
+
+Assign row sets of the required sizes arbitrarily to the groups of
+labels. Ordinary row coordinates in $F$ have multiplicity at most
+$\card L\le2$. Include the actual $F$-coordinate of $y$ if $y\in U$,
+and an arbitrary provisional coordinate otherwise. Thus multiplicity
+is at most three. In a group of $N$ labels we first match rows
+to batch positions using only $F$ so each projected sum occurs
+at most $q-1$ times.
+
+Indeed any matching has load at most $3N/q$ since there are at
+most $N/q$ batch coordinates. This suffices for $3N/q\le q-1$. When $N>q(q-1)/3$,
+consider the events prescribing $q$ disjoint cells of the same
+$F$-sum. Each has probability $p=1/(N)_q$, where $(N)_q$ is the
+falling factorial. Each sum occurs in at most $3N$ cells. An event
+has a closed neighbourhood of size at most
+$D=2qN\binom{3N-1}{q-1}$ under row or column intersection.
+The pinning argument of Theorem~\ref{thm:lll} applies successively
+to all $q$ edges. Since $N-q+1>N(1-3/q)$,
+\[
+ epD\le 6q\,\frac{4^{q-1}}{(q-1)!}<1.
+\]
+Here $3/(1-3/q)<4$, the last bound is below $0.08$ at $q=16$
+and the ratio of consecutive bounds is $4(q+1)/q^2$.
+The local lemma gives the required matching.
+
+Form a bipartite multigraph from batches to projected sums with
+one edge per matched row. Degrees are $q$ on the left and at most
+$q-1$ on the right. Colour its edges properly with $q$ colours
+by padding to a balanced $q$-regular multigraph and successively
+removing perfect matchings. These exist by the elementary marriage
+condition, since the $q$ edges per vertex of a subset require at
+least as many neighbours. Name the colours bijectively by $J$
+in each group of labels. This assigns actual columns bijectively
+within every batch. Ordinary outputs have distinct projections
+within each group, and distinct $U$-cosets separate the groups.
+
+If $y\in U$, its $J$-coordinate $\delta$ is nonzero since
+$y\notin E$. At its projected sum vertex choose a missing colour.
+Name it by the name of the exceptional edge plus $\delta$. The
+actual exceptional output now avoids the others. If $y\notin U$,
+fix its source naming first. Its actual output leaves that coset
+and can enter at most one other occupied coset. In that target,
+at the required $F$-sum, name an unused colour by the required
+$J$-coordinate. No ordinary collision is introduced. This gives
+the forward matching.
+\end{proof}

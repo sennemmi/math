@@ -1,47 +1,36 @@
 # Bidirectional Doubled-Sum Matchings for Sun's Conjecture (§3.4(ii))
 
-This archive accompanies the preprint *Bidirectional doubled-sum matchings for Sun's conjecture* (Zenodo DOI [`10.5281/zenodo.25407485`](https://doi.org/10.5281/zenodo.25407485), Concept DOI [`10.5281/zenodo.25407484`](https://doi.org/10.5281/zenodo.25407484), December 19, 2026), studying Conjecture 3.4(ii) of Zhi-Wei Sun (arXiv:1309.1679v9): given equally sized finite subsets $A, B$ of an additive abelian group $G$, does there exist a bijection with pairwise distinct sums in at least one orientation, $a + 2b$ or $2a + b$? (Here $2B = \{2b : b \in B\}$, not $B + B$.)
+- **Authors:** Derong Li (Hohai University, ORCID [`0009-0003-6283-1264`](https://orcid.org/0009-0003-6283-1264)) and Zixuan Feng (South China Normal University, ORCID [`0009-0005-4270-1416`](https://orcid.org/0009-0005-4270-1416))
+- **Latest Release — Zenodo v2.0.0 (2026-12-19, CC BY 4.0):** [`10.5281/zenodo.25417375`](https://doi.org/10.5281/zenodo.25417375) ([record](https://zenodo.org/records/25417375)) — supersedes v1.0.0 ([`10.5281/zenodo.25407485`](https://doi.org/10.5281/zenodo.25407485))
+- **Concept DOI (all versions):** [`10.5281/zenodo.25407484`](https://doi.org/10.5281/zenodo.25407484)
+- **v2 Preprint:** [`paper-v2/main.pdf`](paper-v2/main.pdf) (30 pages; SHA-256 `1fd98189ad558b7578f6d0aa500ee3e2898836fd80cec298e46dfecb573d0b83`)
+- **v2 Code & Evidence:** [`paper-v2/artifact/`](paper-v2/artifact/) (exact contents of `Sun-C-revision-with-evidence.zip`, MD5 `91b114b9f686bf38feec567c0000b2cd`, 322 entries)
 
-## Summary of Results and Verification Boundaries
+This project studies Conjecture 3.4(ii) of Zhi-Wei Sun (arXiv:1309.1679v9): given equally sized finite subsets $A, B$ of an additive abelian group $G$, does there exist a bijection with pairwise distinct sums in at least one orientation, $a + 2b$ or $2a + b$? (Here $2B = \{2b : b \in B\}$, not $B + B$.)
 
-The unrestricted conjecture at general $n \ge 6$ remains open. We strictly distinguish Lean 4.33.1 kernel-checked proofs (`100/100` cold-rebuilt modules, `87/87` axiom receipts, only `[propext, Classical.choice, Quot.sound]`, zero `sorry` / `native_decide`), explicit-argument Lean theorems (published results passed as parameters, not axioms), and exact finite/written arguments:
+## v2.0.0 Main Results & Verification Boundaries
+
+Unrestricted $n = 7$ and the general conjecture remain open. The one-sided linear doubler-defect tolerance theorem is reserved for a separate paper.
 
 | Component | Verification Level | Location |
 |---|---|---|
-| Arbitrary abelian groups, $n = 4$ (`Sun34.four`) | **Lean 4.33.1 unconditional** | [`lean/SizeFour.lean`](lean/SizeFour.lean) |
-| Torsion killed by 2 (both orientations simultaneously), $|2A|, |2B| \le 2$, common subgroup $|H| \le 5$ or $H \hookrightarrow (\mathbb{Z}/2)^3$ (geometric `CubeStructural` + certificate `CubeMain`) | **Lean 4.33.1 unconditional** | [`lean/`](lean/) ([`LEAN_VERIFICATION.md`](LEAN_VERIFICATION.md)) |
-| General engines: `IntegerDAG.Cert.sound`, `DifferentialLoad.forward` ($8(R+C) \le n(n-1)$), `Rectangle.extendEither`, `Ferrers.galeRyser` | **Lean 4.33.1 unconditional** | [`lean/`](lean/) |
-| 2-primary torsion $\le C_2$ & elementary 2-group dominance order; common prime-order subgroup reduction | **Lean 4.33.1 with explicit published-theorem parameter** (Arsovski 2011 Snevily; Alon multiset theorem; not added axioms) | [`lean/GaleSnevily.lean`](lean/GaleSnevily.lean), [`lean/AlonPrime.lean`](lean/AlonPrime.lean) |
-| Arbitrary abelian groups, $n = 5$ (41,074-node integer DAG certificate) | Exact integer replay (`verify_v1.py --replay`), **not Lean-formalized** | [`paper-v1/evidence/`](paper-v1/evidence/) |
-| Large-$n$ high-energy / near-fourfold-closure obstruction (citing KKKO 2018 Thm 5.1(ii)) & fixed-$H$ finite reductions ($C_6: n \le 810$, $C_8: n \le 4536$; bounded searches not completed) | Audited written proofs | [`paper-v1/main.pdf`](paper-v1/main.pdf) |
+| Unrestricted arbitrary abelian groups, $n = 4$ and $n = 5$ (labelled and set-level) | **Archived Lean 4.33.1** (`111/111` module logs verified, standard axioms `[propext, Classical.choice, Quot.sound]`; Lean not recompiled in v2 round, cloud Mathlib commit hash pending pinning) | [`paper-v2/artifact/`](paper-v2/artifact/) |
+| Unrestricted arbitrary abelian groups, $n = 6$ | Written reduction + independently replayed integer certificate (**not Lean**) | [`paper-v2/main.pdf`](paper-v2/main.pdf), [`paper-v2/artifact/`](paper-v2/artifact/) |
+| Common cyclic subgroups $C_6$ and $C_8$ (arbitrary $n$) | Written proof + replayed finite local tables | [`paper-v2/main.pdf`](paper-v2/main.pdf), [`paper-v2/artifact/`](paper-v2/artifact/) |
+| Collision-preserving real-height switching criterion; $E \oplus Q$ ($2E = 0$, $Q[2] = 0$) through $n \le 9$ | Written proof | [`paper-v2/main.pdf`](paper-v2/main.pdf) |
+| Bounded doubled-image support $(|2A|, |2B|)$ finite reduction; 7-point failure bound $\le 136{,}276$ (ruled out when exponent divides 4) | Written proof + local checks | [`paper-v2/main.pdf`](paper-v2/main.pdf) |
+| v1 archive (`100/100` cold-rebuilt Lean 4.33.1, `87/87` axiom receipts, `n=4` Lean + `n=5` DAG) | Preserved intact for v1.0.0 reproducibility | [`lean/`](lean/), [`paper-v1/`](paper-v1/), [`LEAN_VERIFICATION.md`](LEAN_VERIFICATION.md) |
 
 ## Directory Structure
 
 ```text
 sun-34ii-doubled-sums/
-├── lean/                   # 100 Lean 4.33.1 source modules (LF-normalized)
-├── LEAN_SHA256SUMS.txt     # Source hash manifest
-├── LEAN_VERIFICATION.md    # Sanitized verification summary (100/100, 87/87 axioms)
-├── clean_cloud.log         # Sanitized receipt transcript
-└── paper-v1/               # 13-page preprint PDF, LaTeX sources, audit notes, replay code & data
-    ├── main.pdf, main.tex, sections/
-    ├── AUDIT_NOTES.md, REPRODUCIBILITY.md, RELEASE_FILE_LIST.md, ZENODO_V1_RELEASE_NOTES.md
-    ├── verify_v1.py, make_release_zip.py, compile.sh, compile.ps1, SHA256SUMS.txt
-    └── evidence/           # Replay logs, scripts, and compressed n=5 integer proof
+├── paper-v2/               # v2.0.0 (30-page PDF, LaTeX, replay scripts, 111/111 archived Lean logs)
+│   ├── main.pdf
+│   └── artifact/           # Exact extraction of Sun-C-revision-with-evidence.zip (322 files)
+├── paper-v1/               # Historical v1.0.0 (13-page PDF, LaTeX, replay code & evidence)
+├── lean/                   # Historical v1.0.0 Lean 4.33.1 sources (100/100 modules)
+├── LEAN_SHA256SUMS.txt     # v1 source hash manifest
+├── LEAN_VERIFICATION.md    # v1 verification summary
+└── clean_cloud.log         # v1 receipt transcript
 ```
-
-## Independent Verification
-
-From `paper-v1/` (Python 3 standard library):
-
-```sh
-python verify_v1.py --public-receipt
-```
-
-To also re-run the exact finite replays (including the unrestricted $n=5$ integer DAG certificate):
-
-```sh
-python verify_v1.py --public-receipt --replay
-```
-
-To recompile `main.pdf`, see [`paper-v1/REPRODUCIBILITY.md`](paper-v1/REPRODUCIBILITY.md).
