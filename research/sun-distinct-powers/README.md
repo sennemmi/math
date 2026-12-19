@@ -1,6 +1,6 @@
 # Effective Rainbow Transversals for Sun's Distinct-Powers Conjecture (v2)
 
-This archive accompanies the **v2** preprint (*Effective rainbow transversals for Sun's distinct-powers conjecture*, Derong Li, Hohai University, December 19, 2026; Zenodo Concept DOI [`10.5281/zenodo.25367116`](https://doi.org/10.5281/zenodo.25367116)) and preserves the **v1** conditional asymptotic Lean 4.33.1 formalization intact.
+This archive accompanies the **v2** preprint (*Effective rainbow transversals for Sun's distinct-powers conjecture*, Derong Li, Hohai University, December 19, 2026; Zenodo v2 DOI [`10.5281/zenodo.25402549`](https://doi.org/10.5281/zenodo.25402549), Concept DOI [`10.5281/zenodo.25367116`](https://doi.org/10.5281/zenodo.25367116)) and preserves the **v1** conditional asymptotic Lean 4.33.1 formalization intact.
 
 ## Summary of Results and Verification Boundaries
 
@@ -28,7 +28,6 @@ sun-distinct-powers/
 │   ├── compile_v2.ps1, verify_v2.ps1, SHA256SUMS.txt, REPRODUCIBILITY.md, V1_CORRECTIONS.md
 │   └── evidence/                       # Independent audit scripts, finite positive replays, and raw Lean receipts
 └── extensions/
-    ├── scaled-prime-power-eight/       # Prime-power n=8 scaled Schur-valuation Lean 4 modules
     ├── n8-arbitrary/                   # Unconditional arbitrary-group n=8 Lean 4 proof (628/628 modules)
     └── dense-prime/                    # Lean 4 modules for two-hole (90/90), d>64k (27/27), F_2^d, TU fibers, etc.
 ```
